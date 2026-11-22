@@ -763,7 +763,7 @@ function renderResult(){
   }
 
   const totalPeriod = d.year * 12;
-  tipContent = '幫您試算的是貸款金額' + d.PWan.toLocaleString() + '萬，分期' + d.year + '年' + totalPeriod + '期，每月應繳金額' + monthPayRound.toLocaleString() + '元。\n' + penaltyText;
+  tipContent = '幫您試算的是貸款金額' + d.PWan.toLocaleString() + '萬，分期' + d.year + '年' + totalPeriod + '期，每月應繳金額,您在看一下月付您能不能負擔' + monthPayRound.toLocaleString() + '元。\n' + penaltyText;
   document.getElementById('autoTip').innerText = tipContent;
 
   if(document.getElementById('rateText')){
