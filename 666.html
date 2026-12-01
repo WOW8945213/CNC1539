@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html data-src-ver="d956d951" lang="zh-TW" data-inspector-id="html:d956d951:0">
+<head data-inspector-id="html:d956d951:1"><base href="/app/app_17k41a0k0mq/"><script src="https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/browser.cn.js" crossorigin="anonymous"></script><script>if(window.Slardar){Slardar("context.merge",{app_id:"app_17k41a0k0mq",user_id:"",tenant_id:"5949823970",app_type:"9",arch_type:"4"});Slardar("init",{bid:"flow_web",env:"cn-release-production-samantha"});Slardar("start")}</script><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/collect.js";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script>window.appId="app_17k41a0k0mq";window.userId="";window.tenantId="5949823970";window.csrfToken="b631bb670179e3d921301e820cd242349ef4f10ac3f919a5a5065ebca425af48";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17k41a0k0mq";globalThis.ENVIRONMENT="online"</script><script>"use strict";var MiaodaRuntime=(()=>{var Ne=Object.create;var M=Object.defineProperty;var Fe=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var xe=Object.getPrototypeOf,Oe=Object.prototype.hasOwnProperty;var D=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),G=(t,e)=>{for(var o in e)M(t,o,{get:e[o],enumerable:!0})},Q=(t,e,o,h)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of He(e))!Oe.call(t,l)&&l!==o&&M(t,l,{get:()=>e[l],enumerable:!(h=Fe(e,l))||h.enumerable});return t};var Z=(t,e,o)=>(o=t!=null?Ne(xe(t)):{},Q(e||!t||!t.__esModule?M(o,"default",{value:t,enumerable:!0}):o,t)),De=t=>Q(M({},"__esModule",{value:!0}),t);var ee=D((Y,B)=>{"use strict";(function(t){"use strict";function e(n,m){var r=(n&65535)+(m&65535),I=(n>>16)+(m>>16)+(r>>16);return I<<16|r&65535}function o(n,m){return n<<m|n>>>32-m}function h(n,m,r,I,k,S){return e(o(e(e(m,n),e(I,S)),k),r)}function l(n,m,r,I,k,S,E){return h(m&r|~m&I,n,m,k,S,E)}function p(n,m,r,I,k,S,E){return h(m&I|r&~I,n,m,k,S,E)}function f(n,m,r,I,k,S,E){return h(m^r^I,n,m,k,S,E)}function g(n,m,r,I,k,S,E){return h(r^(m|~I),n,m,k,S,E)}function v(n,m){n[m>>5]|=128<<m%32,n[(m+64>>>9<<4)+14]=m;var r,I,k,S,E,c=1732584193,s=-271733879,d=-1732584194,a=271733878;for(r=0;r<n.length;r+=16)I=c,k=s,S=d,E=a,c=l(c,s,d,a,n[r],7,-680876936),a=l(a,c,s,d,n[r+1],12,-389564586),d=l(d,a,c,s,n[r+2],17,606105819),s=l(s,d,a,c,n[r+3],22,-1044525330),c=l(c,s,d,a,n[r+4],7,-176418897),a=l(a,c,s,d,n[r+5],12,1200080426),d=l(d,a,c,s,n[r+6],17,-1473231341),s=l(s,d,a,c,n[r+7],22,-45705983),c=l(c,s,d,a,n[r+8],7,1770035416),a=l(a,c,s,d,n[r+9],12,-1958414417),d=l(d,a,c,s,n[r+10],17,-42063),s=l(s,d,a,c,n[r+11],22,-1990404162),c=l(c,s,d,a,n[r+12],7,1804603682),a=l(a,c,s,d,n[r+13],12,-40341101),d=l(d,a,c,s,n[r+14],17,-1502002290),s=l(s,d,a,c,n[r+15],22,1236535329),c=p(c,s,d,a,n[r+1],5,-165796510),a=p(a,c,s,d,n[r+6],9,-1069501632),d=p(d,a,c,s,n[r+11],14,643717713),s=p(s,d,a,c,n[r],20,-373897302),c=p(c,s,d,a,n[r+5],5,-701558691),a=p(a,c,s,d,n[r+10],9,38016083),d=p(d,a,c,s,n[r+15],14,-660478335),s=p(s,d,a,c,n[r+4],20,-405537848),c=p(c,s,d,a,n[r+9],5,568446438),a=p(a,c,s,d,n[r+14],9,-1019803690),d=p(d,a,c,s,n[r+3],14,-187363961),s=p(s,d,a,c,n[r+8],20,1163531501),c=p(c,s,d,a,n[r+13],5,-1444681467),a=p(a,c,s,d,n[r+2],9,-51403784),d=p(d,a,c,s,n[r+7],14,1735328473),s=p(s,d,a,c,n[r+12],20,-1926607734),c=f(c,s,d,a,n[r+5],4,-378558),a=f(a,c,s,d,n[r+8],11,-2022574463),d=f(d,a,c,s,n[r+11],16,1839030562),s=f(s,d,a,c,n[r+14],23,-35309556),c=f(c,s,d,a,n[r+1],4,-1530992060),a=f(a,c,s,d,n[r+4],11,1272893353),d=f(d,a,c,s,n[r+7],16,-155497632),s=f(s,d,a,c,n[r+10],23,-1094730640),c=f(c,s,d,a,n[r+13],4,681279174),a=f(a,c,s,d,n[r],11,-358537222),d=f(d,a,c,s,n[r+3],16,-722521979),s=f(s,d,a,c,n[r+6],23,76029189),c=f(c,s,d,a,n[r+9],4,-640364487),a=f(a,c,s,d,n[r+12],11,-421815835),d=f(d,a,c,s,n[r+15],16,530742520),s=f(s,d,a,c,n[r+2],23,-995338651),c=g(c,s,d,a,n[r],6,-198630844),a=g(a,c,s,d,n[r+7],10,1126891415),d=g(d,a,c,s,n[r+14],15,-1416354905),s=g(s,d,a,c,n[r+5],21,-57434055),c=g(c,s,d,a,n[r+12],6,1700485571),a=g(a,c,s,d,n[r+3],10,-1894986606),d=g(d,a,c,s,n[r+10],15,-1051523),s=g(s,d,a,c,n[r+1],21,-2054922799),c=g(c,s,d,a,n[r+8],6,1873313359),a=g(a,c,s,d,n[r+15],10,-30611744),d=g(d,a,c,s,n[r+6],15,-1560198380),s=g(s,d,a,c,n[r+13],21,1309151649),c=g(c,s,d,a,n[r+4],6,-145523070),a=g(a,c,s,d,n[r+11],10,-1120210379),d=g(d,a,c,s,n[r+2],15,718787259),s=g(s,d,a,c,n[r+9],21,-343485551),c=e(c,I),s=e(s,k),d=e(d,S),a=e(a,E);return[c,s,d,a]}function L(n){var m,r="",I=n.length*32;for(m=0;m<I;m+=8)r+=String.fromCharCode(n[m>>5]>>>m%32&255);return r}function w(n){var m,r=[];for(r[(n.length>>2)-1]=void 0,m=0;m<r.length;m+=1)r[m]=0;var I=n.length*8;for(m=0;m<I;m+=8)r[m>>5]|=(n.charCodeAt(m/8)&255)<<m%32;return r}function C(n){return L(v(w(n),n.length*8))}function T(n,m){var r,I=w(n),k=[],S=[],E;for(k[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),r=0;r<16;r+=1)k[r]=I[r]^909522486,S[r]=I[r]^1549556828;return E=v(k.concat(w(m)),512+m.length*8),L(v(S.concat(E),640))}function _(n){var m="0123456789abcdef",r="",I,k;for(k=0;k<n.length;k+=1)I=n.charCodeAt(k),r+=m.charAt(I>>>4&15)+m.charAt(I&15);return r}function R(n){return unescape(encodeURIComponent(n))}function i(n){return C(R(n))}function u(n){return _(i(n))}function b(n,m){return T(R(n),R(m))}function y(n,m){return _(b(n,m))}function P(n,m,r){return m?r?b(m,n):y(m,n):r?i(n):u(n)}typeof define=="function"&&define.amd?define(function(){return P}):typeof B=="object"&&B.exports?B.exports=P:t.md5=P})(Y)});var ne=D((N,te)=>{"use strict";(function(t,e){typeof N=="object"?te.exports=N=e():typeof define=="function"&&define.amd?define([],e):t.CryptoJS=e()})(N,function(){var t=t||(function(e,o){var h=Object.create||(function(){function i(){}return function(u){var b;return i.prototype=u,b=new i,i.prototype=null,b}})(),l={},p=l.lib={},f=p.Base=(function(){return{extend:function(i){var u=h(this);return i&&u.mixIn(i),(!u.hasOwnProperty("init")||this.init===u.init)&&(u.init=function(){u.$super.init.apply(this,arguments)}),u.init.prototype=u,u.$super=this,u},create:function(){var i=this.extend();return i.init.apply(i,arguments),i},init:function(){},mixIn:function(i){for(var u in i)i.hasOwnProperty(u)&&(this[u]=i[u]);i.hasOwnProperty("toString")&&(this.toString=i.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=p.WordArray=f.extend({init:function(i,u){i=this.words=i||[],u!=o?this.sigBytes=u:this.sigBytes=i.length*4},toString:function(i){return(i||L).stringify(this)},concat:function(i){var u=this.words,b=i.words,y=this.sigBytes,P=i.sigBytes;if(this.clamp(),y%4)for(var n=0;n<P;n++){var m=b[n>>>2]>>>24-n%4*8&255;u[y+n>>>2]|=m<<24-(y+n)%4*8}else for(var n=0;n<P;n+=4)u[y+n>>>2]=b[n>>>2];return this.sigBytes+=P,this},clamp:function(){var i=this.words,u=this.sigBytes;i[u>>>2]&=4294967295<<32-u%4*8,i.length=e.ceil(u/4)},clone:function(){var i=f.clone.call(this);return i.words=this.words.slice(0),i},random:function(i){for(var u=[],b=(function(r){var r=r,I=987654321,k=4294967295;return function(){I=36969*(I&65535)+(I>>16)&k,r=18e3*(r&65535)+(r>>16)&k;var S=(I<<16)+r&k;return S/=4294967296,S+=.5,S*(e.random()>.5?1:-1)}}),y=0,P;y<i;y+=4){var n=b((P||e.random())*4294967296);P=n()*987654071,u.push(n()*4294967296|0)}return new g.init(u,i)}}),v=l.enc={},L=v.Hex={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y+=2)b[y>>>3]|=parseInt(i.substr(y,2),16)<<24-y%8*4;return new g.init(b,u/2)}},w=v.Latin1={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y++)b[y>>>2]|=(i.charCodeAt(y)&255)<<24-y%4*8;return new g.init(b,u)}},C=v.Utf8={stringify:function(i){try{return decodeURIComponent(escape(w.stringify(i)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(i){return w.parse(unescape(encodeURIComponent(i)))}},T=p.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(i){typeof i=="string"&&(i=C.parse(i)),this._data.concat(i),this._nDataBytes+=i.sigBytes},_process:function(i){var u=this._data,b=u.words,y=u.sigBytes,P=this.blockSize,n=P*4,m=y/n;i?m=e.ceil(m):m=e.max((m|0)-this._minBufferSize,0);var r=m*P,I=e.min(r*4,y);if(r){for(var k=0;k<r;k+=P)this._doProcessBlock(b,k);var S=b.splice(0,r);u.sigBytes-=I}return new g.init(S,I)},clone:function(){var i=f.clone.call(this);return i._data=this._data.clone(),i},_minBufferSize:0}),_=p.Hasher=T.extend({cfg:f.extend(),init:function(i){this.cfg=this.cfg.extend(i),this.reset()},reset:function(){T.reset.call(this),this._doReset()},update:function(i){return this._append(i),this._process(),this},finalize:function(i){i&&this._append(i);var u=this._doFinalize();return u},blockSize:512/32,_createHelper:function(i){return function(u,b){return new i.init(b).finalize(u)}},_createHmacHelper:function(i){return function(u,b){return new R.HMAC.init(i,b).finalize(u)}}}),R=l.algo={};return l})(Math);return t})});var oe=D((F,re)=>{"use strict";(function(t,e){typeof F=="object"?re.exports=F=e(ne()):typeof define=="function"&&define.amd?define(["./core"],e):e(t.CryptoJS)})(F,function(t){return(function(){var e=t,o=e.lib,h=o.WordArray,l=o.Hasher,p=e.algo,f=[],g=p.SHA1=l.extend({_doReset:function(){this._hash=new h.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,L){for(var w=this._hash.words,C=w[0],T=w[1],_=w[2],R=w[3],i=w[4],u=0;u<80;u++){if(u<16)f[u]=v[L+u]|0;else{var b=f[u-3]^f[u-8]^f[u-14]^f[u-16];f[u]=b<<1|b>>>31}var y=(C<<5|C>>>27)+i+f[u];u<20?y+=(T&_|~T&R)+1518500249:u<40?y+=(T^_^R)+1859775393:u<60?y+=(T&_|T&R|_&R)-1894007588:y+=(T^_^R)-899497514,i=R,R=_,_=T<<30|T>>>2,T=C,C=y}w[0]=w[0]+C|0,w[1]=w[1]+T|0,w[2]=w[2]+_|0,w[3]=w[3]+R|0,w[4]=w[4]+i|0},_doFinalize:function(){var v=this._data,L=v.words,w=this._nDataBytes*8,C=v.sigBytes*8;return L[C>>>5]|=128<<24-C%32,L[(C+64>>>9<<4)+14]=Math.floor(w/4294967296),L[(C+64>>>9<<4)+15]=w,v.sigBytes=L.length*4,this._process(),this._hash},clone:function(){var v=l.clone.call(this);return v._hash=this._hash.clone(),v}});e.SHA1=l._createHelper(g),e.HmacSHA1=l._createHmacHelper(g)})(),t.SHA1})});var wt={};G(wt,{TrackKey:()=>V,comments:()=>O,name:()=>vt,reportTeaEvent:()=>j,version:()=>gt});var ue=Z(ee(),1),fe=Z(oe(),1);function A(){return window.appId||null}function U(){var o;let t="suda-csrf-token",e=document.cookie.split("; ");for(let h of e){let[l,p]=h.split("=");if(l===t)return decodeURIComponent(p)}return(o=window.csrfToken)!=null?o:null}function $(){let t=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(t)}function ie(){switch(globalThis.ENVIRONMENT){case"gray":return"PRE";case"online":return"ONLINE";default:return"BOE"}}function se(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ae(){let t=navigator.userAgent,e=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(t),o=/iPad|Tab|Tablet/i.test(t)&&navigator.maxTouchPoints>1;return e||o}async function ce(){var h;let t=A();if(!t)return{code:1,msg:"appId is required",data:{}};let e=$()?`/app/${t}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${t}/lark/user_info`;return await(await fetch(e,{headers:{"X-Suda-Csrf-Token":(h=U())!=null?h:""}})).json()}var V={VIEW:"aily_agent_artifact_page_view"},Ue="08a441",$e="42b91e";function de(t){let e=String(t);return(0,fe.default)(Ue+(0,ue.default)(e+$e)).toString()}var W=!1;async function We(){var p,f,g,v;let{data:t}=await ce(),{tenantID:e,userID:o}=t||{},h=o&&o!=="0"?de(o):void 0,l=e&&e!=="0"?de(e):void 0;(p=window.collectEvent)==null||p.call(window,"init",{app_id:788827,channel:"cn",disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(g=window.collectEvent)==null||g.call(window,"config",{user_unique_id:h,device_type:ae()?"mobile":"pc",evtParams:{open_from:(f=new URLSearchParams(window.location.search).get("open-from"))!=null?f:void 0,env:ie(),user_id:h,tenant_id:l}}),W=!0,(v=window.collectEvent)==null||v.call(window,"start")}async function j({trackKey:t,trackParams:e={}}){var o;try{W||(W=!0,await We()),(o=window.collectEvent)==null||o.call(window,t,e)}catch(h){console.error(h)}}function le(){return j({trackKey:V.VIEW,trackParams:{artifact_uid:A(),agent_id:"agent_miaoda",url:window.location.href}})}function pe(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let e=new Uint8Array(8);return crypto.getRandomValues(e),Array.from(e).map(o=>o.toString(16).padStart(2,"0")).join("")}let t="";for(let e=0;e<16;e++)t+=Math.floor(Math.random()*16).toString(16);return t}var me="x_sdk_device_id";function Ve(){try{let t=localStorage.getItem(me);return t||(t=pe(),localStorage.setItem(me,t)),t}catch{return pe()}}function je(){let t=typeof navigator!="undefined"?navigator.userAgent:"";return t&&(/Android/i.test(t)&&/Mobile/i.test(t)||/iPhone|iPod/i.test(t)||/BlackBerry|IEMobile|Opera Mini/i.test(t))?"mobile":"desktop"}var ze="pageSessionID";function Je(){try{return new URLSearchParams(window.location.search).get(ze)||""}catch{return""}}function Xe(t={}){let e=t.pvId||Je();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Ve(),module:"app_web",app_env:"runtime",source_type:"user",device_type:je(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...e?{pv_id:e}:{}}}function he(t){let e=Math.round(t);if(!Number.isFinite(e))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${t}`);return typeof BigInt!="function"?e===0?"0":`${e}000000`:String(BigInt(e)*BigInt(1e6))}var Ke="1.0.2";function qe(t,e){let o=Xe(e),h=he(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Ke,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:t.map(l=>({attributes:{...o,url:l.url,path:l.path,referrer:l.referrer},startTimeUnixNano:he(l.timestampMs),timeUnixNano:h,asDouble:1}))}}]}}}function Ge(t,e,o={},h){if(e.length===0)return;let l;try{l=JSON.stringify(qe(e,h))}catch{return}try{fetch(t,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...o},body:l,keepalive:!0}).catch(()=>{})}catch{}}var z="__APAAS_PV_TRACKER_STARTED__";function Qe(){try{let t=window;return t[z]?!1:(t[z]=!0,!0)}catch{return!0}}function ge(){try{window[z]=!1}catch{}}var Ze=class ve{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new ve),this._instance}start(e){var o;if(!this.started&&Qe()){this.holdsPvReporting=!0,this.config=e,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let h=(o=e.flushIntervalMs)!=null?o:1e4;this.flushTimer=setInterval(()=>this.flush(),h)}catch(h){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,ge(),h}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let e of this.disposers.splice(0))try{e()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,ge())}pageKey(){let{origin:e,pathname:o,search:h}=window.location;return`${e}${o}${h}`}scheduleFirstFlush(){var e;let o=(e=this.config)==null?void 0:e.firstFlushDelayMs;o==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),o))}recordPv(){let e=this.pageKey();this.lastKey!==e&&(this.lastKey=e,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let e=this.buffer.splice(0);Ge(this.config.collectorUrl,e,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let e=()=>this.recordPv();window.addEventListener("popstate",e),this.disposers.push(()=>window.removeEventListener("popstate",e)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(e){let o=history[e],h=()=>this.recordPv();history[e]=function(...l){let p=o.apply(this,l);return h(),p},this.disposers.push(()=>{history[e]=o})}registerLifecycleListeners(){let e=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",e),this.disposers.push(()=>document.removeEventListener("visibilitychange",e));let o=()=>this.flush();window.addEventListener("pagehide",o),this.disposers.push(()=>window.removeEventListener("pagehide",o))}},we=Ze.instance;function ye(){var o;let t=(o=A())!=null?o:"",e=$()?`/app/${t}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${t}/runtime/api/v1/observability/metrics/collect`;we.start({collectorUrl:e})}var Ye=/\bLark\//i;function _e(){var e,o,h,l;let t=window;return typeof((h=(o=(e=t.webkit)==null?void 0:e.messageHandlers)==null?void 0:o.invokeNative)==null?void 0:h.postMessage)=="function"||typeof((l=t.Lark_Bridge)==null?void 0:l.invokeNative)=="function"?!0:Ye.test(navigator.userAgent)}function be({messageIds:t,token:e,docType:o=113}){var g,v;if(t.length===0||!e)return!1;let h={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:t.map(String),token:e,docType:o}},l=window,p=(v=(g=l.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(p!=null&&p.postMessage)return p.postMessage(h),!0;let f=l.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(h)),!0):!1}var et=113,tt="/app/",nt="/__runtime__/api/v1/devops/read_lark_messages";function rt(t){if(!t||typeof t!="object")return[];let{data:e}=t;return Array.isArray(e)?e.map(String):e&&Array.isArray(e.message_ids)?e.message_ids.map(String):[]}var Ie=!1;async function ot(t){var h;let e=await fetch(`${tt}${t}${nt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(h=U())!=null?h:""}});if(!e.ok)return[];let o=await e.json();return rt(o)}async function Se(){if(Ie||!_e())return;Ie=!0;let t=A();if(t)try{let e=await ot(t);if(!e.length)return;be({messageIds:e,token:t,docType:et})}catch{}}function Ee(){let t="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let e=window.Babel;if(!e||!e.registerPlugin)return;let o=null,h=()=>{let p={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let L=v.split("?")[0],w=L.split("/").pop()||L;p[w]=w in p?"":L}else{f++;let L=f===1?"Inline Babel script":`Inline Babel script (${f})`;p[L]=g.getAttribute("data-filename")||`inline-${f-1}`}}),p};e.availablePlugins&&delete e.availablePlugins[t],e.registerPlugin(t,({types:p})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let P=v.attributes[y];if(P.type==="JSXAttribute"&&P.name&&P.name.name==="data-inspector-id")return}let L=g.file&&g.file.opts&&g.file.opts.filename||"?";o===null&&(o=h());let w=L.split("?")[0],C=w.split("/").pop()||w,T=o[L]||o[C]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||L,_=v.loc&&v.loc.start,R=_?_.line:0,i=_?_.column+1:0,u=v.name&&v.name.type==="JSXIdentifier"?v.name.name:T,b=`jsx:${T}:${u}:${R}:${i}`;v.attributes.push(p.jsxAttribute(p.jsxIdentifier("data-inspector-id"),p.stringLiteral(b)))}}}));let l="";try{let p=document.getElementById("__srcmap");if(p&&p.textContent){let f=JSON.parse(p.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(l=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((p,f)=>{let g=p.getAttribute("data-plugins")||"";if(g.indexOf(t)<0&&p.setAttribute("data-plugins",g?`${g},${t}`:t),!p.hasAttribute("data-filename")){let v=l?`${l}#inline-${f}`:`inline-${f}`;p.setAttribute("data-filename",p.getAttribute("src")||v)}})})}var O={};G(O,{destroy:()=>ut,init:()=>X,version:()=>dt});var it=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function H(t,e){try{let o=new URL(t.src,document.URL);return!t.isConnected||t.hasAttribute("srcdoc")||!(e?o.origin===e:it.has(o.origin))||o.username||o.password?void 0:o}catch{return}}function x(){try{let t=window.__miaodaCommentIframeOrigin__;if(!t)return;let e=new URL(t);return e.protocol==="https:"&&!e.username&&!e.password&&e.origin===t?t:void 0}catch{return}}var ke="ccm-comment-bootstrap",st=x();function Ce(){return(t,e,o)=>{let h=H(t,st);return h?new Promise((l,p)=>{var C;let f=()=>{clearTimeout(w),window.removeEventListener("message",L),o.removeEventListener("abort",v)},g=T=>{f(),p(T)},v=()=>g(new Error("Comment session destroyed")),L=T=>{let _=T.data;if(T.source!==t.contentWindow||T.origin!==h.origin||(_==null?void 0:_.channel)!==ke||_.version!==1||_.type!=="waiting"||_.bootstrapSource===void 0)return;if(typeof _.bootstrapSource!="string"||!_.bootstrapSource.length||_.bootstrapSource.length>65536||typeof _.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(_.bootstrapVersion)||_.bootstrapVersion.length>64||typeof _.buildId!="string"||!_.buildId.length||_.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,i=R.CCMCommentBootstrap,u=document.createElement("script");e&&(u.nonce=e),u.textContent=_.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(u);let b=R.CCMCommentBootstrap;if(!b||typeof b.init!="function"||b.version!==_.bootstrapVersion||b.buildId!==_.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");l(b)}catch(b){R.CCMCommentBootstrap=i,p(b)}finally{u.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",L),o.addEventListener("abort",v,{once:!0}),o.aborted){v();return}(C=t.contentWindow)==null||C.postMessage({channel:ke,version:1,type:"request-bootstrap"},h.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Pe(t){let e;function o(){e==null||e.session.destroy()}function h(l){let{iframe:p}=l;if(!(p instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((e==null?void 0:e.iframe)===p)return e.session;o();let f=new AbortController,g,v=new Promise((C,T)=>{let _=()=>{i(),C()},R=()=>{i(),T(new Error("Comment session destroyed"))},i=()=>{document.removeEventListener("DOMContentLoaded",_),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_,{once:!0}):_()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let C=await t(l,f.signal);if(g=C,f.signal.aborted)throw C.destroy(),new Error("Comment session destroyed");return C.ready}),L=C=>{C.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",L),(e==null?void 0:e.session)===w&&(e=void 0)}};return e={iframe:p,session:w},window.addEventListener("pagehide",L),v.catch(()=>w.destroy()),w}return{init:h,destroy:o}}var at=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,Te="__miaodaCommentRuntime__",Re=window,ct=Ce(),Le,J=(Le=Re[Te])!=null?Le:Pe(async(t,e)=>{let o=await ct(t.iframe,t.nonce,e);if(e.aborted)throw new Error("Comment session destroyed");return o.init(t)});Re[Te]=J;var dt="alpha.20261125112151";function X({iframe:t,nonce:e=at}){return J.init({iframe:t,nonce:e})}var ut=J.destroy;function Ae(){let t=()=>{let e=document.getElementById("miaoda-html-comment");if(e instanceof HTMLIFrameElement)try{X({iframe:e}).ready.catch(o=>{console.warn("[MiaodaComments] initialization failed",o)})}catch(o){console.warn("[MiaodaComments] initialization failed",o)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t,{once:!0}):t()}var ft=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,lt=/^app_[a-zA-Z0-9]+$/;function Me(t){return typeof t=="string"&&lt.test(t)?t:""}function pt(t,e){try{let o=new URL(String(t)),h=e?"https://accounts.doubao.com":"https://open.feishu.cn",l=e?"/authorize":"/open-apis/authen/v1/authorize";return o.protocol==="https:"&&!o.username&&!o.password&&o.origin===h&&o.pathname===l?o.href:""}catch{return""}}function mt(t){if(!t||typeof t!="object")return!1;let e=t;return[e.top,e.right,e.bottom,e.left].every(o=>typeof o=="number"&&Number.isFinite(o)&&o>=0)}function ht(t,e={}){var m,r,I,k;let o=H(t,e.trustedOrigin);if(!o)return()=>{};let h=(m=e.location)!=null?m:window.location,l=(r=e.fetch)!=null?r:window.fetch.bind(window),p=(I=e.navigate)!=null?I:(S=>window.location.assign(S)),f=Me((k=e.appId)!=null?k:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),L=g.style.getPropertyPriority("overflow"),w=!1,C=!1,T=!1,_=!1,R=()=>{var S;(S=t.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:h.href},o.origin)},i=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,L):g.style.removeProperty("overflow"))},u=async()=>{var s;if(C||!f)return;let S=h.hostname.toLowerCase(),E=S.endsWith(".doubao.link"),c=S.endsWith(".feishu.link");if(!(!E&&!c)){C=!0;try{let d=E?`${o.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(h.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(h.href)}`,a=await l(d,{credentials:"include",cache:"no-store"});if(!a.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let K=await a.json(),q=pt(K.status_code==="0"?(s=K.data)==null?void 0:s.loginURL:void 0,E);if(!q)throw new Error("INVALID_LOGIN_URL");p(q)}catch{C=!1}}},b=()=>{T||!f||(T=!0,p(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(h.href)}`))},y=S=>{if(S.source!==t.contentWindow||S.origin!==o.origin)return;let E=S.data||{};if(E.version===1&&E.type==="ccm-share-login"){u();return}if(E.version===1&&E.type==="ccm-share-logout"){b();return}if(E.type==="ccm-share-ready"){R();return}if(E.type==="ccm-share-clip"){if(E.mode==="none")t.style.clipPath="none";else if(E.mode==="inset"&&mt(E.rect)){let{top:c,right:s,bottom:d,left:a}=E.rect;t.style.clipPath=`inset(${c}px ${s}px ${d}px ${a}px)`}else E.mode==="path"&&typeof E.path=="string"&&ft.test(E.path)&&(t.style.clipPath=`path("${E.path}")`);return}E.type==="ccm-share-scroll-lock"&&typeof E.locked=="boolean"&&i(E.locked)},P=()=>{_||(_=!0,t.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),i(!1))},n=S=>{S.persisted||P()};return t.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),P}function Be(t={}){let e=Me(window.appId),o=x();if(!e||!o)return()=>{};let h=!1,l=()=>{},p=()=>{if(h)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(l=ht(f,{...t,appId:e,trustedOrigin:o}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",p,{once:!0}):p(),()=>{h=!0,document.removeEventListener("DOMContentLoaded",p),l()}}var gt="alpha.20261125112151",vt="@lark-apaas/miaoda-coding-sdk";Ee();Be();se()&&(le(),ye());Se();Ae();return De(wt);})();
+</script><meta property="og:title" content="貸款試算"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/12.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/12.svg"><script type="application/json" id="__srcmap">{"gen":"d956d951","file":"index.html","entries":[{"id":"html:d956d951:0","tag":"html","openStart":16,"attrEnd":34,"openEnd":35,"textRuns":[[35,36],[9273,9274],[20948,20949]],"parentId":null,"childIds":["html:d956d951:1","html:d956d951:4"],"line":2,"column":1,"closeStart":20949,"closeEnd":20956},{"id":"html:d956d951:1","tag":"head","openStart":36,"attrEnd":41,"openEnd":42,"textRuns":[[42,43],[65,66],[136,137],[176,177],[9265,9266]],"parentId":"html:d956d951:0","childIds":["html:d956d951:2","html:d956d951:3"],"line":3,"column":1,"closeStart":9266,"closeEnd":9273},{"id":"html:d956d951:2","tag":"meta","openStart":43,"attrEnd":64,"openEnd":65,"textRuns":[],"parentId":"html:d956d951:1","childIds":[],"line":4,"column":1,"closeEnd":65},{"id":"html:d956d951:3","tag":"meta","openStart":66,"attrEnd":135,"openEnd":136,"textRuns":[],"parentId":"html:d956d951:1","childIds":[],"line":5,"column":1,"closeEnd":136},{"id":"html:d956d951:4","tag":"body","openStart":9274,"attrEnd":9295,"openEnd":9296,"textRuns":[[9296,9297],[13044,13046],[20940,20941]],"parentId":"html:d956d951:0","childIds":["html:d956d951:5"],"line":639,"column":1,"closeStart":20941,"closeEnd":20948},{"id":"html:d956d951:5","tag":"div","openStart":9297,"attrEnd":9314,"openEnd":9315,"textRuns":[[9315,9318],[9371,9375],[9545,9549],[10511,10515],[13037,13038]],"parentId":"html:d956d951:4","childIds":["html:d956d951:6","html:d956d951:7","html:d956d951:10","html:d956d951:31"],"line":640,"column":1,"closeStart":13038,"closeEnd":13044},{"id":"html:d956d951:6","tag":"div","openStart":9318,"attrEnd":9340,"openEnd":9341,"textRuns":[[9341,9365]],"parentId":"html:d956d951:5","childIds":[],"line":641,"column":3,"closeStart":9365,"closeEnd":9371},{"id":"html:d956d951:7","tag":"div","openStart":9375,"attrEnd":9401,"openEnd":9402,"textRuns":[[9402,9407],[9471,9476],[9536,9539]],"parentId":"html:d956d951:5","childIds":["html:d956d951:8","html:d956d951:9"],"line":643,"column":3,"closeStart":9539,"closeEnd":9545},{"id":"html:d956d951:8","tag":"button","openStart":9407,"attrEnd":9452,"openEnd":9453,"textRuns":[[9453,9462]],"parentId":"html:d956d951:7","childIds":[],"line":644,"column":5,"closeStart":9462,"closeEnd":9471},{"id":"html:d956d951:9","tag":"button","openStart":9476,"attrEnd":9517,"openEnd":9518,"textRuns":[[9518,9527]],"parentId":"html:d956d951:7","childIds":[],"line":645,"column":5,"closeStart":9527,"closeEnd":9536},{"id":"html:d956d951:10","tag":"div","openStart":9549,"attrEnd":9572,"openEnd":9573,"textRuns":[[9573,9578],[9710,9716],[9835,9841],[10154,10160],[10294,10300],[10502,10505]],"parentId":"html:d956d951:5","childIds":["html:d956d951:11","html:d956d951:14","html:d956d951:17","html:d956d951:24","html:d956d951:27"],"line":648,"column":3,"closeStart":10505,"closeEnd":10511},{"id":"html:d956d951:11","tag":"div","openStart":9578,"attrEnd":9600,"openEnd":9601,"textRuns":[[9601,9608],[9647,9654],[9699,9704]],"parentId":"html:d956d951:10","childIds":["html:d956d951:12","html:d956d951:13"],"line":649,"column":5,"closeStart":9704,"closeEnd":9710},{"id":"html:d956d951:12","tag":"label","openStart":9608,"attrEnd":9614,"openEnd":9615,"textRuns":[[9615,9639]],"parentId":"html:d956d951:11","childIds":[],"line":650,"column":7,"closeStart":9639,"closeEnd":9647},{"id":"html:d956d951:13","tag":"input","openStart":9654,"attrEnd":9698,"openEnd":9699,"textRuns":[],"parentId":"html:d956d951:11","childIds":[],"line":651,"column":7,"closeEnd":9699},{"id":"html:d956d951:14","tag":"div","openStart":9716,"attrEnd":9738,"openEnd":9739,"textRuns":[[9739,9746],[9773,9780],[9824,9829]],"parentId":"html:d956d951:10","childIds":["html:d956d951:15","html:d956d951:16"],"line":654,"column":5,"closeStart":9829,"closeEnd":9835},{"id":"html:d956d951:15","tag":"label","openStart":9746,"attrEnd":9752,"openEnd":9753,"textRuns":[[9753,9765]],"parentId":"html:d956d951:14","childIds":[],"line":655,"column":7,"closeStart":9765,"closeEnd":9773},{"id":"html:d956d951:16","tag":"input","openStart":9780,"attrEnd":9823,"openEnd":9824,"textRuns":[],"parentId":"html:d956d951:14","childIds":[],"line":656,"column":7,"closeEnd":9824},{"id":"html:d956d951:17","tag":"div","openStart":9841,"attrEnd":9863,"openEnd":9864,"textRuns":[[9864,9871],[9916,9923],[10143,10148]],"parentId":"html:d956d951:10","childIds":["html:d956d951:18","html:d956d951:19"],"line":659,"column":5,"closeStart":10148,"closeEnd":10154},{"id":"html:d956d951:18","tag":"label","openStart":9871,"attrEnd":9877,"openEnd":9878,"textRuns":[[9878,9908]],"parentId":"html:d956d951:17","childIds":[],"line":660,"column":7,"closeStart":9908,"closeEnd":9916},{"id":"html:d956d951:19","tag":"div","openStart":9923,"attrEnd":9948,"openEnd":9949,"textRuns":[[9949,9958],[10001,10010],[10039,10048],[10092,10101],[10130,10137]],"parentId":"html:d956d951:17","childIds":["html:d956d951:20","html:d956d951:21","html:d956d951:22","html:d956d951:23"],"line":661,"column":7,"closeStart":10137,"closeEnd":10143},{"id":"html:d956d951:20","tag":"input","openStart":9958,"attrEnd":10000,"openEnd":10001,"textRuns":[],"parentId":"html:d956d951:19","childIds":[],"line":662,"column":9,"closeEnd":10001},{"id":"html:d956d951:21","tag":"span","openStart":10010,"attrEnd":10028,"openEnd":10029,"textRuns":[[10029,10032]],"parentId":"html:d956d951:19","childIds":[],"line":663,"column":9,"closeStart":10032,"closeEnd":10039},{"id":"html:d956d951:22","tag":"input","openStart":10048,"attrEnd":10091,"openEnd":10092,"textRuns":[],"parentId":"html:d956d951:19","childIds":[],"line":664,"column":9,"closeEnd":10092},{"id":"html:d956d951:23","tag":"span","openStart":10101,"attrEnd":10119,"openEnd":10120,"textRuns":[[10120,10123]],"parentId":"html:d956d951:19","childIds":[],"line":665,"column":9,"closeStart":10123,"closeEnd":10130},{"id":"html:d956d951:24","tag":"div","openStart":10160,"attrEnd":10182,"openEnd":10183,"textRuns":[[10183,10190],[10221,10228],[10283,10288]],"parentId":"html:d956d951:10","childIds":["html:d956d951:25","html:d956d951:26"],"line":669,"column":5,"closeStart":10288,"closeEnd":10294},{"id":"html:d956d951:25","tag":"label","openStart":10190,"attrEnd":10196,"openEnd":10197,"textRuns":[[10197,10213]],"parentId":"html:d956d951:24","childIds":[],"line":670,"column":7,"closeStart":10213,"closeEnd":10221},{"id":"html:d956d951:26","tag":"input","openStart":10228,"attrEnd":10282,"openEnd":10283,"textRuns":[],"parentId":"html:d956d951:24","childIds":[],"line":671,"column":7,"closeEnd":10283},{"id":"html:d956d951:27","tag":"div","openStart":10300,"attrEnd":10322,"openEnd":10323,"textRuns":[[10323,10330],[10386,10393],[10437,10444],[10491,10496]],"parentId":"html:d956d951:10","childIds":["html:d956d951:28","html:d956d951:29","html:d956d951:30"],"line":674,"column":5,"closeStart":10496,"closeEnd":10502},{"id":"html:d956d951:28","tag":"button","openStart":10330,"attrEnd":10370,"openEnd":10371,"textRuns":[[10371,10377]],"parentId":"html:d956d951:27","childIds":[],"line":675,"column":7,"closeStart":10377,"closeEnd":10386},{"id":"html:d956d951:29","tag":"button","openStart":10393,"attrEnd":10421,"openEnd":10422,"textRuns":[[10422,10428]],"parentId":"html:d956d951:27","childIds":[],"line":676,"column":7,"closeStart":10428,"closeEnd":10437},{"id":"html:d956d951:30","tag":"button","openStart":10444,"attrEnd":10475,"openEnd":10476,"textRuns":[[10476,10482]],"parentId":"html:d956d951:27","childIds":[],"line":677,"column":7,"closeStart":10482,"closeEnd":10491},{"id":"html:d956d951:31","tag":"div","openStart":10515,"attrEnd":10579,"openEnd":10580,"textRuns":[[10580,10586],[10625,10630],[10845,10851],[10870,10875],[11044,11050],[11080,11085],[11815,11821],[11842,11847],[12109,12115],[12133,12138],[12277,12283],[12573,12579],[12612,12617],[13028,13031]],"parentId":"html:d956d951:5","childIds":["html:d956d951:32","html:d956d951:35","html:d956d951:38","html:d956d951:52","html:d956d951:57","html:d956d951:59","html:d956d951:69"],"line":681,"column":3,"closeStart":13031,"closeEnd":13037,"styleAttr":[10565,10578]},{"id":"html:d956d951:32","tag":"div","openStart":10630,"attrEnd":10656,"openEnd":10657,"textRuns":[[10657,10664],[10711,10718],[10834,10839]],"parentId":"html:d956d951:31","childIds":["html:d956d951:33","html:d956d951:34"],"line":684,"column":5,"closeStart":10839,"closeEnd":10845},{"id":"html:d956d951:33","tag":"div","openStart":10664,"attrEnd":10704,"openEnd":10705,"textRuns":[],"parentId":"html:d956d951:32","childIds":[],"line":685,"column":7,"closeStart":10705,"closeEnd":10711},{"id":"html:d956d951:34","tag":"button","openStart":10718,"attrEnd":10806,"openEnd":10807,"textRuns":[[10807,10825]],"parentId":"html:d956d951:32","childIds":[],"line":686,"column":7,"closeStart":10825,"closeEnd":10834},{"id":"html:d956d951:35","tag":"div","openStart":10875,"attrEnd":10895,"openEnd":10896,"textRuns":[[10896,10903],[10965,10972],[11033,11038]],"parentId":"html:d956d951:31","childIds":["html:d956d951:36","html:d956d951:37"],"line":690,"column":5,"closeStart":11038,"closeEnd":11044},{"id":"html:d956d951:36","tag":"button","openStart":10903,"attrEnd":10949,"openEnd":10950,"textRuns":[[10950,10956]],"parentId":"html:d956d951:35","childIds":[],"line":691,"column":7,"closeStart":10956,"closeEnd":10965},{"id":"html:d956d951:37","tag":"button","openStart":10972,"attrEnd":11011,"openEnd":11012,"textRuns":[[11012,11024]],"parentId":"html:d956d951:35","childIds":[],"line":692,"column":7,"closeStart":11024,"closeEnd":11033},{"id":"html:d956d951:38","tag":"div","openStart":11085,"attrEnd":11124,"openEnd":11125,"textRuns":[[11125,11132],[11804,11809]],"parentId":"html:d956d951:31","childIds":["html:d956d951:39"],"line":696,"column":5,"closeStart":11809,"closeEnd":11815},{"id":"html:d956d951:39","tag":"div","openStart":11132,"attrEnd":11159,"openEnd":11160,"textRuns":[[11160,11169],[11322,11331],[11473,11482],[11632,11641],[11791,11798]],"parentId":"html:d956d951:38","childIds":["html:d956d951:40","html:d956d951:43","html:d956d951:46","html:d956d951:49"],"line":697,"column":7,"closeStart":11798,"closeEnd":11804},{"id":"html:d956d951:40","tag":"div","openStart":11169,"attrEnd":11190,"openEnd":11191,"textRuns":[[11191,11202],[11249,11260],[11307,11316]],"parentId":"html:d956d951:39","childIds":["html:d956d951:41","html:d956d951:42"],"line":698,"column":9,"closeStart":11316,"closeEnd":11322},{"id":"html:d956d951:41","tag":"div","openStart":11202,"attrEnd":11224,"openEnd":11225,"textRuns":[[11225,11243]],"parentId":"html:d956d951:40","childIds":[],"line":699,"column":11,"closeStart":11243,"closeEnd":11249},{"id":"html:d956d951:42","tag":"div","openStart":11260,"attrEnd":11300,"openEnd":11301,"textRuns":[],"parentId":"html:d956d951:40","childIds":[],"line":700,"column":11,"closeStart":11301,"closeEnd":11307},{"id":"html:d956d951:43","tag":"div","openStart":11331,"attrEnd":11352,"openEnd":11353,"textRuns":[[11353,11364],[11405,11416],[11458,11467]],"parentId":"html:d956d951:39","childIds":["html:d956d951:44","html:d956d951:45"],"line":702,"column":9,"closeStart":11467,"closeEnd":11473},{"id":"html:d956d951:44","tag":"div","openStart":11364,"attrEnd":11386,"openEnd":11387,"textRuns":[[11387,11399]],"parentId":"html:d956d951:43","childIds":[],"line":703,"column":11,"closeStart":11399,"closeEnd":11405},{"id":"html:d956d951:45","tag":"div","openStart":11416,"attrEnd":11451,"openEnd":11452,"textRuns":[],"parentId":"html:d956d951:43","childIds":[],"line":704,"column":11,"closeStart":11452,"closeEnd":11458},{"id":"html:d956d951:46","tag":"div","openStart":11482,"attrEnd":11503,"openEnd":11504,"textRuns":[[11504,11515],[11559,11570],[11617,11626]],"parentId":"html:d956d951:39","childIds":["html:d956d951:47","html:d956d951:48"],"line":706,"column":9,"closeStart":11626,"closeEnd":11632},{"id":"html:d956d951:47","tag":"div","openStart":11515,"attrEnd":11537,"openEnd":11538,"textRuns":[[11538,11553]],"parentId":"html:d956d951:46","childIds":[],"line":707,"column":11,"closeStart":11553,"closeEnd":11559},{"id":"html:d956d951:48","tag":"div","openStart":11570,"attrEnd":11610,"openEnd":11611,"textRuns":[],"parentId":"html:d956d951:46","childIds":[],"line":708,"column":11,"closeStart":11611,"closeEnd":11617},{"id":"html:d956d951:49","tag":"div","openStart":11641,"attrEnd":11662,"openEnd":11663,"textRuns":[[11663,11674],[11718,11729],[11776,11785]],"parentId":"html:d956d951:39","childIds":["html:d956d951:50","html:d956d951:51"],"line":710,"column":9,"closeStart":11785,"closeEnd":11791},{"id":"html:d956d951:50","tag":"div","openStart":11674,"attrEnd":11696,"openEnd":11697,"textRuns":[[11697,11712]],"parentId":"html:d956d951:49","childIds":[],"line":711,"column":11,"closeStart":11712,"closeEnd":11718},{"id":"html:d956d951:51","tag":"div","openStart":11729,"attrEnd":11769,"openEnd":11770,"textRuns":[],"parentId":"html:d956d951:49","childIds":[],"line":712,"column":11,"closeStart":11770,"closeEnd":11776},{"id":"html:d956d951:52","tag":"div","openStart":11847,"attrEnd":11879,"openEnd":11880,"textRuns":[[11880,11887],[12098,12103]],"parentId":"html:d956d951:31","childIds":["html:d956d951:53"],"line":718,"column":5,"closeStart":12103,"closeEnd":12109},{"id":"html:d956d951:53","tag":"div","openStart":11887,"attrEnd":11917,"openEnd":11918,"textRuns":[[11918,11927],[12085,12092]],"parentId":"html:d956d951:52","childIds":["html:d956d951:54"],"line":719,"column":7,"closeStart":12092,"closeEnd":12098},{"id":"html:d956d951:54","tag":"div","openStart":11927,"attrEnd":11953,"openEnd":11954,"textRuns":[[11954,11965],[12011,12022],[12070,12079]],"parentId":"html:d956d951:53","childIds":["html:d956d951:55","html:d956d951:56"],"line":720,"column":9,"closeStart":12079,"closeEnd":12085},{"id":"html:d956d951:55","tag":"div","openStart":11965,"attrEnd":11992,"openEnd":11993,"textRuns":[[11993,12005]],"parentId":"html:d956d951:54","childIds":[],"line":721,"column":11,"closeStart":12005,"closeEnd":12011},{"id":"html:d956d951:56","tag":"div","openStart":12022,"attrEnd":12063,"openEnd":12064,"textRuns":[],"parentId":"html:d956d951:54","childIds":[],"line":722,"column":11,"closeStart":12064,"closeEnd":12070},{"id":"html:d956d951:57","tag":"div","openStart":12138,"attrEnd":12164,"openEnd":12165,"textRuns":[[12165,12172],[12266,12271]],"parentId":"html:d956d951:31","childIds":["html:d956d951:58"],"line":728,"column":5,"closeStart":12271,"closeEnd":12277},{"id":"html:d956d951:58","tag":"h4","openStart":12172,"attrEnd":12192,"openEnd":12193,"textRuns":[[12193,12261]],"parentId":"html:d956d951:57","childIds":[],"line":729,"column":7,"closeStart":12261,"closeEnd":12266},{"id":"html:d956d951:59","tag":"table","openStart":12283,"attrEnd":12289,"openEnd":12290,"textRuns":[[12290,12297],[12520,12527],[12560,12565]],"parentId":"html:d956d951:31","childIds":["html:d956d951:60","html:d956d951:68"],"line":732,"column":5,"closeStart":12565,"closeEnd":12573},{"id":"html:d956d951:60","tag":"thead","openStart":12297,"attrEnd":12303,"openEnd":12304,"textRuns":[[12304,12313],[12505,12512]],"parentId":"html:d956d951:59","childIds":["html:d956d951:61"],"line":733,"column":7,"closeStart":12512,"closeEnd":12520},{"id":"html:d956d951:61","tag":"tr","openStart":12313,"attrEnd":12316,"openEnd":12317,"textRuns":[[12317,12328],[12343,12354],[12375,12386],[12407,12418],[12433,12444],[12459,12470],[12491,12500]],"parentId":"html:d956d951:60","childIds":["html:d956d951:62","html:d956d951:63","html:d956d951:64","html:d956d951:65","html:d956d951:66","html:d956d951:67"],"line":734,"column":9,"closeStart":12500,"closeEnd":12505},{"id":"html:d956d951:62","tag":"th","openStart":12328,"attrEnd":12331,"openEnd":12332,"textRuns":[[12332,12338]],"parentId":"html:d956d951:61","childIds":[],"line":735,"column":11,"closeStart":12338,"closeEnd":12343},{"id":"html:d956d951:63","tag":"th","openStart":12354,"attrEnd":12357,"openEnd":12358,"textRuns":[[12358,12370]],"parentId":"html:d956d951:61","childIds":[],"line":736,"column":11,"closeStart":12370,"closeEnd":12375},{"id":"html:d956d951:64","tag":"th","openStart":12386,"attrEnd":12389,"openEnd":12390,"textRuns":[[12390,12402]],"parentId":"html:d956d951:61","childIds":[],"line":737,"column":11,"closeStart":12402,"closeEnd":12407},{"id":"html:d956d951:65","tag":"th","openStart":12418,"attrEnd":12421,"openEnd":12422,"textRuns":[[12422,12428]],"parentId":"html:d956d951:61","childIds":[],"line":738,"column":11,"closeStart":12428,"closeEnd":12433},{"id":"html:d956d951:66","tag":"th","openStart":12444,"attrEnd":12447,"openEnd":12448,"textRuns":[[12448,12454]],"parentId":"html:d956d951:61","childIds":[],"line":739,"column":11,"closeStart":12454,"closeEnd":12459},{"id":"html:d956d951:67","tag":"th","openStart":12470,"attrEnd":12473,"openEnd":12474,"textRuns":[[12474,12486]],"parentId":"html:d956d951:61","childIds":[],"line":740,"column":11,"closeStart":12486,"closeEnd":12491},{"id":"html:d956d951:68","tag":"tbody","openStart":12527,"attrEnd":12551,"openEnd":12552,"textRuns":[],"parentId":"html:d956d951:59","childIds":[],"line":743,"column":7,"closeStart":12552,"closeEnd":12560},{"id":"html:d956d951:69","tag":"div","openStart":12617,"attrEnd":12639,"openEnd":12640,"textRuns":[[12640,12647],[12693,12700],[12741,12748],[13017,13022]],"parentId":"html:d956d951:31","childIds":["html:d956d951:70","html:d956d951:71","html:d956d951:72"],"line":747,"column":5,"closeStart":13022,"closeEnd":13028},{"id":"html:d956d951:70","tag":"div","openStart":12647,"attrEnd":12668,"openEnd":12669,"textRuns":[[12669,12687]],"parentId":"html:d956d951:69","childIds":[],"line":748,"column":7,"closeStart":12687,"closeEnd":12693},{"id":"html:d956d951:71","tag":"div","openStart":12700,"attrEnd":12734,"openEnd":12735,"textRuns":[],"parentId":"html:d956d951:69","childIds":[],"line":749,"column":7,"closeStart":12735,"closeEnd":12741},{"id":"html:d956d951:72","tag":"div","openStart":12748,"attrEnd":12772,"openEnd":12773,"textRuns":[[12773,12782],[12884,12893],[13004,13011]],"parentId":"html:d956d951:69","childIds":["html:d956d951:73","html:d956d951:74"],"line":750,"column":7,"closeStart":13011,"closeEnd":13017},{"id":"html:d956d951:73","tag":"button","openStart":12782,"attrEnd":12850,"openEnd":12851,"textRuns":[[12851,12875]],"parentId":"html:d956d951:72","childIds":[],"line":751,"column":9,"closeStart":12875,"closeEnd":12884},{"id":"html:d956d951:74","tag":"button","openStart":12893,"attrEnd":12969,"openEnd":12970,"textRuns":[[12970,12995]],"parentId":"html:d956d951:72","childIds":[],"line":752,"column":9,"closeStart":12995,"closeEnd":13004}]}</script>
+<meta charset="UTF-8" data-inspector-id="html:d956d951:2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-inspector-id="html:d956d951:3">
 <title>本息平均攤還試算</title>
 <style>
 :root{
@@ -384,25 +386,46 @@ tr.year-start td{
   box-shadow:0 3px 0 #003399;
 }
 
-.tip-wrap{
-  margin-top:16px;
-  padding:14px;
-  border-radius:15px;
+/* ===== 訊息文字（一般顯示） ===== */
+.msg-block{
+  margin-top:20px;
+  padding:16px;
+  border-radius:16px;
   background:#e8f1ff;
   border:1px dashed #9cb6e8;
 }
 
-.tip-text{
+.msg-head{
   font-size:14px;
-  color:#111;
+  font-weight:700;
+  color:#003399;
   margin-bottom:10px;
-  line-height:1.7;
 }
 
-.copy-btn,
-.snap-btn{
-  padding:8px 13px;
+.msg-body{
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-size:16px;
+  line-height:1.78;
+  letter-spacing:.2px;
+  color:#111;
+  background:#fff;
+  border:1px solid #dce8fb;
+  border-radius:12px;
+  padding:14px 16px;
+}
+
+.tip-actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.tip-actions button{
   font-size:13px;
+  padding:8px 15px;
 }
 
 .copy-btn{
@@ -413,6 +436,99 @@ tr.year-start td{
 .snap-btn{
   background:#335599;
   box-shadow:0 3px 0 #002266;
+}
+
+/* ===== 手機版：以 iPhone X（375pt）介面尺寸調整 ===== */
+body[data-mode="mobile"]{
+  padding:0;
+  background:#eef4fd;
+}
+
+body[data-mode="mobile"] .wrap{
+  max-width:375px;
+  margin:0 auto;
+  border-radius:14px;
+}
+
+body[data-mode="mobile"] .title-bar{
+  font-size:17px;
+  letter-spacing:1px;
+  padding:16px 12px;
+}
+
+body[data-mode="mobile"] .result-block{
+  padding:12px;
+}
+
+body[data-mode="mobile"] .param-strip{
+  font-size:12px;
+  line-height:1.55;
+  gap:3px 9px;
+}
+
+body[data-mode="mobile"] .btn-toggle-full{
+  font-size:12px;
+  padding:7px 12px;
+}
+
+body[data-mode="mobile"] .tab-btn{
+  font-size:13px;
+  padding:8px 13px;
+}
+
+body[data-mode="mobile"] .sum-label{
+  font-size:12.5px;
+  margin-bottom:8px;
+}
+
+body[data-mode="mobile"] .sum-value{
+  font-size:19px;
+}
+
+body[data-mode="mobile"] .sum-card{
+  padding:12px 10px 12px 15px;
+}
+
+body[data-mode="mobile"] .result-summary{
+  gap:9px;
+  margin-bottom:14px;
+}
+
+body[data-mode="mobile"] h4{
+  font-size:13px;
+}
+
+body[data-mode="mobile"] th{
+  font-size:11px;
+  padding:7px 2px;
+}
+
+body[data-mode="mobile"] td{
+  font-size:11.5px;
+  padding:6px 2px;
+}
+
+body[data-mode="mobile"] .msg-block{
+  padding:12px;
+  border-radius:14px;
+  margin-top:14px;
+}
+
+body[data-mode="mobile"] .msg-head{
+  font-size:12.5px;
+  margin-bottom:8px;
+}
+
+body[data-mode="mobile"] .msg-body{
+  font-size:14px;
+  line-height:1.72;
+  padding:12px 13px;
+  border-radius:10px;
+}
+
+body[data-mode="mobile"] .tip-actions button{
+  font-size:12px;
+  padding:7px 12px;
 }
 
 /* 手機版 */
@@ -467,6 +583,14 @@ tr.year-start td{
     font-size:11px;
     padding:6px 2px;
   }
+
+  .phone{
+    width:100%;
+  }
+
+  .phone-screen{
+    height:560px;
+  }
 }
 
 @media print{
@@ -477,7 +601,9 @@ tr.year-start td{
   .vt-toggle-row,
   .input-area,
   .btn-group,
-  button:not(.keep-print){
+  button:not(.keep-print),
+  .msg-head,
+  .tip-actions{
     display:none !important;
   }
 
@@ -495,123 +621,138 @@ tr.year-start td{
   .tab-panel,
   .detail-header,
   table,
-  .tip-wrap{
+  .msg-block{
     page-break-inside:avoid;
+  }
+
+  .msg-block{
+    background:#fff;
+    border:none;
+    padding:0;
+  }
+
+  .msg-body{
+    border:none;
+    padding:0 0 6px;
   }
 }
 </style>
 </head>
-<body data-mode="web">
-<div class="wrap">
-  <div class="title-bar">本息平均攤還試算</div>
+<body data-mode="web" data-inspector-id="html:d956d951:4">
+<div class="wrap" data-inspector-id="html:d956d951:5">
+  <div class="title-bar" data-inspector-id="html:d956d951:6">本息平均攤還試算</div>
 
-  <div class="vt-toggle-row">
-    <button class="vt-btn active" data-mode="web">網頁版</button>
-    <button class="vt-btn" data-mode="mobile">手機版</button>
+  <div class="vt-toggle-row" data-inspector-id="html:d956d951:7">
+    <button class="vt-btn active" data-mode="web" data-inspector-id="html:d956d951:8">網頁版</button>
+    <button class="vt-btn" data-mode="mobile" data-inspector-id="html:d956d951:9">手機版</button>
   </div>
 
-  <div class="input-area">
-    <div class="input-row">
-      <label>貸款金額（萬元）</label>
-      <input type="number" id="principal" value="">
+  <div class="input-area" data-inspector-id="html:d956d951:10">
+    <div class="input-row" data-inspector-id="html:d956d951:11">
+      <label data-inspector-id="html:d956d951:12">貸款金額（萬元）</label>
+      <input type="number" id="principal" value="" data-inspector-id="html:d956d951:13">
     </div>
 
-    <div class="input-row">
-      <label>貸款年數</label>
-      <input type="number" id="loanYear" value="">
+    <div class="input-row" data-inspector-id="html:d956d951:14">
+      <label data-inspector-id="html:d956d951:15">貸款年數</label>
+      <input type="number" id="loanYear" value="" data-inspector-id="html:d956d951:16">
     </div>
 
-    <div class="input-row">
-      <label>貸款起始（民國年月）</label>
-      <div class="inline-group">
-        <input type="number" id="rocYear" value="">
-        <span class="unit">年</span>
-        <input type="number" id="rocMonth" value="">
-        <span class="unit">月</span>
+    <div class="input-row" data-inspector-id="html:d956d951:17">
+      <label data-inspector-id="html:d956d951:18">貸款起始（民國年月）</label>
+      <div class="inline-group" data-inspector-id="html:d956d951:19">
+        <input type="number" id="rocYear" value="" data-inspector-id="html:d956d951:20">
+        <span class="unit" data-inspector-id="html:d956d951:21">年</span>
+        <input type="number" id="rocMonth" value="" data-inspector-id="html:d956d951:22">
+        <span class="unit" data-inspector-id="html:d956d951:23">月</span>
       </div>
     </div>
 
-    <div class="input-row">
-      <label>年利率（%）</label>
-      <input type="number" step="0.01" id="rate" value="3.3">
+    <div class="input-row" data-inspector-id="html:d956d951:24">
+      <label data-inspector-id="html:d956d951:25">年利率（%）</label>
+      <input type="number" step="0.01" id="rate" value="3.3" data-inspector-id="html:d956d951:26">
     </div>
 
-    <div class="btn-group">
-      <button class="primary" onclick="calc()">試算</button>
-      <button onclick="clearAll()">清除</button>
-      <button onclick="printResult()">列印</button>
+    <div class="btn-group" data-inspector-id="html:d956d951:27">
+      <button class="primary" onclick="calc()" data-inspector-id="html:d956d951:28">試算</button>
+      <button onclick="clearAll()" data-inspector-id="html:d956d951:29">清除</button>
+      <button onclick="printResult()" data-inspector-id="html:d956d951:30">列印</button>
     </div>
   </div>
 
-  <div class="result-block" id="resultBlock" style="display:none;">
+  <div class="result-block" id="resultBlock" style="display:none;" data-inspector-id="html:d956d951:31">
 
     <!-- 上方參數列 + 右側按鈕 -->
-    <div class="result-topbar">
-      <div class="param-strip" id="paramStrip"></div>
-      <button class="btn-toggle-full keep-print" id="toggleFullBtn" onclick="toggleFullList()">顯示全部期數</button>
+    <div class="result-topbar" data-inspector-id="html:d956d951:32">
+      <div class="param-strip" id="paramStrip" data-inspector-id="html:d956d951:33"></div>
+      <button class="btn-toggle-full keep-print" id="toggleFullBtn" onclick="toggleFullList()" data-inspector-id="html:d956d951:34">顯示全部期數</button>
     </div>
 
     <!-- Tab 切換 -->
-    <div class="tab-bar">
-      <button class="tab-btn active" data-tab="tab1">總覽</button>
-      <button class="tab-btn" data-tab="tab2">利息拆解</button>
+    <div class="tab-bar" data-inspector-id="html:d956d951:35">
+      <button class="tab-btn active" data-tab="tab1" data-inspector-id="html:d956d951:36">總覽</button>
+      <button class="tab-btn" data-tab="tab2" data-inspector-id="html:d956d951:37">利息拆解</button>
     </div>
 
     <!-- 總覽：四張卡片 -->
-    <div class="tab-panel active" id="tab1">
-      <div class="result-summary">
-        <div class="sum-card">
-          <div class="sum-label">每月應繳金額</div>
-          <div class="sum-value" id="monthPayText"></div>
+    <div class="tab-panel active" id="tab1" data-inspector-id="html:d956d951:38">
+      <div class="result-summary" data-inspector-id="html:d956d951:39">
+        <div class="sum-card" data-inspector-id="html:d956d951:40">
+          <div class="sum-label" data-inspector-id="html:d956d951:41">每月應繳金額</div>
+          <div class="sum-value" id="monthPayText" data-inspector-id="html:d956d951:42"></div>
         </div>
-        <div class="sum-card">
-          <div class="sum-label">貸款本金</div>
-          <div class="sum-value" id="priText"></div>
+        <div class="sum-card" data-inspector-id="html:d956d951:43">
+          <div class="sum-label" data-inspector-id="html:d956d951:44">貸款本金</div>
+          <div class="sum-value" id="priText" data-inspector-id="html:d956d951:45"></div>
         </div>
-        <div class="sum-card">
-          <div class="sum-label">總利息金額</div>
-          <div class="sum-value" id="totalIntText"></div>
+        <div class="sum-card" data-inspector-id="html:d956d951:46">
+          <div class="sum-label" data-inspector-id="html:d956d951:47">總利息金額</div>
+          <div class="sum-value" id="totalIntText" data-inspector-id="html:d956d951:48"></div>
         </div>
-        <div class="sum-card">
-          <div class="sum-label">總繳款金額</div>
-          <div class="sum-value" id="totalPayText"></div>
+        <div class="sum-card" data-inspector-id="html:d956d951:49">
+          <div class="sum-label" data-inspector-id="html:d956d951:50">總繳款金額</div>
+          <div class="sum-value" id="totalPayText" data-inspector-id="html:d956d951:51"></div>
         </div>
       </div>
     </div>
 
     <!-- 利息拆解 -->
-    <div class="tab-panel" id="tab2">
-      <div class="interest-analysis">
-        <div class="analysis-card">
-          <div class="analysis-label">利息占比</div>
-          <div class="analysis-value" id="rateText"></div>
+    <div class="tab-panel" id="tab2" data-inspector-id="html:d956d951:52">
+      <div class="interest-analysis" data-inspector-id="html:d956d951:53">
+        <div class="analysis-card" data-inspector-id="html:d956d951:54">
+          <div class="analysis-label" data-inspector-id="html:d956d951:55">利息占比</div>
+          <div class="analysis-value" id="rateText" data-inspector-id="html:d956d951:56"></div>
         </div>
       </div>
     </div>
 
     <!-- 明細表 -->
-    <div class="detail-header">
-      <h4 id="detailTitle">還款明細表（僅顯示前8期與後8期，中間期數省略）</h4>
+    <div class="detail-header" data-inspector-id="html:d956d951:57">
+      <h4 id="detailTitle" data-inspector-id="html:d956d951:58">還款明細表（僅顯示前8期與後8期，中間期數省略）</h4>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>期數</th>
-          <th>繳款日期</th>
-          <th>每月應繳</th>
-          <th>本金</th>
-          <th>利息</th>
-          <th>剩餘本金</th>
+    <table data-inspector-id="html:d956d951:59">
+      <thead data-inspector-id="html:d956d951:60">
+        <tr data-inspector-id="html:d956d951:61">
+          <th data-inspector-id="html:d956d951:62">期數</th>
+          <th data-inspector-id="html:d956d951:63">繳款日期</th>
+          <th data-inspector-id="html:d956d951:64">每月應繳</th>
+          <th data-inspector-id="html:d956d951:65">本金</th>
+          <th data-inspector-id="html:d956d951:66">利息</th>
+          <th data-inspector-id="html:d956d951:67">剩餘本金</th>
         </tr>
       </thead>
-      <tbody id="scheduleBody"></tbody>
+      <tbody id="scheduleBody" data-inspector-id="html:d956d951:68"></tbody>
     </table>
 
-    <div class="tip-wrap">
-      <div class="tip-text" id="autoTip"></div>
-      <button class="copy-btn keep-print" id="copyBtn" onclick="copyTip()">一鍵複製這段文字</button>
-      <button class="snap-btn keep-print" id="snapBtn" onclick="openWinSnipping()">系統截圖(Win+Shift+S)</button>
+    <!-- ===== 訊息文字 ===== -->
+    <div class="msg-block" data-inspector-id="html:d956d951:69">
+      <div class="msg-head" data-inspector-id="html:d956d951:70">試算說明文字</div>
+      <div class="msg-body" id="msgBody" data-inspector-id="html:d956d951:71"></div>
+      <div class="tip-actions" data-inspector-id="html:d956d951:72">
+        <button class="copy-btn keep-print" id="copyBtn" onclick="copyTip()" data-inspector-id="html:d956d951:73">一鍵複製這段文字</button>
+        <button class="snap-btn keep-print" id="snapBtn" onclick="openWinSnipping()" data-inspector-id="html:d956d951:74">系統截圖(Win+Shift+S)</button>
+      </div>
     </div>
   </div>
 </div>
@@ -653,6 +794,13 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     document.getElementById(t).classList.add('active');
   };
 });
+
+function numText(v){
+  if(Math.abs(v - Math.round(v)) < 1e-9){
+    return Math.round(v).toLocaleString();
+  }
+  return v.toLocaleString(undefined,{maximumFractionDigits:2});
+}
 
 function calc(){
   const PWan = Number(document.getElementById('principal').value);
@@ -734,6 +882,34 @@ function toggleFullList(){
   renderResult();
 }
 
+// 依年數產生提前清償條款：5、7 年綁約 2 年；10 年綁約 3 年；其餘不顯示
+function penaltyBlock(year){
+  if(year === 5 || year === 7){
+    return '本方案綁約期間為 2 年，相關提前清償規定如下：\n' +
+           '綁約期間 2 年內提前清償，將依約收取貸款本金 0.5%～0.75% 之違約金。\n' +
+           '綁約期滿 2 年後提前清償，則免收提前清償違約金。';
+  }
+  if(year === 10){
+    return '本方案綁約期間為 3 年，相關提前清償規定如下：\n' +
+           '綁約期間 3 年內提前清償，將依約收取貸款本金 0.5%～1% 之違約金。\n' +
+           '綁約期滿 3 年後提前清償，則免收提前清償違約金。';
+  }
+  return '';
+}
+
+function buildMessage(d, monthPayRound){
+  const main =
+    '您好，依您目前的需求，為您試算以下貸款方案：\n' +
+    '貸款金額：新臺幣 ' + numText(d.PWan) + ' 萬元\n' +
+    '貸款期間：' + d.year + ' 年（共 ' + (d.year * 12) + ' 期）\n' +
+    '還款方式：本利平均攤還\n' +
+    '每月應繳金額：約新臺幣 ' + monthPayRound.toLocaleString() + ' 元。\n' +
+    '再請您協助確認每月還款金額是否符合您的財務規劃及還款能力。';
+
+  const penalty = penaltyBlock(d.year);
+  return penalty ? (main + '\n\n' + penalty) : main;
+}
+
 function renderResult(){
   if(!lastCalc) return;
 
@@ -748,23 +924,13 @@ function renderResult(){
 
   const monthPayRound = Math.round(d.monthPay);
   document.getElementById('monthPayText').innerText = monthPayRound.toLocaleString() + ' 元';
-  document.getElementById('priText').innerText = d.PWan.toLocaleString() + ' 萬';
+  document.getElementById('priText').innerText = numText(d.PWan) + ' 萬';
   document.getElementById('totalPayText').innerText = Math.round(d.P + d.totalInterest).toLocaleString() + ' 元';
   document.getElementById('totalIntText').innerText = Math.round(d.totalInterest).toLocaleString() + ' 元';
 
-  // 判斷綁約規則
-  let penaltyText = "";
-  if(d.year === 5 || d.year ===7){
-    penaltyText = "本方案分期"+d.year+"年，綁約2年；2年內結清違約金0.5-0.75％，滿2年後結清無違約金。";
-  }else if(d.year ===10){
-    penaltyText = "本方案分期10年，綁約3年；3年內結清違約金0.5-1％，滿3年後結清無違約金。";
-  }else{
-    penaltyText = "無。";
-  }
-
-  const totalPeriod = d.year * 12;
-  tipContent = '幫您試算的是貸款金額' + d.PWan.toLocaleString() + '萬，分期' + d.year + '年' + totalPeriod + '期，方案是本利攤還每月應繳金額,您在看一下月付您能不能負擔' + monthPayRound.toLocaleString() + '元。\n' + penaltyText;
-  document.getElementById('autoTip').innerText = tipContent;
+  // 說明文案
+  tipContent = buildMessage(d, monthPayRound);
+  document.getElementById('msgBody').innerText = tipContent;
 
   if(document.getElementById('rateText')){
     document.getElementById('rateText').innerText = (d.totalInterest / (d.P + d.totalInterest) * 100).toFixed(2) + ' %';
@@ -817,31 +983,6 @@ function addRow(tbody, r){
   tbody.appendChild(tr);
 }
 
-async function copyTip(){
-  const btn = document.getElementById('copyBtn');
-  try{
-    await navigator.clipboard.writeText(tipContent);
-    const oldText = btn.innerText;
-    btn.innerText = '已複製';
-    setTimeout(function(){ btn.innerText = oldText; }, 1200);
-  }catch(e){}
-}
-
-function openWinSnipping(){
-  const btn = document.getElementById('snapBtn');
-  const oldText = btn.innerText;
-  btn.innerText = '已開啟截圖';
-  setTimeout(function(){ btn.innerText = oldText; }, 1200);
-}
-
-function backToInput(){
-  lastCalc = null;
-  tipContent = '';
-  showAll = false;
-  document.querySelector('.input-area').style.display = 'block';
-  document.getElementById('resultBlock').style.display = 'none';
-}
-
 function clearAll(){
   document.getElementById('principal').value = '';
   document.getElementById('loanYear').value = '';
@@ -861,3 +1002,4 @@ function clearAll(){
 </script>
 </body>
 </html>
+<iframe id="miaoda-html-comment" src="https://comment.doubao.link/iframe" title="评论" allow="clipboard-write; clipboard-read" referrerpolicy="no-referrer" style="position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:2147482000;clip-path:inset(100%);color-scheme:light"></iframe>
