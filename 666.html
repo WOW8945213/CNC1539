@@ -755,15 +755,15 @@ function renderResult(){
   // 判斷綁約規則
   let penaltyText = "";
   if(d.year === 5 || d.year ===7){
-    penaltyText = "✅ 本方案分期"+d.year+"年，綁約2年；2年內結清違約金0.5-0.75％，滿2年後結清無違約金。";
+    penaltyText = "本方案分期"+d.year+"年，綁約2年；2年內結清違約金0.5-0.75％，滿2年後結清無違約金。";
   }else if(d.year ===10){
-    penaltyText = "✅ 本方案分期10年，綁約3年；3年內結清違約金0.5-1％，滿3年後結清無違約金。";
+    penaltyText = "本方案分期10年，綁約3年；3年內結清違約金0.5-1％，滿3年後結清無違約金。";
   }else{
-    penaltyText = "⚠️ 目前未設定該年期對應綁約規則，請另行確認違約金條款。";
+    penaltyText = "無。";
   }
 
   const totalPeriod = d.year * 12;
-  tipContent = '幫您試算的是貸款金額' + d.PWan.toLocaleString() + '萬，分期' + d.year + '年' + totalPeriod + '期，每月應繳金額,您在看一下月付您能不能負擔' + monthPayRound.toLocaleString() + '元。\n' + penaltyText;
+  tipContent = '幫您試算的是貸款金額' + d.PWan.toLocaleString() + '萬，分期' + d.year + '年' + totalPeriod + '期，方案是本利攤還每月應繳金額,您在看一下月付您能不能負擔' + monthPayRound.toLocaleString() + '元。\n' + penaltyText;
   document.getElementById('autoTip').innerText = tipContent;
 
   if(document.getElementById('rateText')){
