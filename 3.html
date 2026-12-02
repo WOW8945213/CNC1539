@@ -11,60 +11,68 @@
 <title>本息平均攤還試算</title>
 <style>
 :root{
-  --ink:#17243a;
-  --navy:#102b55;
-  --navy-deep:#0a1f40;
-  --blue:#24548a;
-  --blue-soft:#edf3fa;
-  --line:#d7e1ed;
-  --muted:#68788d;
-  --paper:#ffffff;
-  --page:#f2f5f8;
-  --accent:#b9975b;
-  --shadow:0 12px 32px rgba(16,43,85,.09);
+  --ink:#243b35;
+  --navy:#174f50;
+  --navy-deep:#123d43;
+  --blue:#3786a0;
+  --blue-soft:#e5f3f1;
+  --line:#c9ded1;
+  --muted:#71867c;
+  --paper:#fffdf2;
+  --page:#e9f3e9;
+  --accent:#d4a95d;
+  --shadow:0 14px 34px rgba(34,83,67,.13);
 }
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
 html{scroll-behavior:smooth}
-body{margin:0;padding:24px 16px;color:var(--ink);background:var(--page);overflow-x:hidden}
-.wrap{width:100%;max-width:1080px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.title-bar{position:relative;padding:25px 22px;text-align:center;color:#fff;font-size:23px;font-weight:750;letter-spacing:2px;background:linear-gradient(115deg,var(--navy-deep),var(--navy) 65%,#315d8d)}
-.title-bar:after{content:"LOAN REPAYMENT PLAN";display:block;margin-top:7px;color:#d9e4f1;font-size:9px;font-weight:500;letter-spacing:3px}
-.vt-toggle-row{display:flex;gap:8px;padding:10px 16px;background:#f7f9fc;border-bottom:1px solid var(--line)}
-.vt-btn{flex:1;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--navy);font-size:14px;font-weight:700;cursor:pointer}
-.vt-btn.active{background:var(--navy);color:#fff;box-shadow:0 3px 9px rgba(16,43,85,.16)}
-.input-area{padding:24px 28px;background:#fbfcfe}
+body{margin:0;padding:24px 16px;color:var(--ink);background:radial-gradient(ellipse at 12% 8%,#d8ebd8 0,transparent 34%),radial-gradient(ellipse at 90% 18%,#d9edf0 0,transparent 32%),var(--page);overflow-x:hidden}
+.wrap{width:100%;max-width:1080px;margin:0 auto;background:var(--paper);border:2px solid #b8d4bf;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.title-bar{position:relative;padding:28px 22px;text-align:center;color:#fff9df;font-size:24px;font-weight:850;letter-spacing:2px;background:linear-gradient(120deg,#2e7771 0%,#3d91a1 48%,#83b89b 100%);text-shadow:0 2px 4px rgba(16,55,50,.22);overflow:hidden}
+.title-bar:before,.title-bar:after{content:"";position:absolute;pointer-events:none}
+.title-bar:before{width:220px;height:90px;left:-45px;bottom:-52px;border-radius:50%;background:rgba(216,238,185,.24);box-shadow:160px -25px 0 5px rgba(255,255,255,.09),720px -6px 0 16px rgba(219,239,194,.18)}
+.title-bar:after{content:"WOODLAND LOAN PLANNER";display:block;position:relative;margin-top:7px;color:#e4f4d9;font-size:9px;font-weight:600;letter-spacing:4px}
+.vt-toggle-row{display:flex;gap:8px;padding:10px 16px;background:#f4f7e9;border-bottom:1px solid var(--line)}
+.vt-btn{flex:1;padding:10px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--navy);font-size:14px;font-weight:750;cursor:pointer}
+.vt-btn.active{background:#2f7770;color:#fffdf2;box-shadow:0 4px 10px rgba(31,95,82,.18)}
+.input-area{padding:24px 28px;background:linear-gradient(135deg,#fbf8e9,#edf6e9)}
 .input-row{display:flex;align-items:center;gap:14px;margin:12px 0}
-.input-row label{width:190px;padding:3px;color:var(--navy);font-size:14px;font-weight:700}
-.input-row input{width:240px;min-width:0;padding:11px 13px;border:1px solid #c7d3e1;border-radius:9px;background:#fff;color:var(--ink);font-size:15px;outline:none}
-.input-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,84,138,.12)}
+.input-row label{width:190px;padding:3px;color:var(--navy);font-size:14px;font-weight:750}
+.input-row input{width:240px;min-width:0;padding:11px 13px;border:1px solid #bdd4c4;border-radius:11px;background:#fffef8;color:var(--ink);font-size:15px;outline:none}
+.input-row input:focus{border-color:#4b9b91;box-shadow:0 0 0 3px rgba(75,155,145,.15)}
 .input-row .unit{padding:0 3px;color:var(--muted);font-size:14px}
 .inline-group{display:flex;align-items:center;gap:6px}.inline-group input{width:96px}
 .btn-group{text-align:center;margin:22px 0 2px}
-button{padding:10px 18px;margin:3px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;box-shadow:none;transition:filter .15s,transform .15s}
-button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:active{transform:translateY(1px)}
-button.primary{background:var(--blue)}
-.result-block{padding:26px 28px 30px}
-.result-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:#f8fafc}
-.param-strip{display:flex;flex-wrap:wrap;gap:5px 18px;color:var(--muted);font-size:13px;line-height:1.7}
-.param-strip span{white-space:nowrap}.param-strip b{margin-left:4px;color:var(--navy);font-weight:750}
-.btn-toggle-full{flex-shrink:0;padding:9px 14px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-size:12px;box-shadow:none}
-.tab-bar{display:flex;gap:8px;margin-bottom:15px}.tab-btn{padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:#f4f7fa;color:var(--navy);font-weight:700;box-shadow:none}.tab-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
-.tab-panel{display:none}.tab-panel.active{display:block}
-.result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
-.sum-card{position:relative;min-width:0;padding:17px 14px 17px 18px;border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:0 4px 14px rgba(16,43,85,.045);text-align:left;overflow:hidden}
-.sum-card:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:0 3px 3px 0;background:var(--navy)}
-.sum-label{margin-bottom:9px;color:var(--muted);font-size:13px;font-weight:650}
-.sum-value{color:var(--navy);font-size:clamp(18px,2vw,25px);font-weight:800;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.interest-analysis{display:flex;justify-content:flex-start;margin-bottom:18px}.analysis-card{min-width:220px;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left}.analysis-label{margin-bottom:7px;color:var(--muted);font-size:13px;font-weight:650}.analysis-value{color:var(--navy);font-size:25px;font-weight:800}
-.detail-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 11px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-h4{margin:0;color:var(--navy);font-size:16px;font-weight:750;letter-spacing:.3px}
-.schedule-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+button{padding:10px 18px;margin:3px;border:0;border-radius:11px;background:#285f5c;color:#fffdf2;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 rgba(21,67,61,.16);transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:translateY(1px)}
+button.primary{background:#398da0}
+.result-block{padding:24px 28px 30px;background:linear-gradient(180deg,#fffdf3 0%,#f7f7e9 100%)}
+.result-hero{position:relative;margin:0 0 18px;padding:19px 20px;text-align:center;border:2px solid #d4b875;border-radius:17px;background:linear-gradient(110deg,#f6e7bb,#fff6d9 48%,#e5f0d7);box-shadow:inset 0 0 0 4px rgba(255,255,255,.5),0 4px 12px rgba(100,116,67,.08);color:#245b5c;font-size:26px;font-weight:900;letter-spacing:3px}
+.result-hero small{display:block;margin-top:5px;color:#658078;font-size:11px;font-weight:650;letter-spacing:1px}
+.result-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:12px 15px;border:1px solid #c9ddcb;border-left:5px solid #70a987;border-radius:13px;background:#f1f7e9}
+.param-strip{display:flex;flex-wrap:wrap;gap:5px 18px;color:#71867c;font-size:13px;line-height:1.7}
+.param-strip span{white-space:nowrap}.param-strip b{margin-left:4px;color:#245b5c;font-weight:800}
+.btn-toggle-full{flex-shrink:0;padding:9px 14px;border:1px solid #4c8d7d;border-radius:10px;background:#fffdf2;color:#245b5c;font-size:12px;box-shadow:none}
+.tab-bar{display:none}
+.tab-panel{display:none}.tab-panel.active{display:none}
+.result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 4px}
+.sum-card{position:relative;min-width:0;padding:17px 12px 16px;border:2px solid #d7d9ad;border-radius:20px;background:linear-gradient(145deg,#fffbe8,#f5f0d5);box-shadow:0 5px 13px rgba(91,111,63,.09);text-align:center;overflow:hidden}
+.sum-card:before{content:"";display:block;width:40px;height:4px;margin:0 auto 10px;border-radius:9px;background:#83ad82}
+.sum-card:nth-child(1):after{content:"✿";display:block;position:absolute;top:7px;left:12px;color:#79a77a;font-size:15px}
+.sum-card:nth-child(2):after{content:"❋";display:block;position:absolute;top:7px;left:12px;color:#d6a64e;font-size:15px}
+.sum-card:nth-child(3):after{content:"✧";display:block;position:absolute;top:7px;left:12px;color:#70a6ad;font-size:15px}
+.sum-card:nth-child(4):after{content:"❀";display:block;position:absolute;top:7px;left:12px;color:#8da76c;font-size:15px}
+.sum-label{margin-bottom:8px;color:#52746a;font-size:14px;font-weight:800}
+.sum-value{color:#b94e38;font-size:clamp(18px,2vw,25px);font-weight:900;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.interest-analysis{display:flex;justify-content:flex-start;margin-bottom:18px}.analysis-card{min-width:220px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff9e8;text-align:left}.analysis-label{margin-bottom:7px;color:var(--muted);font-size:13px;font-weight:650}.analysis-value{color:var(--navy);font-size:25px;font-weight:800}
+.detail-header{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 12px;padding:13px 18px;border:1px solid #2c7475;border-radius:16px;background:linear-gradient(105deg,#245f64,#378c91 55%,#4b9b8a);box-shadow:0 4px 12px rgba(34,96,89,.16)}
+h4{margin:0;color:#fffbe9;font-size:19px;font-weight:850;letter-spacing:2px}
+.schedule-table-wrap{width:100%;overflow-x:auto;border:2px solid #c5d9c8;border-radius:15px;background:#fffef5;-webkit-overflow-scrolling:touch}
 table{width:100%;min-width:690px;border-collapse:separate;border-spacing:0;overflow:hidden}
-th{padding:12px 8px;background:var(--navy);color:#fff;text-align:center;font-size:13px;font-weight:650;white-space:nowrap}
-td{padding:10px 7px;border-bottom:1px solid #e7edf4;color:var(--ink);text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.odd-year{background:#fff}tr.even-year{background:#f7f9fc}tr.odd-year td,tr.even-year td{background:transparent}tr.year-start td{border-top:2px solid #c4d1df}
-.omit-row td{padding:10px;color:var(--blue);background:#f0f4f8;text-align:center;font-size:12px;border-top:1px dashed #b9c8d8;border-bottom:1px dashed #b9c8d8}
-.full-btn{background:var(--blue)}
+th{padding:13px 8px;background:linear-gradient(180deg,#4a9aa0,#337d84);color:#fffef1;text-align:center;font-size:13px;font-weight:750;white-space:nowrap}
+td{padding:11px 7px;border-bottom:1px solid #e2e8d6;color:#29463f;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.odd-year{background:#fffef6}tr.even-year{background:#f0f6e9}tr.odd-year td,tr.even-year td{background:transparent}tr.year-start td{border-top:2px solid #bdd3c2}
+.omit-row td{padding:12px;color:#397b77;background:#e8f1dc;text-align:center;font-size:12px;border-top:1px dashed #9abca3;border-bottom:1px dashed #9abca3}
+.full-btn{background:#398da0}
 /* 溫馨提醒／試算說明區：依需求完整保留原樣 */
 .msg-block{margin-top:20px;padding:16px;border-radius:16px;background:#e8f1ff;border:1px dashed #9cb6e8}
 .msg-head{font-size:14px;font-weight:700;color:#003399;margin-bottom:10px}
@@ -74,27 +82,29 @@ tr.odd-year{background:#fff}tr.even-year{background:#f7f9fc}tr.odd-year td,tr.ev
 .copy-btn{background:#0052cc;box-shadow:0 3px 0 #003399}
 .snap-btn{background:#335599;box-shadow:0 3px 0 #002266}
 body.shot-mode .result-topbar,body.shot-mode .tab-bar,body.shot-mode #tab2,body.shot-mode .msg-block,body.shot-mode .tip-actions{display:none!important}
-body[data-mode="mobile"]{padding:0;background:#f2f5f8;overflow-x:hidden}
+body[data-mode="mobile"]{padding:0;background:#e9f3e9;overflow-x:hidden}
 body[data-mode="mobile"] .wrap{max-width:430px;margin:0 auto;border-radius:0;border-left:0;border-right:0}
 body[data-mode="mobile"] .title-bar{padding:19px 14px;font-size:18px;letter-spacing:1.3px}
 body[data-mode="mobile"] .vt-toggle-row{padding:8px 12px;gap:6px}
 body[data-mode="mobile"] .vt-btn{padding:8px;font-size:12px}
-body[data-mode="mobile"] .result-block{padding:16px 13px 22px}
+body[data-mode="mobile"] .result-block{padding:13px 10px 20px}
 body[data-mode="mobile"] .tab-bar,body[data-mode="mobile"] .btn-toggle-full{display:none!important}
-body[data-mode="mobile"] .result-topbar{display:block;margin-bottom:13px;padding:10px 12px}
-body[data-mode="mobile"] .param-strip{gap:3px 10px;font-size:11px}
-body[data-mode="mobile"] .result-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:17px}
-body[data-mode="mobile"] .sum-card{padding:13px 9px 13px 14px;border-radius:10px}
-body[data-mode="mobile"] .sum-card:before{top:10px;bottom:10px;width:4px}
-body[data-mode="mobile"] .sum-label{margin-bottom:6px;font-size:11px}
-body[data-mode="mobile"] .sum-value{font-size:clamp(16px,4.5vw,20px);letter-spacing:-.3px}
-body[data-mode="mobile"] .detail-header{margin:17px 0 9px;padding-bottom:8px}
-body[data-mode="mobile"] h4{font-size:13px;line-height:1.5}
-body[data-mode="mobile"] .schedule-table-wrap{width:100%;overflow-x:hidden;border-radius:8px}
+body[data-mode="mobile"] .result-hero{margin-bottom:12px;padding:14px 10px;border-radius:13px;font-size:21px;letter-spacing:2px}
+body[data-mode="mobile"] .result-hero small{font-size:9px}
+body[data-mode="mobile"] .result-topbar{display:block;margin-bottom:12px;padding:9px 10px}
+body[data-mode="mobile"] .param-strip{gap:3px 10px;font-size:10px}
+body[data-mode="mobile"] .result-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 2px}
+body[data-mode="mobile"] .sum-card{padding:12px 5px 11px;border-radius:14px}
+body[data-mode="mobile"] .sum-card:before{margin-bottom:7px;width:30px}
+body[data-mode="mobile"] .sum-label{margin-bottom:5px;font-size:11px}
+body[data-mode="mobile"] .sum-value{font-size:clamp(15px,4.1vw,19px);letter-spacing:-.45px}
+body[data-mode="mobile"] .detail-header{margin:10px 0 9px;padding:10px 8px;border-radius:12px}
+body[data-mode="mobile"] h4{font-size:16px;line-height:1.4}
+body[data-mode="mobile"] .schedule-table-wrap{width:100%;overflow-x:hidden;border-radius:10px}
 body[data-mode="mobile"] table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
-body[data-mode="mobile"] th{padding:9px 2px;font-size:9px;letter-spacing:-.35px;white-space:nowrap}
-body[data-mode="mobile"] td{padding:8px 2px;font-size:9px;letter-spacing:-.35px;white-space:nowrap}
-body[data-mode="mobile"] .omit-row td{font-size:9px;padding:9px 2px;white-space:nowrap}
+body[data-mode="mobile"] th{padding:8px 1px;font-size:8.5px;letter-spacing:-.4px;white-space:nowrap}
+body[data-mode="mobile"] td{padding:7px 1px;font-size:8.5px;letter-spacing:-.45px;white-space:nowrap}
+body[data-mode="mobile"] .omit-row td{font-size:8.5px;padding:8px 1px;white-space:nowrap}
 body[data-mode="mobile"] th:nth-child(1),body[data-mode="mobile"] td:nth-child(1){width:9%}
 body[data-mode="mobile"] th:nth-child(2),body[data-mode="mobile"] td:nth-child(2){width:17%}
 body[data-mode="mobile"] th:nth-child(3),body[data-mode="mobile"] td:nth-child(3){width:18%}
@@ -105,16 +115,16 @@ body[data-mode="mobile"] th:nth-child(6),body[data-mode="mobile"] td:nth-child(6
  body{padding:0}.wrap{border-radius:0}
  .result-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
  .result-topbar{align-items:flex-start;flex-direction:column}
- .detail-header{align-items:flex-start;flex-direction:column}
+ .detail-header{align-items:center;flex-direction:row}
  .input-area{padding:20px 16px}.input-row{align-items:flex-start;flex-direction:column;gap:6px}.input-row label{width:auto}.input-row input{width:100%}.inline-group{width:100%}.inline-group input{width:calc(50% - 17px)}
- .result-block{padding:18px 14px 24px}
+ .result-block{padding:14px 10px 20px}
 }
 @media(max-width:380px){
- body[data-mode="mobile"] .result-block{padding-left:10px;padding-right:10px}
- body[data-mode="mobile"] .sum-value{font-size:16px}
+ body[data-mode="mobile"] .result-block{padding-left:8px;padding-right:8px}
+ body[data-mode="mobile"] .sum-value{font-size:15px}
  body[data-mode="mobile"] .schedule-table-wrap{overflow-x:hidden}
  body[data-mode="mobile"] table{min-width:0;width:100%;table-layout:fixed}
- body[data-mode="mobile"] th,body[data-mode="mobile"] td{padding-left:1px;padding-right:1px;font-size:8.5px}
+ body[data-mode="mobile"] th,body[data-mode="mobile"] td{padding-left:1px;padding-right:1px;font-size:8px}
 }
 @media print{
  body{padding:0;background:#fff}.vt-toggle-row,.input-area,.btn-group,button:not(.keep-print),.msg-head,.tip-actions{display:none!important}
@@ -123,82 +133,11 @@ body[data-mode="mobile"] th:nth-child(6),body[data-mode="mobile"] td:nth-child(6
  .msg-block{background:#fff;border:none;padding:0}.msg-body{border:none;padding:0 0 6px}
 }
 
-
-/* === Whimsical hand-painted fantasy redesign: layout, contrast and responsive presentation === */
-:root{
- --ink:#24423d;--navy:#174b5b;--navy-deep:#123b4b;--blue:#397b91;
- --blue-soft:#e4f1f1;--line:#c8d9cc;--muted:#647c72;--paper:#fffdf2;
- --page:#dcefe9;--accent:#d59b43;--shadow:0 14px 34px rgba(35,79,69,.13)
-}
-body{padding:28px 18px;color:var(--ink);background:linear-gradient(180deg,#bfe3ec 0%,#e5f2df 44%,#f5edcf 100%)}
-.wrap{max-width:1120px;background:rgba(255,253,242,.97);border:2px solid #b8d2c2;border-radius:26px;box-shadow:0 18px 45px rgba(35,79,69,.18)}
-.title-bar{padding:30px 24px 27px;color:#fffdf2;font-size:27px;letter-spacing:2.5px;background:linear-gradient(120deg,#174b5b 0%,#28748a 58%,#5a9b91 100%);position:relative;overflow:hidden}
-.title-bar:before{content:"✿";position:absolute;left:7%;top:12px;color:#f7dca2;font-size:27px;opacity:.9}
-.title-bar:after{content:"LOAN PLAN  ·  GENTLE FINANCIAL GUIDE";color:#d8eee1;letter-spacing:3px;font-size:10px}
-.vt-toggle-row{padding:12px 18px;background:#edf5e9;border-bottom:1px solid #c9ddce}
-.vt-btn{border-radius:999px;color:#28594e}.vt-btn.active{background:#2d746a;box-shadow:0 4px 10px rgba(45,116,106,.2)}
-.input-area{padding:27px 32px;background:linear-gradient(135deg,#f8f5df,#edf6e9)}
-.input-row label{color:#28594e}.input-row input{border:1.5px solid #bfd4c6;border-radius:12px;background:#fffef8}
-.input-row input:focus{border-color:#4e9585;box-shadow:0 0 0 4px rgba(78,149,133,.13)}
-button{border-radius:999px;background:#286d68;box-shadow:0 3px 0 #1d514d}
-button.primary,.full-btn{background:#397f91;box-shadow:0 3px 0 #285b68}
-.result-block{padding:30px 32px 34px}
-.result-topbar{border:1px solid #c7dacb;border-left:5px solid #d59b43;border-radius:15px;background:#f4f6e6}
-.param-strip,.param-strip b{color:#42665a}.btn-toggle-full{border-color:#438477;color:#286d68;background:#fffef7}
-.tab-btn{border-radius:999px;border-color:#c6d9cc;background:#eff5e9;color:#32675c}.tab-btn.active{border-color:#286d68;background:#286d68}
-.result-summary{gap:15px;margin-bottom:26px}
-.sum-card{padding:20px 17px;border:1.5px solid #d1dfc9;border-radius:19px;background:linear-gradient(145deg,#fffef7,#f1f5df);box-shadow:0 7px 18px rgba(59,103,81,.09)}
-.sum-card:nth-child(2){background:linear-gradient(145deg,#fffdf3,#f9efd2)}
-.sum-card:nth-child(3){background:linear-gradient(145deg,#f5fcf8,#e4f2e9)}
-.sum-card:nth-child(4){background:linear-gradient(145deg,#f4fbfc,#e2f0ef)}
-.sum-card:before{left:13px;top:14px;bottom:14px;width:5px;border-radius:8px;background:#4d8d7c}
-.sum-label{padding-left:8px;color:#627d6e;font-size:14px}.sum-value{padding-left:8px;color:#174b5b;font-size:clamp(19px,2.1vw,27px)}
-.detail-header{margin:26px 0 13px;padding:0 0 12px;border-bottom:2px solid #d6e4d4}
-h4{color:#205a58;font-size:18px}
-.schedule-table-wrap{border:1.5px solid #c5d9cc;border-radius:16px;background:#fffef7;overflow:hidden}
-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
-th{padding:14px 8px;background:linear-gradient(90deg,#205a64,#367f7b);color:#fffdf2;font-size:13px;letter-spacing:.4px}
-td{padding:12px 7px;border-bottom:1px solid #e3e9d9;color:#2d4942;font-size:13px}
-tr.odd-year{background:#fffef7}tr.even-year{background:#f0f6e9}tr.year-start td{border-top:2px solid #c4d8c7}
-.omit-row td{padding:13px;background:#e7f1e6;color:#39786d;border-top:1px dashed #9dbdaf;border-bottom:1px dashed #9dbdaf;font-weight:700}
-.interest-analysis .analysis-card{border:1.5px solid #c9ddcf;border-radius:16px;background:#f6f8e9}
-/* 溫馨提醒／試算說明區維持原本樣式，不覆寫其外觀 */
-@media(max-width:760px){
- body{padding:0;background:linear-gradient(180deg,#c9e7ec 0%,#e6f1df 52%,#f5edcf 100%)}
- .wrap{border-radius:0;border:0;box-shadow:none}
- .title-bar{padding:23px 14px 21px;font-size:20px;letter-spacing:1.5px}
- .title-bar:before{left:5%;top:8px;font-size:21px}
- .result-block{padding:18px 12px 24px}
- .result-summary{gap:9px;margin-bottom:19px}
- .sum-card{padding:14px 8px 14px 12px;border-radius:14px}
- .sum-card:before{left:8px;top:10px;bottom:10px;width:4px}
- .sum-label{font-size:11px;margin-bottom:6px;padding-left:5px}
- .sum-value{font-size:clamp(15px,4.2vw,19px);padding-left:5px;letter-spacing:-.45px}
- .detail-header{margin:18px 0 10px}
- h4{font-size:13px;line-height:1.55}
- .schedule-table-wrap{overflow:hidden;border-radius:11px}
- table{min-width:0;width:100%;table-layout:fixed}
- th{padding:10px 1px;font-size:clamp(8px,2.2vw,10px);letter-spacing:-.4px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
- td{padding:9px 1px;font-size:clamp(8px,2.15vw,10px);letter-spacing:-.45px;white-space:nowrap}
- th:nth-child(1),td:nth-child(1){width:8%}
- th:nth-child(2),td:nth-child(2){width:16%}
- th:nth-child(3),td:nth-child(3){width:18%}
- th:nth-child(4),td:nth-child(4){width:17%}
- th:nth-child(5),td:nth-child(5){width:15%}
- th:nth-child(6),td:nth-child(6){width:26%}
- .omit-row td{font-size:9px;padding:10px 1px}
-}
-@media(max-width:380px){
- body[data-mode="mobile"] .result-block{padding-left:9px;padding-right:9px}
- body[data-mode="mobile"] th,body[data-mode="mobile"] td{font-size:8px;padding-left:0;padding-right:0}
- body[data-mode="mobile"] .sum-value{font-size:15px}
-}
-
 </style>
 </head>
 <body data-mode="web" data-inspector-id="html:bcd9d71e:4">
 <div class="wrap" data-inspector-id="html:bcd9d71e:5">
-  <div class="title-bar" data-inspector-id="html:bcd9d71e:6">本息平均攤還試算</div>
+  <div class="title-bar" data-inspector-id="html:bcd9d71e:6">森林系貸款試算</div>
 
   <div class="vt-toggle-row" data-inspector-id="html:bcd9d71e:7">
     <button class="vt-btn active" data-mode="web" data-inspector-id="html:bcd9d71e:8">網頁版</button>
@@ -240,6 +179,10 @@ tr.odd-year{background:#fffef7}tr.even-year{background:#f0f6e9}tr.year-start td{
 
   <div class="result-block" id="resultBlock" style="display:none;" data-inspector-id="html:bcd9d71e:31">
 
+    <div class="result-hero">單筆試算結果<small>WOODLAND FINANCIAL SUMMARY · 貸款還款規劃</small></div>
+
+
+
     <!-- 上方參數列 + 右側按鈕 -->
     <div class="result-topbar" data-inspector-id="html:bcd9d71e:32">
       <div class="param-strip" id="paramStrip" data-inspector-id="html:bcd9d71e:33"></div>
@@ -254,24 +197,6 @@ tr.odd-year{background:#fffef7}tr.even-year{background:#f0f6e9}tr.year-start td{
 
     <!-- 總覽：四張卡片 -->
     <div class="tab-panel active" id="tab1" data-inspector-id="html:bcd9d71e:38">
-      <div class="result-summary" data-inspector-id="html:bcd9d71e:39">
-        <div class="sum-card" data-inspector-id="html:bcd9d71e:40">
-          <div class="sum-label" data-inspector-id="html:bcd9d71e:41">每月應繳金額</div>
-          <div class="sum-value" id="monthPayText" data-inspector-id="html:bcd9d71e:42"></div>
-        </div>
-        <div class="sum-card" data-inspector-id="html:bcd9d71e:43">
-          <div class="sum-label" data-inspector-id="html:bcd9d71e:44">貸款本金</div>
-          <div class="sum-value" id="priText" data-inspector-id="html:bcd9d71e:45"></div>
-        </div>
-        <div class="sum-card" data-inspector-id="html:bcd9d71e:46">
-          <div class="sum-label" data-inspector-id="html:bcd9d71e:47">總利息金額</div>
-          <div class="sum-value" id="totalIntText" data-inspector-id="html:bcd9d71e:48"></div>
-        </div>
-        <div class="sum-card" data-inspector-id="html:bcd9d71e:49">
-          <div class="sum-label" data-inspector-id="html:bcd9d71e:50">總繳款金額</div>
-          <div class="sum-value" id="totalPayText" data-inspector-id="html:bcd9d71e:51"></div>
-        </div>
-      </div>
     </div>
 
     <!-- 利息拆解 -->
@@ -304,6 +229,27 @@ tr.odd-year{background:#fffef7}tr.even-year{background:#f0f6e9}tr.year-start td{
       <tbody id="scheduleBody" data-inspector-id="html:bcd9d71e:68"></tbody>
     </table>
     </div>
+
+    <!-- 試算金額總覽：移至明細表下方 -->
+    <div class="result-summary" data-inspector-id="html:bcd9d71e:39">
+      <div class="sum-card" data-inspector-id="html:bcd9d71e:40">
+        <div class="sum-label" data-inspector-id="html:bcd9d71e:41">每月應繳金額</div>
+        <div class="sum-value" id="monthPayText" data-inspector-id="html:bcd9d71e:42"></div>
+      </div>
+      <div class="sum-card" data-inspector-id="html:bcd9d71e:43">
+        <div class="sum-label" data-inspector-id="html:bcd9d71e:44">貸款本金</div>
+        <div class="sum-value" id="priText" data-inspector-id="html:bcd9d71e:45"></div>
+      </div>
+      <div class="sum-card" data-inspector-id="html:bcd9d71e:46">
+        <div class="sum-label" data-inspector-id="html:bcd9d71e:47">總利息金額</div>
+        <div class="sum-value" id="totalIntText" data-inspector-id="html:bcd9d71e:48"></div>
+      </div>
+      <div class="sum-card" data-inspector-id="html:bcd9d71e:49">
+        <div class="sum-label" data-inspector-id="html:bcd9d71e:50">總繳款金額</div>
+        <div class="sum-value" id="totalPayText" data-inspector-id="html:bcd9d71e:51"></div>
+      </div>
+    </div>
+
 
     <!-- ===== 訊息文字 ===== -->
     <div class="msg-block" data-inspector-id="html:bcd9d71e:69">
@@ -741,7 +687,7 @@ function copyCanvasToClipboard(canvas){
   });
 }
 
-// 手機截圖：同樣只截「四張卡片＋明細表」，以手機版（375pt）版面輸出
+// 手機截圖：完整截取森林系試算結果、還款明細與下方金額卡片，以 iPhone X 寬度輸出
 async function phoneShot(){
   const btn = document.getElementById('snapMobileBtn');
   const oldText = '手機截圖';
