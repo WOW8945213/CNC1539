@@ -184,8 +184,8 @@ body{padding:0;background:#fff}.vt-toggle-row,.input-area,.btn-group,button:not(
 </div>
 <div class="font-control">
 <label>表格字體大小：</label>
-<input type="range" id="fontSlider" min="12" max="50" value="16">
-<span id="fontShow">16</span> px
+<input type="range" id="fontSlider" min="12" max="50" value="29">
+<span id="fontShow">29</span> px
 </div>
 <div class="schedule-table-wrap">
 <table id="scheduleTable">
@@ -213,7 +213,7 @@ body{padding:0;background:#fff}.vt-toggle-row,.input-area,.btn-group,button:not(
 let lastCalc = null;
 let tipContent = "";
 let showAll = false;
-let tableFontSize = 16;
+let tableFontSize = 29;
 
 (function initNowDate(){
 const now = new Date();
@@ -229,6 +229,9 @@ slider.oninput = ()=>{
   tableFontSize = Number(slider.value);
   showText.textContent = tableFontSize;
   tableWrap.style.fontSize = tableFontSize + 'px';
+  document.querySelectorAll('.sum-value').forEach(el => {
+    el.style.fontSize = tableFontSize + 'px';
+  });
 }
 
 function setMode(mode){
@@ -359,6 +362,9 @@ d.rows.slice(-back).forEach(r=>addRow(tbody, r));
 }
 // 套用目前選的字體大小
 tableWrap.style.fontSize = tableFontSize + 'px';
+document.querySelectorAll('.sum-value').forEach(el => {
+  el.style.fontSize = tableFontSize + 'px';
+});
 
 document.getElementById('resultBlock').style.display = 'block';
 document.querySelector('.input-area').style.display = isMobile ? 'none' : 'block';
