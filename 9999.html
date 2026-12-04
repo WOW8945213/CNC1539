@@ -46,10 +46,17 @@ button.primary{background:var(--blue)}
 .tab-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
 .tab-panel{display:none}.tab-panel.active{display:block}
 .result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.sum-card{position:relative;min-width:0;padding:12px 12px 12px 15px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;overflow:hidden}
-.sum-card:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--navy)}
-.sum-label{margin-bottom:5px;color:var(--muted);font-weight:650}
-.sum-value{color:var(--navy);font-weight:800;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-card{position:relative;min-width:0;padding:16px 14px 16px 18px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;overflow:hidden}
+.sum-card:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--navy)}
+.sum-label{margin-bottom:8px;color:var(--muted);font-weight:650}
+.sum-value{
+  color:var(--navy);
+  font-weight:800;
+  letter-spacing:-.3px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  font-size:clamp(22px, 5vw, 36px);
+}
 .interest-analysis{display:flex;margin-bottom:14px}
 .analysis-card{min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .analysis-label{margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:650}
@@ -228,8 +235,9 @@ function applyTableFontSize(size){
   tableFontSize = size;
   showText.textContent = size;
   tableWrap.style.fontSize = size + 'px';
+  document.querySelectorAll('#scheduleTable th').forEach(el => el.style.fontSize = size + 'px');
   sumValues.forEach(el => el.style.fontSize = size + 'px');
-  sumLabels.forEach(el => el.style.fontSize = Math.max(11, size * 0.45) + 'px');
+  sumLabels.forEach(el => el.style.fontSize = Math.max(12, size * 0.7) + 'px');
 }
 
 slider.oninput = ()=>{
