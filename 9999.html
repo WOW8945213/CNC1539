@@ -48,7 +48,7 @@ button.primary{background:var(--blue)}
 .result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .sum-card{position:relative;min-width:0;padding:12px 12px 12px 15px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;overflow:hidden}
 .sum-card:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--navy)}
-.sum-label{margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:650}
+.sum-label{margin-bottom:5px;color:var(--muted);font-weight:650}
 .sum-value{color:var(--navy);font-weight:800;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .interest-analysis{display:flex;margin-bottom:14px}
 .analysis-card{min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
@@ -56,20 +56,17 @@ button.primary{background:var(--blue)}
 .analysis-value{color:var(--navy);font-size:23px;font-weight:800}
 .detail-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 h4{margin:0;color:var(--navy);font-size:15px;font-weight:700}
-/* 字體調整控制列 */
 .font-control{margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .font-control label{font-size:14px;color:var(--navy);font-weight:700}
 #fontSlider{width:180px}
 #fontShow{min-width:36px}
 
-/* ===== 表格：欄順序改為 期數｜應繳總額｜利息｜本金｜剩餘本金，緊密排版 ===== */
 .schedule-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
 table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;overflow:hidden;table-layout:fixed}
 th{padding:8px 4px;background:var(--navy);color:#fff;text-align:center;font-weight:700;white-space:nowrap;line-height:1.2}
 td{padding:4px 4px;border-bottom:1px solid #e7edf4;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
 tr.odd-year{background:#fff}tr.even-year{background:#f7f9fc}tr.year-start td{border-top:2px solid #c4d1df}
 .omit-row td{padding:5px;color:var(--blue);background:#f0f4f8;text-align:center;border-top:1px dashed #b9c8d8;border-bottom:1px dashed #b9c8d8}
-/* ==================================== */
 
 .msg-block{margin-top:14px;padding:12px;border-radius:12px;background:#e8f1ff;border:1px dashed #9cb6e8}
 .msg-head{font-size:12px;font-weight:700;color:#003399;margin-bottom:6px}
@@ -221,26 +218,24 @@ document.getElementById('rocYear').value = now.getFullYear() - 1911;
 document.getElementById('rocMonth').value = now.getMonth() + 1;
 })();
 
-// 字體滑桿：連動表格與上方四個金額卡片
 const slider = document.getElementById('fontSlider');
 const showText = document.getElementById('fontShow');
 const tableWrap = document.getElementById('scheduleTable');
 const sumValues = document.querySelectorAll('.sum-value');
+const sumLabels = document.querySelectorAll('.sum-label');
 
 function applyTableFontSize(size){
   tableFontSize = size;
   showText.textContent = size;
   tableWrap.style.fontSize = size + 'px';
-  sumValues.forEach(el => {
-    el.style.fontSize = size + 'px';
-  });
+  sumValues.forEach(el => el.style.fontSize = size + 'px');
+  sumLabels.forEach(el => el.style.fontSize = Math.max(11, size * 0.45) + 'px');
 }
 
 slider.oninput = ()=>{
   applyTableFontSize(Number(slider.value));
 };
 
-// 頁面載入套用預設
 applyTableFontSize(Number(slider.value));
 
 function setMode(mode){
@@ -369,7 +364,6 @@ omitTr.innerHTML = '<td colspan="5">……中間期數省略……</td>';
 tbody.appendChild(omitTr);
 d.rows.slice(-back).forEach(r=>addRow(tbody, r));
 }
-// 同步套用字體
 applyTableFontSize(tableFontSize);
 
 document.getElementById('resultBlock').style.display = 'block';
@@ -377,7 +371,6 @@ document.querySelector('.input-area').style.display = isMobile ? 'none' : 'block
 window.scrollTo(0, 0);
 }
 
-// 欄順序：期數、應繳總額、利息、本金、剩餘本金
 function addRow(tbody, r){
 const tr = document.createElement('tr');
 const yearSeq = Math.ceil(r.period / 12);
