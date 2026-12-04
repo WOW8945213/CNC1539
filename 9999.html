@@ -49,7 +49,7 @@ button.primary{background:var(--blue)}
 .sum-card{position:relative;min-width:0;padding:12px 12px 12px 15px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;overflow:hidden}
 .sum-card:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--navy)}
 .sum-label{margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:650}
-.sum-value{color:var(--navy);font-size:clamp(18px,2vw,23px);font-weight:800;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-value{color:var(--navy);font-weight:800;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .interest-analysis{display:flex;margin-bottom:14px}
 .analysis-card{min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .analysis-label{margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:650}
@@ -221,18 +221,27 @@ document.getElementById('rocYear').value = now.getFullYear() - 1911;
 document.getElementById('rocMonth').value = now.getMonth() + 1;
 })();
 
-// 字體滑桿
+// 字體滑桿：連動表格與上方四個金額卡片
 const slider = document.getElementById('fontSlider');
 const showText = document.getElementById('fontShow');
 const tableWrap = document.getElementById('scheduleTable');
-slider.oninput = ()=>{
-  tableFontSize = Number(slider.value);
-  showText.textContent = tableFontSize;
-  tableWrap.style.fontSize = tableFontSize + 'px';
-  document.querySelectorAll('.sum-value').forEach(el => {
-    el.style.fontSize = tableFontSize + 'px';
+const sumValues = document.querySelectorAll('.sum-value');
+
+function applyTableFontSize(size){
+  tableFontSize = size;
+  showText.textContent = size;
+  tableWrap.style.fontSize = size + 'px';
+  sumValues.forEach(el => {
+    el.style.fontSize = size + 'px';
   });
 }
+
+slider.oninput = ()=>{
+  applyTableFontSize(Number(slider.value));
+};
+
+// 頁面載入套用預設
+applyTableFontSize(Number(slider.value));
 
 function setMode(mode){
 document.body.dataset.mode = mode;
@@ -360,11 +369,8 @@ omitTr.innerHTML = '<td colspan="5">……中間期數省略……</td>';
 tbody.appendChild(omitTr);
 d.rows.slice(-back).forEach(r=>addRow(tbody, r));
 }
-// 套用目前選的字體大小
-tableWrap.style.fontSize = tableFontSize + 'px';
-document.querySelectorAll('.sum-value').forEach(el => {
-  el.style.fontSize = tableFontSize + 'px';
-});
+// 同步套用字體
+applyTableFontSize(tableFontSize);
 
 document.getElementById('resultBlock').style.display = 'block';
 document.querySelector('.input-area').style.display = isMobile ? 'none' : 'block';
