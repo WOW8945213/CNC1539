@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本息平均攤還試算</title>
+<style>
+:root{
+--ink:#17243a;
+--navy:#102b55;
+--navy-deep:#0a1f40;
+--blue:#24548a;
+--line:#d7e1ed;
+--muted:#68788d;
+--paper:#ffffff;
+--page:#f2f5f8;
+--accent:#b9975b;
+--shadow:0 12px 32px rgba(16,43,85,.09);
+}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{margin:0;padding:20px 16px;color:var(--ink);background:var(--page);overflow-x:hidden}
+.wrap{width:100%;max-width:1080px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.title-bar{position:relative;padding:18px;text-align:center;color:#fff;font-size:20px;font-weight:700;letter-spacing:1.5px;background:linear-gradient(115deg,var(--navy-deep),var(--navy) 65%,#315d8d)}
+.title-bar:after{content:"LOAN REPAYMENT PLAN";display:block;margin-top:5px;color:#d9e4f1;font-size:8px;font-weight:500;letter-spacing:2px}
+.vt-toggle-row{display:flex;gap:8px;padding:8px 14px;background:#f7f9fc;border-bottom:1px solid var(--line)}
+.vt-btn{flex:1;padding:8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer}
+.vt-btn.active{background:var(--navy);color:#fff;box-shadow:0 3px 9px rgba(16,43,85,.16)}
+.input-area{padding:18px 22px;background:#fbfcfe}
+.input-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.input-row label{width:180px;padding:2px;color:var(--navy);font-size:14px;font-weight:700}
+.input-row input{width:220px;min-width:0;padding:10px 12px;border:1px solid #c7d3e1;border-radius:7px;background:#fff;color:var(--ink);font-size:15px;outline:none}
+.input-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,84,138,.12)}
+.input-row .unit{padding:0 3px;color:var(--muted);font-size:13px}
+.inline-group{display:flex;align-items:center;gap:5px}.inline-group input{width:88px}
+.btn-group{text-align:center;margin:16px 0 2px}
+button{padding:9px 16px;margin:2px;border:0;border-radius:7px;background:var(--navy);color:#fff;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.1)}button:active{transform:translateY(1px)}
+button.primary{background:var(--blue)}
+.result-block{padding:20px 22px 24px}
+.result-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:#f8fafc}
+.param-strip{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;line-height:1.5}
+.param-strip span{white-space:nowrap}.param-strip b{margin-left:3px;color:var(--navy);font-weight:700}
+.btn-toggle-full{flex-shrink:0;padding:7px 12px;border:1px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font-size:12px}
+.tab-bar{display:flex;gap:6px;margin-bottom:12px}
+.tab-btn{padding:8px 15px;border:1px solid var(--line);border-radius:6px;background:#f4f7fa;color:var(--navy);font-weight:700;font-size:14px}
+.tab-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.sum-card{position:relative;min-width:0;padding:16px 14px 16px 18px;border-radius:16px;text-align:center;overflow:hidden;border:1px solid var(--line);background:#fff}
+.sum-card.highlight{background:var(--navy);color:#fff;border:none;box-shadow:0 4px 14px rgba(16,43,85,.18)}
+.sum-label{margin-bottom:8px;font-weight:650}
+.sum-card.highlight .sum-label{color:#fff}
+.sum-card:not(.highlight) .sum-label{color:var(--muted)}
+.sum-value{
+  font-weight:800;
+  letter-spacing:-.3px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  font-size:clamp(22px, 5vw, 36px);
+}
+.sum-card.highlight .sum-value{color:var(--accent)}
+.sum-card:not(.highlight) .sum-value{color:var(--navy)}
+.interest-analysis{display:flex;margin-bottom:14px}
+.analysis-card{min-width:200px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.analysis-label{margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:650}
+.analysis-value{color:var(--navy);font-size:23px;font-weight:800}
+.detail-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h4{margin:0;color:var(--navy);font-size:15px;font-weight:700}
+.font-control{margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.font-control label{font-size:14px;color:var(--navy);font-weight:700}
+#fontSlider{width:180px}
+#fontShow{min-width:36px}
+
+.schedule-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;overflow:hidden;table-layout:fixed}
+th{padding:8px 4px;background:var(--navy);color:#fff;text-align:center;font-weight:700;white-space:nowrap;line-height:1.2}
+td{padding:4px 4px;border-bottom:1px solid #e7edf4;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+tr.odd-year{background:#fff}tr.even-year{background:#f7f9fc}tr.year-start td{border-top:2px solid #c4d1df}
+.omit-row td{padding:5px;color:var(--blue);background:#f0f4f8;text-align:center;border-top:1px dashed #b9c8d8;border-bottom:1px dashed #b9c8d8}
+
+.msg-block{margin-top:14px;padding:12px;border-radius:12px;background:#e8f1ff;border:1px dashed #9cb6e8}
+.msg-head{font-size:12px;font-weight:700;color:#003399;margin-bottom:6px}
+.msg-body{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.6;color:#111;background:#fff;border:1px solid #dce8fb;border-radius:10px;padding:10px 12px}
+.tip-actions{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tip-actions button{font-size:12px;padding:7px 12px}
+.copy-btn{background:#0052cc}
+.snap-btn{background:#335599}
+body.shot-mode .result-topbar,body.shot-mode .tab-bar,body.shot-mode #tab2,body.shot-mode .msg-block,body.shot-mode .tip-actions,body.shot-mode .font-control{display:none!important}
+
+body[data-mode="mobile"]{padding:0;background:#f2f5f8}
+body[data-mode="mobile"] .wrap{max-width:430px;margin:0 auto;border-radius:0;border-left:0;border-right:0}
+body[data-mode="mobile"] .title-bar{padding:14px 12px;font-size:16px;letter-spacing:1px}
+body[data-mode="mobile"] .vt-toggle-row{padding:6px 10px;gap:4px}
+body[data-mode="mobile"] .vt-btn{padding:7px;font-size:11px}
+body[data-mode="mobile"] .result-block{padding:12px 10px 16px}
+body[data-mode="mobile"] .tab-bar,body[data-mode="mobile"] .btn-toggle-full{display:none!important}
+body[data-mode="mobile"] .result-topbar{display:block;margin-bottom:10px;padding:8px 10px}
+body[data-mode="mobile"] .param-strip{gap:3px 10px;font-size:11px}
+body[data-mode="mobile"] .result-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+body[data-mode="mobile"] .sum-card{padding:10px 8px 10px 8px;text-align:center}
+body[data-mode="mobile"] .sum-label{font-size:10px}
+body[data-mode="mobile"] .sum-value{font-size:clamp(15px,4.5vw,19px)}
+body[data-mode="mobile"] h4{font-size:12px}
+body[data-mode="mobile"] table{min-width:0;table-layout:fixed}
+body[data-mode="mobile"] th{padding:6px 2px;font-size:10px;letter-spacing:-.3px}
+body[data-mode="mobile"] td{padding:3px 2px;font-size:10px;letter-spacing:-.3px;line-height:1.2}
+body[data-mode="mobile"] .omit-row td{font-size:9px;padding:5px 2px}
+body[data-mode="mobile"] th:nth-child(1),body[data-mode="mobile"] td:nth-child(1){width:10%}
+body[data-mode="mobile"] th:nth-child(2),body[data-mode="mobile"] td:nth-child(2){width:22%}
+body[data-mode="mobile"] th:nth-child(3),body[data-mode="mobile"] td:nth-child(3){width:22%}
+body[data-mode="mobile"] th:nth-child(4),body[data-mode="mobile"] td:nth-child(4){width:22%}
+body[data-mode="mobile"] th:nth-child(5),body[data-mode="mobile"] td:nth-child(5){width:24%}
+@media(max-width:760px){
+body{padding:0}.wrap{border-radius:0}
+.result-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-topbar{align-items:flex-start;flex-direction:column}
+.input-area{padding:14px 12px}.input-row{align-items:flex-start;flex-direction:column;gap:4px}.input-row label{width:auto}.input-row input{width:100%}.inline-group{width:100%}.inline-group input{width:calc(50% - 14px)}
+.result-block{padding:14px 12px 18px}
+}
+@media print{
+body{padding:0;background:#fff}.vt-toggle-row,.input-area,.btn-group,button:not(.keep-print),.msg-head,.tip-actions,.font-control{display:none!important}
+.wrap{max-width:none;border:0;box-shadow:none}.result-block{display:block!important;padding:0}
+.result-topbar,.tab-bar,.tab-panel,.detail-header,table,.msg-block{page-break-inside:avoid}
+.msg-block{background:#fff;border:none;padding:0}.msg-body{border:none;padding:0 0 4px}
+}
+</style>
+</head>
+<body data-mode="web">
+<div class="wrap">
+<div class="title-bar">本息平均攤還試算</div>
+<div class="vt-toggle-row">
+<button class="vt-btn active" data-mode="web">網頁版</button>
+<button class="vt-btn" data-mode="mobile">手機版</button>
+</div>
+<div class="input-area">
+<div class="input-row">
+<label>貸款金額（萬元）</label>
+<input type="number" id="principal" value="">
+</div>
+<div class="input-row">
+<label>貸款年數</label>
+<input type="number" id="loanYear" value="">
+</div>
+<div class="input-row">
+<label>貸款起始（民國年月）</label>
+<div class="inline-group">
+<input type="number" id="rocYear" value="">
+<span class="unit">年</span>
+<input type="number" id="rocMonth" value="">
+<span class="unit">月</span>
+</div>
+</div>
+<div class="input-row">
+<label>年利率（%）</label>
+<input type="number" step="0.01" id="rate" value="3.3">
+</div>
+<div class="btn-group">
+<button class="primary" onclick="calc()">試算</button>
+<button onclick="clearAll()">清除</button>
+<button onclick="printResult()">列印</button>
+</div>
+</div>
+
+<div class="result-block" id="resultBlock" style="display:none;">
+<div class="result-topbar">
+<div class="param-strip" id="paramStrip"></div>
+<button class="btn-toggle-full keep-print" id="toggleFullBtn" onclick="toggleFullList()">顯示全部期數</button>
+</div>
+<div class="tab-bar">
+<button class="tab-btn active" data-tab="tab1">總覽</button>
+<button class="tab-btn" data-tab="tab2">利息拆解</button>
+</div>
+<div class="tab-panel active" id="tab1">
+<div class="result-summary">
+<div class="sum-card highlight"><div class="sum-label">每月應繳金額</div><div class="sum-value" id="monthPayText"></div></div>
+<div class="sum-card"><div class="sum-label">貸款本金</div><div class="sum-value" id="priText"></div></div>
+<div class="sum-card highlight"><div class="sum-label">總利息金額</div><div class="sum-value" id="totalIntText"></div></div>
+<div class="sum-card"><div class="sum-label">總繳款金額</div><div class="sum-value" id="totalPayText"></div></div>
+</div>
+</div>
+<div class="tab-panel" id="tab2">
+<div class="interest-analysis">
+<div class="analysis-card">
+<div class="analysis-label">利息占比</div>
+<div class="analysis-value" id="rateText"></div>
+</div>
+</div>
+</div>
+<div class="detail-header">
+<h4 id="detailTitle">還款明細表（僅顯示前8期與後8期，中間期數省略）</h4>
+</div>
+<div class="font-control">
+<label>表格字體大小：</label>
+<input type="range" id="fontSlider" min="12" max="50" value="29">
+<span id="fontShow">29</span> px
+</div>
+<div class="schedule-table-wrap">
+<table id="scheduleTable">
+<thead>
+<tr>
+<th>期數</th><th>應繳總額</th><th>利息</th><th>本金</th><th>剩餘本金</th>
+</tr>
+</thead>
+<tbody id="scheduleBody"></tbody>
+</table>
+</div>
+<div class="msg-block">
+<div class="msg-head">試算說明文字</div>
+<div class="msg-body" id="msgBody"></div>
+<div class="tip-actions">
+<button class="copy-btn keep-print" id="copyBtn" onclick="copyTip()">一鍵複製這段文字</button>
+<button class="snap-btn keep-print" id="snapBtn" onclick="takeShot()">快速截圖（電腦）</button>
+<button class="snap-btn keep-print" id="snapMobileBtn" onclick="phoneShot()">手機截圖</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+let lastCalc = null;
+let tipContent = "";
+let showAll = false;
+let tableFontSize = 29;
+
+(function initNowDate(){
+const now = new Date();
+document.getElementById('rocYear').value = now.getFullYear() - 1911;
+document.getElementById('rocMonth').value = now.getMonth() + 1;
+})();
+
+const slider = document.getElementById('fontSlider');
+const showText = document.getElementById('fontShow');
+const tableWrap = document.getElementById('scheduleTable');
+const sumValues = document.querySelectorAll('.sum-value');
+const sumLabels = document.querySelectorAll('.sum-label');
+
+function applyTableFontSize(size){
+  tableFontSize = size;
+  showText.textContent = size;
+  tableWrap.style.fontSize = size + 'px';
+  document.querySelectorAll('#scheduleTable th').forEach(el => el.style.fontSize = size + 'px');
+  sumValues.forEach(el => el.style.fontSize = size + 'px');
+  sumLabels.forEach(el => el.style.fontSize = Math.max(12, size * 0.7) + 'px');
+}
+
+slider.oninput = ()=>{
+  applyTableFontSize(Number(slider.value));
+};
+
+applyTableFontSize(Number(slider.value));
+
+function setMode(mode){
+document.body.dataset.mode = mode;
+document.querySelectorAll('.vt-btn').forEach(b=>b.classList.toggle('active', b.dataset.mode === mode));
+if(lastCalc) renderResult(); else backToInput();
+}
+document.querySelectorAll('.vt-btn').forEach(btn=>btn.onclick=()=>setMode(btn.dataset.mode));
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+btn.onclick = function(){
+const t = btn.dataset.tab;
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(t).classList.add('active');
+};
+});
+
+function numText(v){
+if(Math.abs(v - Math.round(v)) < 1e-9) return Math.round(v).toLocaleString();
+return v.toLocaleString(undefined,{maximumFractionDigits:2});
+}
+
+function calc(){
+const PWan = Number(document.getElementById('principal').value);
+const year = Number(document.getElementById('loanYear').value);
+const apr = Number(document.getElementById('rate').value);
+const rocY = Number(document.getElementById('rocYear').value);
+const rocM = Number(document.getElementById('rocMonth').value);
+
+if(!PWan || !year || !apr || !rocY || !rocM){
+alert('請填寫貸款金額、年數、年利率、起算年月');
+return;
+}
+
+const P = PWan * 10000;
+const i = apr / 100 / 12;
+const n = year * 12;
+let payRate;
+if(Math.abs(i) < 1e-12){ payRate = 1 / n; }
+else { payRate = (Math.pow(1+i,n) * i) / (Math.pow(1+i,n) - 1); }
+
+const monthPay = P * payRate;
+let balance = P, totalInterest = 0;
+const rows = [];
+let cy = rocY, cm = rocM;
+
+for(let k = 1; k <= n; k++){
+let intMonth = balance * i;
+let priMonth = monthPay - intMonth;
+if(k === n){ priMonth = balance; intMonth = monthPay - priMonth; }
+balance = balance - priMonth;
+totalInterest += intMonth;
+rows.push({period:k,date:cy+'/'+String(cm).padStart(2,'0'),monthPay:monthPay,pri:priMonth,int:intMonth,bal:balance});
+cm++; if(cm > 12){ cm = 1; cy++; }
+}
+
+lastCalc = {PWan,year,apr,rocY,rocM,P,monthPay,totalInterest,rows};
+showAll = false;
+renderResult();
+}
+
+function toggleFullList(){ showAll = !showAll; renderResult(); }
+
+function penaltyBlock(year){
+if(year === 5 || year === 7){
+return '本方案綁約期間為 2 年，相關提前清償規定如下：\n' +
+'綁約期間 2 年內提前清償，將依約收取貸款本金 0.5%～0.75% 之違約金。\n' +
+'綁約期滿 2 年後提前清償，則免收提前清償違約金。';
+}
+if(year === 10){
+return '本方案綁約期間為 3 年，相關提前清償規定如下：\n' +
+'綁約期間 3 年內提前清償，將依約收取貸款本金 0.5%～1% 之違約金。\n' +
+'綁約期滿 3 年後提前清償，則免收提前清償違約金。';
+}
+return '';
+}
+
+function buildMessage(d, monthPayRound){
+const main =
+'您好，依您目前的需求，為您試算以下貸款方案：\n' +
+'貸款金額：新臺幣 ' + numText(d.PWan) + ' 萬元\n' +
+'貸款期間：' + d.year + ' 年（共 ' + (d.year * 12) + ' 期）\n' +
+'還款方式：本利平均攤還\n' +
+'每月應繳金額：約新臺幣 ' + monthPayRound.toLocaleString() + ' 元。\n' +
+'再請您協助確認每月還款金額是否符合您的財務規劃及還款能力。';
+const penalty = penaltyBlock(d.year);
+return penalty ? (main + '\n\n' + penalty) : main;
+}
+
+function renderResult(){
+if(!lastCalc) return;
+const d = lastCalc;
+const isMobile = document.body.dataset.mode === 'mobile';
+
+document.getElementById('paramStrip').innerHTML =
+'<span>貸款金額 <b>' + d.PWan.toLocaleString() + ' 萬</b></span>' +
+'<span>年數 <b>' + d.year + ' 年</b></span>' +
+'<span>年利率 <b>' + d.apr + '%</b></span>' +
+'<span>起算 <b>' + d.rocY + '/' + String(d.rocM).padStart(2,'0') + '</b></span>';
+
+const monthPayRound = Math.round(d.monthPay);
+document.getElementById('monthPayText').innerText = monthPayRound.toLocaleString() + ' 元';
+document.getElementById('priText').innerText = numText(d.PWan) + ' 萬';
+document.getElementById('totalPayText').innerText = Math.round(d.P + d.totalInterest).toLocaleString() + ' 元';
+document.getElementById('totalIntText').innerText = Math.round(d.totalInterest).toLocaleString() + ' 元';
+tipContent = buildMessage(d, monthPayRound);
+document.getElementById('msgBody').innerText = tipContent;
+document.getElementById('rateText').innerText = (d.totalInterest / (d.P + d.totalInterest) * 100).toFixed(2) + ' %';
+
+const tbody = document.getElementById('scheduleBody');
+tbody.innerHTML = '';
+if(showAll){
+document.getElementById('detailTitle').innerText = '還款明細表（顯示全部期數）';
+document.getElementById('toggleFullBtn').innerText = '縮減顯示';
+d.rows.forEach(r=>addRow(tbody, r));
+}else{
+const front = 8, back = 8;
+document.getElementById('detailTitle').innerText = '還款明細表（僅顯示前' + front + '期與後' + back + '期，中間期數省略）';
+document.getElementById('toggleFullBtn').innerText = '顯示全部期數';
+d.rows.slice(0, front).forEach(r=>addRow(tbody, r));
+const omitTr = document.createElement('tr');
+omitTr.className = 'omit-row';
+omitTr.innerHTML = '<td colspan="5">……中間期數省略……</td>';
+tbody.appendChild(omitTr);
+d.rows.slice(-back).forEach(r=>addRow(tbody, r));
+}
+applyTableFontSize(tableFontSize);
+
+document.getElementById('resultBlock').style.display = 'block';
+document.querySelector('.input-area').style.display = isMobile ? 'none' : 'block';
+window.scrollTo(0, 0);
+}
+
+function addRow(tbody, r){
+const tr = document.createElement('tr');
+const yearSeq = Math.ceil(r.period / 12);
+tr.className = (yearSeq % 2 === 1) ? 'odd-year' : 'even-year';
+if(r.period > 1 && (r.period - 1) % 12 === 0) tr.classList.add('year-start');
+tr.innerHTML =
+'<td>' + r.period + '</td>' +
+'<td>' + Math.round(r.monthPay).toLocaleString() + '</td>' +
+'<td>' + Math.round(r.int).toLocaleString() + '</td>' +
+'<td>' + Math.round(r.pri).toLocaleString() + '</td>' +
+'<td>' + Math.round(r.bal).toLocaleString() + '</td>';
+tbody.appendChild(tr);
+}
+
+function fallbackCopy(text){
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly','');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+let ok = false;
+try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+document.body.removeChild(ta);
+return ok;
+}
+
+async function copyTip(){
+const btn = document.getElementById('copyBtn');
+if(!tipContent){
+btn.innerText = '請先試算';
+setTimeout(()=>btn.innerText = '一鍵複製這段文字', 1400);
+return;
+}
+let ok = false;
+if(navigator.clipboard && window.isSecureContext){
+try{ await navigator.clipboard.writeText(tipContent); ok = true; }catch(e){ ok = false; }
+}
+if(!ok) ok = fallbackCopy(tipContent);
+btn.innerText = ok ? '已複製' : '已選取，請按 Ctrl+C';
+setTimeout(()=>btn.innerText = '一鍵複製這段文字', 1600);
+}
+
+function loadHtml2Canvas(){
+if(window.html2canvas) return Promise.resolve(window.html2canvas);
+if(window.__h2cPromise) return window.__h2cPromise;
+window.__h2cPromise = new Promise(function(resolve, reject){
+const s = document.createElement('script');
+s.src = 'https://fastly.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+s.onload = ()=>resolve(window.html2canvas);
+s.onerror = ()=>reject(new Error('html2canvas load failed'));
+document.head.appendChild(s);
+});
+return window.__h2cPromise;
+}
+
+function shotFileName(suffix){
+const now = new Date();
+const d = String(now.getFullYear()) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+const base = lastCalc ? '貸款試算_' + lastCalc.PWan + '萬_' + lastCalc.year + '年_' + d : '貸款試算_' + d;
+return base + (suffix ? '_' + suffix : '') + '.png';
+}
+
+function downloadCanvas(canvas, suffix){
+return new Promise(function(resolve){
+canvas.toBlob(function(blob){
+if(!blob){ resolve(false); return; }
+const url = URL.createObjectURL(blob);
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)){
+window.open(url, '_blank');
+setTimeout(()=>URL.revokeObjectURL(url), 6000);
+resolve(true);
+return;
+}
+const a = document.createElement('a');
+a.href = url; a.download = shotFileName(suffix); a.style.display = 'none';
+document.body.appendChild(a); a.click();
+setTimeout(()=>{ if(a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+resolve(true);
+}, 'image/png');
+});
+}
+
+function isIOSDevice(){
+return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function shareCanvasFile(canvas, name){
+return new Promise(function(resolve){
+if(!navigator.share || !navigator.canShare){ resolve(false); return; }
+canvas.toBlob(function(blob){
+if(!blob){ resolve(false); return; }
+const file = new File([blob], name || 'loan.png', {type:'image/png'});
+if(!navigator.canShare({files:[file]})){ resolve(false); return; }
+navigator.share({files:[file], title:'貸款試算'}).then(()=>resolve(true)).catch(()=>resolve(false));
+}, 'image/png');
+});
+}
+
+function composeMobileShot(src){
+const W = 1125, M = 24;
+const s = (W - M * 2) / src.width;
+const w = W - M * 2, h = Math.round(src.height * s);
+const out = document.createElement('canvas');
+out.width = W; out.height = h + M * 2;
+const ctx = out.getContext('2d');
+ctx.fillStyle = '#f4f8ff';
+ctx.fillRect(0, 0, out.width, out.height);
+ctx.drawImage(src, M, M, w, h);
+return out;
+}
+
+function composeIPhoneX(src){
+const W = 1125, H = 2436, M = 36;
+const out = document.createElement('canvas');
+out.width = W; out.height = H;
+const ctx = out.getContext('2d');
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, W, H);
+const s = Math.min((W - M * 2) / src.width, (H - M * 2) / src.height);
+const w = Math.round(src.width * s), h = Math.round(src.height * s);
+ctx.drawImage(src, Math.round((W - w) / 2), Math.round((H - h) / 2), w, h);
+return out;
+}
+
+function copyCanvasToClipboard(canvas){
+return new Promise(function(resolve){
+if(!navigator.clipboard || !window.ClipboardItem){ resolve(false); return; }
+let done = false;
+const finish = v => { if(!done){ done = true; resolve(v); } };
+setTimeout(()=>finish(false), 2000);
+canvas.toBlob(function(blob){
+if(!blob){ finish(false); return; }
+try{
+navigator.clipboard.write([new ClipboardItem({'image/png': blob})]).then(()=>finish(true)).catch(()=>finish(false));
+}catch(e){ finish(false); }
+}, 'image/png');
+});
+}
+
+async function phoneShot(){
+const btn = document.getElementById('snapMobileBtn');
+const oldText = '手機截圖';
+if(!lastCalc){ btn.innerText = '請先試算'; setTimeout(()=>btn.innerText = oldText, 1400); return; }
+btn.innerText = '產生中…'; btn.disabled = true;
+
+const prevMode = document.body.dataset.mode || 'web';
+const wrap = document.querySelector('.wrap');
+const savedZoom = wrap ? wrap.style.zoom : '';
+let ok = false, stage = null, target = null, parent = null, nextNode = null;
+let savedWidth = '', savedMaxWidth = '';
+
+try{
+document.body.dataset.mode = 'mobile';
+document.body.classList.add('shot-mode');
+renderResult();
+if(wrap) wrap.style.zoom = '';
+await new Promise(r=>setTimeout(r, 120));
+
+target = document.getElementById('resultBlock');
+parent = target.parentNode;
+nextNode = target.nextSibling;
+savedWidth = target.style.width;
+savedMaxWidth = target.style.maxWidth;
+
+stage = document.createElement('div');
+stage.style.cssText = 'position:fixed;left:-9999px;top:0;width:375px;padding:12px;box-sizing:border-box;background:#f4f8ff;overflow:visible;';
+target.style.width = '351px';
+target.style.maxWidth = 'none';
+stage.appendChild(target);
+document.body.appendChild(stage);
+
+const h2c = await loadHtml2Canvas();
+const canvas = await h2c(stage, {
+backgroundColor:'#f4f8ff', scale:3, useCORS:true, logging:false,
+width:375, height:stage.scrollHeight, windowWidth:400,
+windowHeight:Math.max(stage.scrollHeight, 1200), scrollX:0, scrollY:0
+});
+const finalCanvas = composeMobileShot(canvas);
+if(isIOSDevice()){
+ok = await shareCanvasFile(finalCanvas, shotFileName('手機'));
+if(!ok) ok = await downloadCanvas(finalCanvas, '手機');
+}else{
+ok = await downloadCanvas(finalCanvas, '手機');
+}
+}catch(e){
+console.error('手機截圖失敗：', e);
+ok = false;
+}finally{
+if(stage && target && parent){
+target.style.width = savedWidth;
+target.style.maxWidth = savedMaxWidth;
+parent.insertBefore(target, nextNode);
+if(stage.parentNode) stage.parentNode.removeChild(stage);
+}
+document.body.classList.remove('shot-mode');
+document.body.dataset.mode = prevMode;
+renderResult();
+if(wrap) wrap.style.zoom = savedZoom;
+btn.disabled = false;
+btn.innerText = ok ? '已完成' : '截圖失敗';
+setTimeout(()=>btn.innerText = oldText, 2200);
+}
+}
+
+async function takeShot(){
+const btn = document.getElementById('snapBtn');
+const isPhoneMode = document.body.dataset.mode === 'mobile';
+const oldText = isPhoneMode ? '下載截圖（PNG）' : '快速截圖（電腦）';
+if(!lastCalc){ btn.innerText = '請先試算'; setTimeout(()=>btn.innerText = oldText, 1400); return; }
+btn.innerText = '產生中…'; btn.disabled = true;
+
+let ok = false, shotMsg = '截圖失敗';
+const actions = document.querySelector('.tip-actions');
+const wrap = document.querySelector('.wrap');
+const savedZoom = wrap ? wrap.style.zoom : '';
+if(actions) actions.style.visibility = 'hidden';
+if(wrap) wrap.style.zoom = '';
+if(!isPhoneMode) document.body.classList.add('shot-mode');
+try{
+const h2c = await loadHtml2Canvas();
+const target = document.getElementById('resultBlock');
+const canvas = await h2c(target, {
+backgroundColor:'#ffffff', scale:2, useCORS:true, logging:false,
+width: target.scrollWidth, height: target.scrollHeight,
+windowWidth: document.body.scrollWidth, windowHeight: document.body.scrollHeight
+});
+if(isPhoneMode){
+ok = await downloadCanvas(composeIPhoneX(canvas));
+shotMsg = '已下載';
+}else{
+ok = await copyCanvasToClipboard(canvas);
+if(ok){ shotMsg = '已複製，可直接貼上'; }
+else { ok = await downloadCanvas(canvas); shotMsg = ok ? '已下載' : '截圖失敗'; }
+}
+}catch(e){ ok = false; }
+document.body.classList.remove('shot-mode');
+if(actions) actions.style.visibility = '';
+if(wrap) wrap.style.zoom = savedZoom;
+btn.disabled = false;
+btn.innerText = ok ? shotMsg : '截圖失敗';
+setTimeout(()=>btn.innerText = oldText, 1800);
+}
+
+function printResult(){ window.print(); }
+function backToInput(){
+lastCalc = null; tipContent = ''; showAll = false;
+document.querySelector('.input-area').style.display = 'block';
+document.getElementById('resultBlock').style.display = 'none';
+}
+function clearAll(){
+document.getElementById('principal').value = '';
+document.getElementById('loanYear').value = '';
+const now = new Date();
+document.getElementById('rocYear').value = now.getFullYear() - 1911;
+document.getElementById('rocMonth').value = now.getMonth() + 1;
+document.getElementById('rate').value = "3.3";
+lastCalc = null; tipContent = ''; showAll = false;
+document.querySelector('.input-area').style.display = 'block';
+document.getElementById('resultBlock').style.display = 'none';
+}
+</script>
+</body>
+</html>
