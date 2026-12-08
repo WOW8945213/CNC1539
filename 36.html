@@ -103,6 +103,7 @@
         <div><span>總坪數</span><strong id="pingTotal">— 坪</strong></div>
         <div><span>扣除車位坪數</span><strong id="pingNet">— 坪</strong></div>
         <div><span>土地坪數</span><strong id="pingLand">— 坪</strong></div>
+        <div><span>個人所持土地坪數</span><strong id="pingOwnedLand">請填持分</strong></div>
         <div class="tax-line"><span>土地增值稅</span><strong id="pingTax">請先完成土地增值稅試算</strong></div>
       </div>
       <p class="hint">謄本面積通常以平方公尺登載，本區以「平方公尺 × 0.3025」換算坪數；總坪數為主建物＋附屬建物＋共有部分，扣車位坪數另行顯示。若文件只辨識到總建物面積，會以總面積作為總坪數換算依據。</p>
@@ -406,12 +407,24 @@ function setIfEmpty(id,value){if(value!==''&&value!=null)$(id).value=value;}
 
 const sqmToPing=v=>Number.isFinite(Number(v))&&v!==''?Number(v)*0.3025:null;
 const showPing=(id,v)=>$(id).textContent=v==null?'— 坪':`${v.toFixed(2)} 坪`;
+function parseShareRatio(value){
+  const t=String(value||'').replace(/\\s/g,'');
+  if(!t) return null;
+  if(/全部|全數|所有/.test(t)) return 1;
+  let m=t.match(/(\\d+(?:\\.\\d+)?)\\s*分之\\s*(\\d+(?:\\.\\d+)?)/);
+  if(m){const denominator=Number(m[1]), numerator=Number(m[2]);return denominator>0?numerator/denominator:null;}
+  m=t.match(/(\\d+(?:\\.\\d+)?)\\s*\\/\\s*(\\d+(?:\\.\\d+)?)/);
+  if(m){const numerator=Number(m[1]), denominator=Number(m[2]);return denominator>0?numerator/denominator:null;}
+  return null;
+}
 function updateOcrReport(){
   const main=sqmToPing($('ocrMainArea').value);
   const accessory=sqmToPing($('ocrAccessoryArea').value);
   const common=sqmToPing($('ocrCommonArea').value);
   const parking=sqmToPing($('ocrParkingArea').value);
   const land=sqmToPing($('ocrArea').value);
+  const share=parseShareRatio($('ocrShare').value);
+  const ownedLand=land==null||share==null?null:land*share;
   const hasComponents=main!=null||accessory!=null||common!=null;
   const grossSqm=hasComponents?
     [ $('ocrMainArea').value,$('ocrAccessoryArea').value,$('ocrCommonArea').value ].reduce((a,v)=>a+(v===''?0:Number(v)),0):
@@ -420,6 +433,7 @@ function updateOcrReport(){
   showPing('pingMain',main);showPing('pingAccessory',accessory);showPing('pingCommon',common);
   showPing('pingTotal',total);showPing('pingNet',total==null?null:Math.max(0,total-(parking||0)));
   showPing('pingLand',land);
+  $('pingOwnedLand').textContent=ownedLand==null?'請填持分':ownedLand.toFixed(2)+' 坪';
 }
 function updateOcrTax(){
   const txt=$('detailResult')?.innerText||'';
@@ -428,7 +442,7 @@ function updateOcrTax(){
   if(!found)found=txt.match(/NT\\$([\d,]+)/);
   $('pingTax').textContent=found?`NT$ ${found[1]} 元`:'請先完成土地增值稅試算';
 }
-['ocrMainArea','ocrAccessoryArea','ocrCommonArea','ocrBuildingArea','ocrParkingArea','ocrArea'].forEach(id=>{
+['ocrMainArea','ocrAccessoryArea','ocrCommonArea','ocrBuildingArea','ocrParkingArea','ocrArea','ocrShare'].forEach(id=>{
   $(id).addEventListener('input',updateOcrReport);
 });
 
