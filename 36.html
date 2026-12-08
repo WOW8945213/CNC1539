@@ -26,6 +26,23 @@
 .detail-result .result-pair div{margin:4px 0}
 .detail-result .unit-note{color:#657581;font-size:13px}
 @media(max-width:650px){.wrap{margin:18px auto;padding:0 12px 28px}.panel{padding:20px 17px}.head h1{font-size:23px}.formgrid{grid-template-columns:1fr;gap:7px}.field-label{margin-top:9px}.wide{grid-column:1}.control{width:100%}.actions{flex-direction:column}.btn{width:100%}.tax{font-size:29px}}
+
+.ocr-drop{border:2px dashed #b7cbd1;border-radius:13px;background:#f7fbfc;padding:22px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center;color:#315565}
+.ocr-drop span{font-size:13px;color:#647482}.ocr-drop input{max-width:100%;margin-top:8px;font-size:13px}
+.ocr-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.ocr-progress{height:9px;background:#e8eef0;border-radius:20px;overflow:hidden;margin-top:14px}.ocr-progress div{height:100%;width:0;background:#287b98;transition:width .2s}
+.ocr-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ocr-file{background:#edf5f7;border-radius:8px;padding:6px 10px;font-size:12px}
+.ocr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ocr-grid label{font-size:13px;font-weight:650;color:#52616b}.ocr-grid input,.ocr-grid select{display:block;width:100%;height:41px;margin-top:5px;border:1px solid #e8d7c9;border-radius:8px;padding:0 10px;font-size:14px;color:#263746;background:white}
+@media(max-width:650px){.ocr-grid{grid-template-columns:1fr}.ocr-actions{align-items:flex-start;flex-direction:column}}
+
+
+.ocr-report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.ocr-report>div{background:#f7fafb;border:1px solid #e5edf0;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ocr-report span{font-size:13px;color:#5c6c75}.ocr-report strong{font-size:17px;color:#244d5c;text-align:right}
+.ocr-report .tax-line{grid-column:1/-1;background:#fff8f1;border-color:#f1d8c5}.ocr-report .tax-line strong{color:#b44b32}
+@media(max-width:600px){.ocr-report{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -35,6 +52,73 @@
     <h1>土地增值稅試算</h1>
     <p>輸入土地公告現值及前次移轉資料，快速估算應納土地增值稅。</p>
   </header>
+
+
+  <section class="panel" id="ocrPanel">
+    <h2><span class="num">AI</span>土地／建物文件圖片辨識</h2>
+    <p style="color:#647482;font-size:14px;margin:-10px 0 16px">可上傳土地登記謄本、建物登記謄本、土地／建物所有權狀及地價資料照片。辨識在目前瀏覽器內執行，圖片不會上傳至本網站伺服器。</p>
+    <div class="ocr-upload">
+      <label for="docFiles" class="ocr-drop">
+        <span style="font-size:30px">📷</span>
+        <strong>選擇文件照片</strong>
+        <span>支援 JPG、PNG、WEBP，可一次選擇多張</span>
+        <input id="docFiles" type="file" accept="image/*" multiple>
+      </label>
+      <div class="ocr-actions">
+        <button class="btn primary" id="runOcr" type="button">開始辨識並整理資料</button>
+        <span id="ocrStatus" class="hint" aria-live="polite">請選擇清晰、完整、文字正向的文件照片。</span>
+      </div>
+      <div id="ocrProgress" class="ocr-progress" hidden><div id="ocrProgressBar"></div></div>
+      <div id="ocrFilesPreview" class="ocr-files"></div>
+    </div>
+    <div id="ocrResult" hidden>
+      <div class="subhead">辨識結果（請逐欄核對後再帶入）</div>
+      <div class="ocr-grid">
+        <label>文件類型<select id="ocrDocType"><option>土地登記資料</option><option>建物登記資料</option><option>土地所有權狀</option><option>建物所有權狀</option><option>其他／待確認</option></select></label>
+        <label>地段／建物門牌<input id="ocrAddress" type="text" placeholder="辨識到的地址或地段"></label>
+        <label>地號<input id="ocrLandNo" type="text" placeholder="例如：○○段 123 地號"></label>
+        <label>建號<input id="ocrBuildingNo" type="text" placeholder="例如：○○段 456 建號"></label>
+        <label>土地面積（㎡）<input id="ocrArea" type="number" step="any" placeholder="土地面積"></label>
+        <label>建物總面積（㎡）<input id="ocrBuildingArea" type="number" step="any" placeholder="建物面積"></label>
+        <label>主建物面積（㎡）<input id="ocrMainArea" type="number" step="any" placeholder="主建物面積"></label>
+        <label>附屬建物面積（㎡）<input id="ocrAccessoryArea" type="number" step="any" placeholder="附屬建物面積"></label>
+        <label>共有部分面積（㎡）<input id="ocrCommonArea" type="number" step="any" placeholder="共有部分面積"></label>
+        <label>車位面積（㎡）<input id="ocrParkingArea" type="number" step="any" placeholder="車位登記面積"></label>
+        <label>土地公告現值（元／㎡）<input id="ocrCurrentValue" type="number" step="any" placeholder="公告土地現值"></label>
+        <label>前次移轉現值（元／㎡）<input id="ocrPreviousValue" type="number" step="any" placeholder="前次移轉現值"></label>
+        <label>前次移轉年月（民國）<input id="ocrDate" type="text" placeholder="例如：074年02月"></label>
+        <label>權利範圍／持分<input id="ocrShare" type="text" placeholder="例如：1/2"></label>
+        <label>建物樓層／用途<input id="ocrFloorUse" type="text" placeholder="例如：5層／住家用"></label>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="applyOcr" type="button">確認並填入土地試算欄位</button>
+        <button class="btn secondary" id="clearOcr" type="button">清除辨識結果</button>
+      </div>
+      <p class="hint">建物面積、建號、樓層及用途會保留在辨識資料區，不會自動當作土地面積或直接參與土地增值稅計算。若文件未列出公告現值或前次移轉現值，請依地價資料補充。</p>
+      <div class="subhead" style="margin-top:22px">坪數整理（辨識後自動換算）</div>
+      <div class="ocr-report" id="ocrReport">
+        <div><span>主建物</span><strong id="pingMain">— 坪</strong></div>
+        <div><span>附屬建物</span><strong id="pingAccessory">— 坪</strong></div>
+        <div><span>公共坪數</span><strong id="pingCommon">— 坪</strong></div>
+        <div><span>總坪數</span><strong id="pingTotal">— 坪</strong></div>
+        <div><span>扣除車位坪數</span><strong id="pingNet">— 坪</strong></div>
+        <div><span>土地坪數</span><strong id="pingLand">— 坪</strong></div>
+        <div class="tax-line"><span>土地增值稅</span><strong id="pingTax">請先完成土地增值稅試算</strong></div>
+      </div>
+      <p class="hint">謄本面積通常以平方公尺登載，本區以「平方公尺 × 0.3025」換算坪數；總坪數為主建物＋附屬建物＋共有部分，扣車位坪數另行顯示。若文件只辨識到總建物面積，會以總面積作為總坪數換算依據。</p>
+      <div class="subhead" style="margin-top:18px">實價登錄行情查詢</div>
+      <div class="ocr-grid">
+        <label>查詢地址／社區<input id="marketAddress" type="text" placeholder="由辨識地址帶入，也可自行修改"></label>
+        <label>參考單價（萬元／坪）<input id="marketUnitPrice" type="number" step="any" placeholder="查詢後可手動填入"></label>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn secondary" id="openMarket" type="button">開啟內政部實價登錄查詢</button>
+        <button class="btn secondary" id="open5168" type="button">開啟 5168 查詢網站</button>
+      </div>
+      <p class="hint">實價登錄需要依縣市、行政區、門牌／社區及交易期間篩選。網站目前不會假造行情數字；查到相近成交案例後，可將平均單價填入上方欄位。內政部說明：成交行情僅代表已揭露交易案件，不能直接視為所有物件的價格。<a href="https://olvr.land.moi.gov.tw/jsp/guide.jsp" target="_blank" rel="noopener">查詢操作說明</a></p>
+      <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">查看原始辨識文字（可複製校正）</summary><textarea id="ocrRaw" rows="8" style="width:100%;margin-top:10px;border:1px solid #e8d7c9;border-radius:9px;padding:12px;font:14px/1.6 inherit"></textarea></details>
+    </div>
+  </section>
 
   <section class="panel">
     <h2><span class="num">1</span>土地基本資料</h2>
@@ -288,7 +372,7 @@ $('calculate').addEventListener('click',()=>{
      <div class="equation">${generalCalc} = <span class="answer">${money(generalBaseTax)}</span></div>
      <div class="hint">本結果已依所選持有年限調整第二、三級稅率及A／B累進差額；未再重複扣減一次減徵率。</div>
    </div>`;
- $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ $('result').classList.add('show');updateOcrTax();$('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('reset').addEventListener('click',()=>{
  ['currentValue','previousValue','cpi','area'].forEach(id=>$(id).value='');
@@ -297,5 +381,133 @@ $('reset').addEventListener('click',()=>{
  document.querySelector('input[name="taxMode"][value="general"]').checked=true;
  $('selfOptions').style.display='none';$('result').classList.remove('show');
 });
+
+// OCR：使用 Tesseract.js 在使用者瀏覽器本機辨識圖片；需連線載入辨識程式及繁體中文語言模型。
+const ocrState={files:[],text: ''};
+$('docFiles').addEventListener('change',e=>{
+  ocrState.files=Array.from(e.target.files||[]);
+  $('ocrFilesPreview').innerHTML=ocrState.files.map(f=>`<span class="ocr-file">${escapeHtml(f.name)}（${(f.size/1024).toFixed(0)} KB）</span>`).join('');
+  $('ocrStatus').textContent=ocrState.files.length?`已選擇 ${ocrState.files.length} 個檔案，準備辨識。`:'尚未選擇檔案。';
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cleanOcrText(s){return s.replace(/[，,]/g,'').replace(/[：:]/g,' ').replace(/\s+/g,' ');}
+function findNumber(text,labels){
+  for(const label of labels){
+    const escaped=label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re=new RegExp(escaped+'[^0-9]{0,24}([0-9]{1,3}(?:[0-9,]*)(?:\\.[0-9]+)?)','i');
+    const m=text.match(re);if(m){const n=Number(m[1].replace(/,/g,''));if(Number.isFinite(n))return n;}
+  }return '';
+}
+function findText(text,labels,max=60){
+  for(const label of labels){const i=text.indexOf(label);if(i>=0)return text.slice(i+label.length,i+label.length+max).replace(/^[\s:：,，]+/,'').trim();}
+  return '';
+}
+function setIfEmpty(id,value){if(value!==''&&value!=null)$(id).value=value;}
+
+const sqmToPing=v=>Number.isFinite(Number(v))&&v!==''?Number(v)*0.3025:null;
+const showPing=(id,v)=>$(id).textContent=v==null?'— 坪':`${v.toFixed(2)} 坪`;
+function updateOcrReport(){
+  const main=sqmToPing($('ocrMainArea').value);
+  const accessory=sqmToPing($('ocrAccessoryArea').value);
+  const common=sqmToPing($('ocrCommonArea').value);
+  const parking=sqmToPing($('ocrParkingArea').value);
+  const land=sqmToPing($('ocrArea').value);
+  const hasComponents=main!=null||accessory!=null||common!=null;
+  const grossSqm=hasComponents?
+    [ $('ocrMainArea').value,$('ocrAccessoryArea').value,$('ocrCommonArea').value ].reduce((a,v)=>a+(v===''?0:Number(v)),0):
+    ($('ocrBuildingArea').value===''?null:Number($('ocrBuildingArea').value));
+  const total=grossSqm==null?null:grossSqm*0.3025;
+  showPing('pingMain',main);showPing('pingAccessory',accessory);showPing('pingCommon',common);
+  showPing('pingTotal',total);showPing('pingNet',total==null?null:Math.max(0,total-(parking||0)));
+  showPing('pingLand',land);
+}
+function updateOcrTax(){
+  const txt=$('detailResult')?.innerText||'';
+  const mode=document.querySelector('input[name="taxMode"]:checked')?.value||'general';
+  let found=mode==='self'?txt.match(/自用住宅用地稅率預估稅額為\s*→\s*NT\$?\s*([\d,]+)/):txt.match(/一般用地土地稅率預估稅額為\s*→\s*NT\$?\s*([\d,]+)/);
+  if(!found)found=txt.match(/NT\\$([\d,]+)/);
+  $('pingTax').textContent=found?`NT$ ${found[1]} 元`:'請先完成土地增值稅試算';
+}
+['ocrMainArea','ocrAccessoryArea','ocrCommonArea','ocrBuildingArea','ocrParkingArea','ocrArea'].forEach(id=>{
+  $(id).addEventListener('input',updateOcrReport);
+});
+
+function parseOcr(text){
+  const t=cleanOcrText(text);
+  const building=/建物標示部|建物登記|建號|主建物|附屬建物|共有部分|建物所有權狀/.test(t);
+  const land=/土地標示部|土地登記|地號|公告土地現值|原規定地價|前次移轉/.test(t);
+  $('ocrDocType').value=building?(land?'土地／建物混合資料':'建物登記資料'):(land?'土地登記資料':'其他／待確認');
+  setIfEmpty('ocrAddress',findText(t,['建物門牌','坐落','土地坐落','地址'],45));
+  setIfEmpty('ocrLandNo',findText(t,['地號'],28));
+  setIfEmpty('ocrBuildingNo',findText(t,['建號'],28));
+  setIfEmpty('ocrArea',findNumber(t,['土地面積','面積']));
+  setIfEmpty('ocrBuildingArea',findNumber(t,['建物總面積','總面積','建物面積']));
+  setIfEmpty('ocrMainArea',findNumber(t,['主建物面積','主建物']));
+  setIfEmpty('ocrAccessoryArea',findNumber(t,['附屬建物面積','附屬建物']));
+  setIfEmpty('ocrCommonArea',findNumber(t,['共有部分面積','共有部分']));
+  setIfEmpty('ocrParkingArea',findNumber(t,['車位面積','停車位面積','停車空間面積']));
+  setIfEmpty('ocrCurrentValue',findNumber(t,['公告土地現值','土地公告現值']));
+  setIfEmpty('ocrPreviousValue',findNumber(t,['前次移轉現值','原規定地價']));
+  const date=t.match(/(?:民國)?\s*(\d{2,3})\s*年\s*(\d{1,2})\s*月/);
+  if(date)setIfEmpty('ocrDate',`${date[1]}年${String(date[2]).padStart(2,'0')}月`);
+  const share=t.match(/(?:權利範圍|持分)[^0-9]{0,12}(\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*分之\s*\d+(?:\.\d+)?)/);
+  if(share)setIfEmpty('ocrShare',share[1].replace(/\s/g,''));
+  setIfEmpty('ocrFloorUse',findText(t,['樓層','主要用途','用途'],35));
+  setIfEmpty('marketAddress',$('ocrAddress').value);
+}
+$('runOcr').addEventListener('click',async()=>{
+  if(!ocrState.files.length){alert('請先選擇文件照片。');return;}
+  $('runOcr').disabled=true;$('ocrProgress').hidden=false;$('ocrProgressBar').style.width='0%';
+  $('ocrStatus').textContent='正在載入繁體中文辨識模型，首次使用可能需要較久時間。';
+  try{
+    if(!window.Tesseract){
+      await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('無法載入辨識程式，請確認網路連線。'));document.head.appendChild(s);});
+    }
+    const worker=await Tesseract.createWorker('chi_tra+eng',1,{logger:m=>{
+      if(m.status==='recognizing text'){$('ocrProgressBar').style.width=Math.round((m.progress||0)*100)+'%';}
+      $('ocrStatus').textContent=m.status==='recognizing text'?'正在辨識圖片文字…':(m.status||'處理中…');
+    }});
+    let all='';
+    for(let i=0;i<ocrState.files.length;i++){
+      const f=ocrState.files[i];
+      if(!/^image\/(jpeg|png|webp|bmp|tiff)$/i.test(f.type)){all+=`\n[略過非支援圖片：${f.name}]\n`;continue;}
+      const result=await worker.recognize(f);
+      all+=`\n\n===== ${f.name} =====\n${result.data.text||''}`;
+      $('ocrProgressBar').style.width=Math.round((i+1)/ocrState.files.length*100)+'%';
+    }
+    await worker.terminate();
+    ocrState.text=all.trim();$('ocrRaw').value=ocrState.text;
+    $('ocrResult').hidden=false;parseOcr(ocrState.text);updateOcrReport();
+    $('ocrStatus').textContent='辨識完成。請核對各欄位；模糊或未辨識的欄位請自行修正。';
+  }catch(err){$('ocrStatus').textContent='辨識失敗：'+err.message;alert('圖片辨識失敗：'+err.message);}
+  finally{$('runOcr').disabled=false;}
+});
+$('applyOcr').addEventListener('click',()=>{
+  const set=(source,target)=>{const v=$(source).value;if(v!=='')$(target).value=v;};
+  set('ocrArea','area');set('ocrCurrentValue','currentValue');set('ocrPreviousValue','previousValue');
+  const dt=$('ocrDate').value.match(/(\d{2,3})\s*年\s*(\d{1,2})\s*月/);
+  if(dt){
+    const y=Number(dt[1]),m=Number(dt[2]);
+    if(y>=70&&y<=115&&m>=1&&m<=12){$('prevYear').value=String(y);$('prevMonth').value=String(m);updateCpi();}
+  }
+  const sh=$('ocrShare').value.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+  if(sh){$('shareN').value=sh[1];$('shareD').value=sh[2];}
+  updateOcrReport();$('ocrStatus').textContent='已將辨識到的土地欄位帶入試算表。請再次核對後計算。';
+  $('currentValue').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('openMarket').addEventListener('click',()=>{
+  const q=$('marketAddress').value.trim();
+  window.open('https://lvr.land.moi.gov.tw/jsp/index.jsp'+(q?'?keyword='+encodeURIComponent(q):''),'_blank','noopener');
+});
+$('open5168').addEventListener('click',()=>{
+  const q=$('marketAddress').value.trim();
+  window.open('https://www.google.com/search?q='+encodeURIComponent('5168 實價登錄 '+q),'_blank','noopener');
+});
+$('marketAddress').addEventListener('input',()=>{});
+$('clearOcr').addEventListener('click',()=>{
+  ['ocrAddress','ocrLandNo','ocrBuildingNo','ocrArea','ocrBuildingArea','ocrMainArea','ocrAccessoryArea','ocrCommonArea','ocrParkingArea','ocrCurrentValue','ocrPreviousValue','ocrDate','ocrShare','ocrFloorUse','ocrRaw'].forEach(id=>$(id).value='');
+  $('ocrResult').hidden=true;$('ocrStatus').textContent='辨識結果已清除。';
+});
+
 </script>
 </body></html>
