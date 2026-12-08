@@ -81,6 +81,7 @@
         <label class="radio"><input type="radio" name="taxMode" value="self"> 自用住宅用地稅率（10%）</label>
       </div>
     </div>
+
     <div id="selfOptions" style="display:none">
       <div class="subhead">自用住宅面積上限</div>
       <div class="inline">
@@ -98,7 +99,7 @@
   <section class="panel result" id="result" aria-live="polite">
     <h2><span class="num">3</span>試算結果</h2>
     <div id="detailResult" class="detail-result"></div>
-    <div class="warn">本工具依您提供的公式與欄位製作，屬概算工具。實際稅額仍以地方稅稽徵機關核定為準；免稅、減徵、土地改良費及其他法定扣除條件可能影響結果。</div>
+    <div class="warn">本工具依財政部地方稅網路申報系統公布之試算公式估算，僅供概算。改良土地費用、工程受益費及土地重劃負擔總費用暫以0元計；實際應納稅額仍以申報時稅捐機關核定為準。</div>
   </section>
   <div class="footer">土地增值稅試算工具｜請核對前次移轉現值及消費者物價總指數後使用</div>
 </div>
@@ -174,15 +175,22 @@ document.querySelectorAll('input[name="taxMode"]').forEach(el=>el.addEventListen
  const self=document.querySelector('input[name="taxMode"]:checked').value==='self';
  $('selfOptions').style.display=self?'block':'none';
 }));
-function generalTax(gain,base){
- if(gain<=0)return {tax:0,rate:0,label:'無漲價額'};
+function generalTax(gain,base,reduction=0){
+ if(gain<=0)return {tax:0,rate:0,label:'無漲價額',deduction:0,coefficient:0,ratio:0};
  const ratio=base>0?gain/base:Infinity;
- let rate,deduct;
- if(ratio<1){rate=.20;deduct=0}
- else if(ratio<2){rate=.30;deduct=.10}
- else{rate=.40;deduct=.30}
- let raw=Math.max(0,gain*rate-base*deduct);
- return {tax:raw,rate,label:Math.round(rate*100)+'%'};
+ let rate,deduction,coefficient;
+ if(ratio<1){
+   rate=.20; coefficient=0; deduction=0;
+ } else if(ratio<2){
+   rate=.30-.10*reduction;
+   coefficient=reduction===.40?.06:reduction===.30?.07:reduction===.20?.08:.10;
+   deduction=base*coefficient;
+ } else {
+   rate=.40-.20*reduction;
+   coefficient=reduction===.40?.18:reduction===.30?.21:reduction===.20?.24:.30;
+   deduction=base*coefficient;
+ }
+ return {tax:Math.max(0,gain*rate-deduction),rate,label:(rate*100).toFixed(1)+'%',deduction,coefficient,ratio};
 }
 $('calculate').addEventListener('click',()=>{
  const current=+$('currentValue').value,previous=+$('previousValue').value,cpi=+$('cpi').value,area=+$('area').value;
@@ -192,21 +200,21 @@ $('calculate').addEventListener('click',()=>{
    alert('請確認必填欄位均已輸入正確數值，且持分分子不得大於分母。');return;
  }
  const py=+$('prevYear').value,pm=+$('prevMonth').value;
- const share=n/d,landArea=area*share;
- const cpiUsed=Math.max(cpi,100);
- const transferValue=current*area*share;
- const adjustedValue=previous*cpiUsed/100*area*share;
+ const now=new Date();
+ const currentRocYear=now.getFullYear()-1911,currentMonth=now.getMonth()+1;
+ const heldMonths=(currentRocYear-py)*12+(currentMonth-pm);
+ if(heldMonths<0){alert('前次移轉年月不可晚於本次試算年月。');return;}
+ const holdingYears=heldMonths/12;
+ const holdingReduction=heldMonths>480?.40:heldMonths>360?.30:heldMonths>240?.20:0;
+ const holdingLabel=holdingReduction===.40?'超過40年':holdingReduction===.30?'超過30年':holdingReduction===.20?'超過20年':'20年以下';
+ const share=n/d,landArea=Math.round(area*share*100)/100;
+ // 依財政部試算欄位輸入之物價指數直接計算；不可將低於100的歷史指數改成100。
+ const cpiUsed=cpi;
+ const transferValue=current*landArea;
+ const adjustedValue=previous*cpiUsed/100*landArea;
  const increment=Math.max(0,transferValue-adjustedValue);
  const ratio=adjustedValue>0?increment/adjustedValue:0;
- 
- function taxByRate(gain,base){
-   if(gain<=0)return {tax:0,rate:0,deduction:0};
-   const r=base>0?gain/base:Infinity;
-   if(r<1)return {tax:gain*.20,rate:.20,deduction:0};
-   if(r<2)return {tax:Math.max(0,gain*.30-base*.10),rate:.30,deduction:.10};
-   return {tax:Math.max(0,gain*.40-base*.30),rate:.40,deduction:.30};
- }
- const general=taxByRate(increment,adjustedValue);
+ const general=generalTax(increment,adjustedValue,holdingReduction);
  const generalAfterHolding=general.tax;
  const urban=document.querySelector('input[name="landType"]:checked').value==='urban';
  const capType=document.querySelector('input[name="selfCap"]:checked').value;
@@ -217,30 +225,31 @@ $('calculate').addEventListener('click',()=>{
  const overGain=Math.max(0,(current-previous*cpiUsed/100)*overArea);
  const selfBase=previous*cpiUsed/100*selfArea;
  const overBase=previous*cpiUsed/100*overArea;
- const selfTax=selfGain*.10+taxByRate(overGain,overBase).tax;
+ const overGeneral=generalTax(overGain,overBase,holdingReduction);
+ const selfTax=selfGain*.10+overGeneral.tax;
  const selectedMode=document.querySelector('input[name="taxMode"]:checked').value;
  const fmt2=v=>new Intl.NumberFormat('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
- const money=v=>'NT$'+fmt(Math.max(0,v))+'元';
+ // 稅額以元為單位，不足1元進位，與官方試算顯示結果一致。
+ const money=v=>'NT$'+fmt(Math.ceil(Math.max(0,v)))+'元';
  const shareText=`${fmt(n)}/${fmt(d)}`;
  const dateText=`民國${py}年${pm}月`;
  const selfTaxDisplay=selfTax, generalTaxDisplay=generalAfterHolding;
  const selfFormula=overArea>0
-   ? `自用面積 ${fmt2(selfArea)} 平方公尺按 10% 計算，超過上限 ${fmt2(overArea)} 平方公尺部分按一般用地稅率估算。`
-   : `土地漲價總數額(a) × 稅率(10%)`;
- const generalFormula=ratio<1
-   ? `土地漲價總數額(a) × 稅率(20%)`
-   : ratio<2
-   ? `土地漲價總數額(a) × 稅率(30%) − 物價調整後原地價(b) × 10.0%`
-   : `土地漲價總數額(a) × 稅率(40.0%) − 物價調整後原地價(b) × 30.0%`;
+   ? `自用住宅面積 ${fmt2(selfArea)} 平方公尺按 10% 計算；超過法定面積上限 ${fmt2(overArea)} 平方公尺部分，另按一般用地稅率及持有年限估算。`
+   : `自用住宅用地預估稅額＝土地漲價總數額 × 稅率（10%）`;
  const generalBaseTax=general.tax;
+ const rateText=(general.rate*100).toFixed(1)+'%';
+ const generalFormula=ratio<1
+   ? `第一級：土地漲價總數額(a) × 稅率20%`
+   : ratio<2
+   ? `第二級：土地漲價總數額(a) ×【30%－(30%－20%)×${(holdingReduction*100).toFixed(0)}%】－調整後前次現值(b)×A（A=${general.coefficient.toFixed(2)}）`
+   : `第三級：土地漲價總數額(a) ×【40%－(40%－20%)×${(holdingReduction*100).toFixed(0)}%】－調整後前次現值(b)×B（B=${general.coefficient.toFixed(2)}）`;
  const generalCalc=ratio<1
    ? `${money(increment)} × 20.0%`
-   : ratio<2
-   ? `${money(increment)} × 30.0% − ${money(adjustedValue)} × 10.0%`
-   : `${money(increment)} × 40.0% − ${money(adjustedValue)} × 30.0%`;
+   : `${money(increment)} × ${rateText} − ${money(adjustedValue)} × ${(general.coefficient*100).toFixed(0)}%`;
  const selfCalc=overArea>0
-   ? `${money(selfGain)} × 10.0% ＋ 超過面積部分一般用地稅額`
-   : `${money(increment)} × 10.0%`;
+   ? `自用範圍：${money(selfGain)} × 10% ＝ ${money(selfGain*.10)}；超過面積：${money(overGain)} × ${ (overGeneral.rate*100).toFixed(1) }% − ${money(overGeneral.deduction)} ＝ ${money(overGeneral.tax)}；合計 ${money(selfTaxDisplay)}`
+   : `${money(increment)} × 10% ＝ ${money(selfTaxDisplay)}`;
  $('detailResult').innerHTML=`
    <p class="summary">您的土地前次移轉年月：<span class="red">民國 ${py} 年 ${pm} 月</span></p>
    <div class="result-pair">
@@ -248,10 +257,10 @@ $('calculate').addEventListener('click',()=>{
      <div>（二）您本次移轉土地按一般用地土地稅率預估稅額為 → <span class="red">${money(generalTaxDisplay)}</span></div>
      <div class="unit-note">目前選擇的試算方式：${selectedMode==='self'?'自用住宅用地':'一般用地'}</div>
    </div>
-   <div class="section-label">計算式如下：</div>
+   <div class="unit-note">依前次移轉年月至本次試算年月（民國${currentRocYear}年${currentMonth}月）計算，持有約 ${holdingYears.toFixed(2)} 年（${holdingLabel}）；減徵率 ${(holdingReduction*100).toFixed(0)}%。</div>\n   <div class="section-label">計算式如下：</div>
    <div class="step"><div class="step-title">1. 該宗土地移轉面積</div>
      <div class="equation">土地宗地面積 × 移轉或設典範圍</div>
-     <div class="equation">${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${fmt2(landArea)} 平方公尺</span></div>
+     <div class="equation">${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${fmt2(landArea)} 平方公尺（依官方試算顯示至小數點後2位）</span></div>
    </div>
    <div class="step"><div class="step-title">2. 申報土地移轉現值</div>
      <div class="equation">每平方公尺申報移轉現值或公告土地現值 × 土地宗地面積 × 移轉或設典範圍</div>
@@ -262,8 +271,8 @@ $('calculate').addEventListener('click',()=>{
      <div class="equation">${fmt(previous)} 元 ×（${fmt2(cpiUsed)} ÷ 100）× ${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${money(adjustedValue)}</span></div>
    </div>
    <div class="step"><div class="step-title">4. 土地漲價總數額(a)</div>
-     <div class="equation">申報土地移轉現值 − 物價指數調整後原規定地價或前次移轉現值(b)</div>
-     <div class="equation">${money(transferValue)} − ${money(adjustedValue)} = <span class="answer">${money(increment)}</span></div>
+     <div class="equation">申報土地移轉現值 − 調整後前次移轉現值(b) − 改良土地費用、工程受益費及土地重劃負擔總費用（本工具依您設定暫以0元計）</div>
+     <div class="equation">${money(transferValue)} − ${money(adjustedValue)} − NT$0元 = <span class="answer">${money(increment)}</span></div>
    </div>
    <div class="step"><div class="step-title">5. 漲價倍數</div>
      <div class="equation">土地漲價總數額(a) ÷ 物價指數調整後原規定地價或前次移轉現值(b)</div>
@@ -274,8 +283,10 @@ $('calculate').addEventListener('click',()=>{
      <div class="equation">${selfFormula}</div>
      <div class="equation">${selfCalc} = <span class="answer">${money(selfTaxDisplay)}</span></div>
      <div class="equation" style="margin-top:8px">（二）按一般用地土地稅率預估稅額</div>
+     <div class="equation">查定稅額＝土地漲價總數額(a) × 稅率 − 累進差額</div>
      <div class="equation">${generalFormula}</div>
      <div class="equation">${generalCalc} = <span class="answer">${money(generalBaseTax)}</span></div>
+     <div class="hint">本結果已依所選持有年限調整第二、三級稅率及A／B累進差額；未再重複扣減一次減徵率。</div>
    </div>`;
  $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
