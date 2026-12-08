@@ -45,12 +45,6 @@
         <select id="prevMonth" aria-label="前次移轉月份"></select>
       </div><span></span>
 
-      <label class="field-label" for="currentYear">本次移轉年期</label>
-      <div class="control">
-        <select id="currentYear" aria-label="本次移轉民國年"></select>
-        <select id="currentMonth" aria-label="本次移轉月份"></select>
-      </div><span></span>
-
       <label class="field-label" for="currentValue">土地公告現值</label>
       <div class="control"><input id="currentValue" type="number" min="0" step="any" placeholder="請輸入每平方公尺現值"></div><span class="unit">元／每平方公尺</span>
 
@@ -74,11 +68,8 @@
         <span class="unit">分子：</span><input id="shareN" type="number" min="0" step="any" value="1">
         <span class="unit">／分母</span><input id="shareD" type="number" min="0.000001" step="any" value="1">
       </div><span></span>
-
-      <label class="field-label" for="improve">土地改良費用（選填）<span class="hint">請輸入本次移轉可列扣除的費用總額</span></label>
-      <div class="control"><input id="improve" type="number" min="0" step="any" value="0"></div><span class="unit">元</span>
     </div>
-    <div class="note">消費者物價指數會依前次移轉年月自動帶入。資料來源：行政院主計總處「各年月為基期之消費者物價指數－稅務專用」（目前內建至民國115年10月公布資料）。本試算使用前次移轉年月對應指數。</div>
+    <div class="note">消費者物價指數會依前次移轉年月自動帶入。資料依您提供的表格建置，選擇前次移轉年月後自動帶入對應數值；表格未提供的月份會留空。</div>
   </section>
 
   <section class="panel">
@@ -98,18 +89,6 @@
       </div>
       <div class="hint" style="margin-top:8px">一生一次：都市 300 平方公尺、非都市 700 平方公尺；一生一屋：都市 150 平方公尺、非都市 350 平方公尺。超過上限部分按一般用地稅率估算。</div>
     </div>
-    <div id="holdingOptions">
-      <div class="subhead">長期持有減徵（一般用地）</div>
-      <div class="control" style="max-width:380px">
-        <select id="holding">
-          <option value="0">未達 20 年：不減徵</option>
-          <option value="20">持有超過 20 年：減徵 20%</option>
-          <option value="30">持有超過 30 年：減徵 30%</option>
-          <option value="40">持有超過 40 年：減徵 40%</option>
-        </select>
-      </div>
-      <div class="hint" id="holdingHint">依前次移轉與本次移轉年期估算持有期間；請確認實際適用年限。</div>
-    </div>
     <div class="actions">
       <button class="btn primary" id="calculate">土地增值稅估算</button>
       <button class="btn secondary" id="reset" type="button">清除資料</button>
@@ -126,155 +105,66 @@
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(Math.round(n));
-const years=Array.from({length:65},(_,i)=>51+i); // 民國51年至115年
+const years=Array.from({length:46},(_,i)=>70+i); // 民國70年至115年（依上傳表格範圍）
 function fillYear(id,selected){const s=$(id);years.forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y+'年';if(y===selected)o.selected=true;s.appendChild(o)})}
 function fillMonth(id,selected){const s=$(id);for(let m=1;m<=12;m++){let o=document.createElement('option');o.value=m;o.textContent=m+'月';if(m===selected)o.selected=true;s.appendChild(o)}}
 
-fillYear('prevYear',100);fillYear('currentYear',115);fillMonth('prevMonth',1);fillMonth('currentMonth',12);
-// 主計總處115年10月「各年月為基期之消費者物價指數－稅務專用」
-// 資料依115年10月稅務專用表格，按月份拆成1-6月及7-12月欄位。115年尚未公布的月份留空。
-const taxCpi={
-70:[213.2,209.7,208.7,207.9,208.7,206.7],
-71:[203.0,203.6,203.1,202.6,201.4,201.0],
-72:[199.4,197.4,196.6,195.7,197.1,195.6],
-73:[201.7,199.7,199.2,198.8,196.4,196.6],
-74:[198.5,196.9,196.8,197.8,198.4,198.7],
-75:[199.3,198.8,198.8,198.3,198.0,197.6],
-76:[196.6,197.0,198.6,197.9,197.8,197.7],
-77:[195.5,196.3,197.4,197.2,195.0,193.8],
-78:[190.3,188.6,188.1,186.5,185.1,185.6],
-79:[183.2,183.5,182.1,180.3,178.4,179.1],
-80:[174.5,173.5,174.3,173.2,172.6,172.2],
-81:[168.2,166.7,166.5,163.8,163.3,163.7],
-82:[162.2,161.7,161.2,159.4,159.9,156.9],
-83:[157.7,155.6,156.1,154.7,153.2,153.6],
-84:[149.8,150.5,150.3,148.1,148.4,146.8],
-85:[146.5,145.0,145.9,144.0,144.2,143.3],
-86:[143.6,142.1,144.3,143.3,143.1,140.8],
-87:[140.8,141.7,140.8,140.3,140.8,138.8],
-88:[140.2,138.8,141.5,140.5,140.1,140.0],
-89:[139.5,137.5,139.9,138.7,137.9,138.1],
-90:[136.3,138.9,139.3,138.2,138.2,138.3],
-91:[138.6,137.0,139.3,137.9,138.5,138.1],
-92:[137.2,139.1,139.5,138.0,138.1,138.9],
-93:[137.1,138.2,138.3,136.7,136.9,136.5],
-94:[136.5,135.6,135.2,134.5,133.8,133.4],
-95:[132.9,134.3,134.6,132.9,131.7,131.1],
-96:[132.4,132.0,133.5,132.0,131.7,130.9],
-97:[128.7,127.0,128.4,127.1,127.0,124.7],
-98:[126.8,128.8,128.6,127.6,127.1,127.2],
-99:[126.5,125.8,127.0,125.9,126.2,125.7],
-100:[125.1,124.2,125.3,124.3,124.1,123.3],
-101:[122.2,123.9,123.7,122.6,122.0,121.2],
-102:[120.9,120.3,122.1,121.3,121.1,120.5],
-103:[119.9,120.3,120.1,119.3,119.1,118.5],
-104:[121.0,120.6,120.9,120.3,120.0,119.2],
-105:[120.0,117.8,118.5,118.1,118.6,118.1],
-106:[117.4,117.8,118.3,118.0,117.8,117.0],
-107:[116.4,115.3,116.4,115.7,115.8,115.3],
-108:[116.2,115.0,115.8,114.9,114.7,114.4],
-109:[114.0,115.3,115.8,116.0,116.2,115.2],
-110:[114.3,113.7,114.4,113.6,113.4,113.2],
-111:[111.1,111.1,110.8,109.9,109.7,109.2],
-112:[107.8,108.5,108.2,107.4,107.5,107.4],
-113:[105.9,105.3,105.9,105.4,105.1,104.8],
-114:[103.2,103.6,103.5,103.3,103.5,103.4],
-115:[102.4,101.8,102.3,101.5,101.3,100.8]
+fillYear('prevYear',100);fillMonth('prevMonth',1);
+// 指數資料依使用者提供之表格逐年月建檔；缺值月份不自動推估。
+const cpiByYear={
+70:[56.12,56.97,56.95,56.89,56.60,56.53,56.56,56.85,57.47,57.47,57.62,57.72],
+71:[58.31,58.14,58.37,58.51,58.69,58.66,58.50,58.98,59.05,59.06,59.06,59.19],
+72:[59.37,59.50,59.28,59.38,59.25,59.13,58.90,59.07,59.22,59.28,59.13,59.15],
+73:[59.24,59.55,59.69,59.79,60.09,59.95,59.99,59.95,59.98,59.91,59.90,59.61],
+74:[59.65,59.92,59.85,59.81,59.56,59.26,58.92,58.84,59.14,59.21,59.21,59.18],
+75:[59.52,59.71,59.64,59.68,60.11,60.05,59.92,60.02,60.35,60.49,60.59,60.66],
+76:[60.65,60.47,60.07,60.01,60.06,59.99,59.90,59.85,60.45,60.48,60.67,60.86],
+77:[60.84,60.91,60.62,60.61,60.91,61.11,61.29,61.55,61.77,61.94,62.18,62.49],
+78:[62.90,63.14,63.23,63.61,63.93,63.99,63.81,63.88,64.32,64.50,64.66,64.80],
+79:[65.25,65.12,65.22,65.50,65.69,65.56,65.57,65.79,66.74,67.08,67.16,67.21],
+80:[67.73,67.98,67.71,67.98,68.27,68.33,68.39,68.42,68.85,69.29,69.58,69.57],
+81:[69.93,70.23,70.12,70.68,70.95,70.99,70.76,70.61,71.23,71.46,71.63,71.56],
+82:[72.30,71.89,72.01,72.92,73.09,73.28,73.02,72.73,73.27,73.73,74.01,74.08],
+83:[74.21,75.13,74.53,75.22,75.67,75.74,75.65,75.51,75.63,75.90,76.15,76.15],
+84:[77.00,76.59,76.80,77.92,78.26,78.61,78.29,78.10,78.65,78.90,79.31,79.27],
+85:[79.48,80.24,79.71,80.51,80.89,81.11,80.69,80.77,80.99,81.16,81.32,81.09],
+86:[80.95,81.77,80.76,81.42,81.94,82.24,81.60,81.27,81.72,81.49,81.79,81.79],
+87:[82.62,81.48,81.39,82.27,82.36,82.39,82.14,81.99,82.63,83.16,83.39,83.29],
+88:[83.02,84.17,82.67,83.51,83.44,83.61,83.08,83.07,83.30,83.88,83.90,83.68],
+89:[83.36,84.59,83.23,84.06,84.14,84.22,83.72,83.45,84.01,84.54,84.56,84.30],
+90:[85.20,83.77,83.74,84.35,84.28,83.98,83.64,83.43,83.30,84.08,84.04,83.74],
+91:[84.37,85.51,83.98,84.85,84.72,84.70,84.24,83.91,84.14,84.73,84.66,84.36],
+92:[84.66,83.95,83.81,84.70,84.40,83.93,83.57,83.51,83.61,84.15,84.20,84.09],
+93:[85.00,83.96,83.88,84.91,84.98,84.99,84.69,84.43,84.50,85.03,84.94,85.01],
+94:[84.84,85.63,84.90,85.61,85.54,85.49,85.20,85.10,85.09,85.53,85.49,85.39],
+95:[86.01,85.35,85.36,86.06,86.11,85.84,85.69,85.41,85.39,85.90,86.04,86.03],
+96:[86.01,86.90,85.96,86.70,86.74,86.73,86.74,86.89,87.16,87.92,88.16,88.28],
+97:[88.36,89.25,88.69,89.54,89.69,90.12,90.46,90.36,90.24,90.70,90.51,90.33],
+98:[90.77,89.73,89.51,89.99,89.87,89.64,89.68,89.69,89.42,89.95,89.79,89.71],
+99:[89.79,90.83,89.72,90.34,90.21,90.37,90.46,90.15,90.18,90.58,90.74,90.70],
+100:[90.75,91.67,90.72,91.33,91.42,91.60,91.57,91.38,91.31,92.05,91.98,91.89],
+101:[92.49,91.63,91.48,92.29,92.31,92.44,92.52,92.34,92.25,93.05,92.91,92.89],
+102:[92.76,93.63,92.57,93.09,92.88,93.00,93.00,92.80,92.84,93.19,93.10,93.08],
+103:[93.72,93.45,93.46,94.24,94.24,94.37,94.45,94.36,94.28,94.68,94.40,94.35],
+104:[94.32,95.12,94.36,94.87,94.81,94.91,95.09,94.95,94.85,95.34,95.21,95.09],
+105:[94.94,95.91,95.10,95.72,95.67,95.68,95.85,95.68,95.76,96.25,96.00,95.86],
+106:[96.50,96.06,96.01,96.68,96.73,96.61,96.72,96.60,96.53,97.33,97.23,97.37],
+107:[97.29,98.36,97.50,97.97,97.77,97.97,98.18,97.92,97.70,98.02,97.87,97.86],
+108:[97.79,98.65,97.94,98.54,98.37,98.43,98.50,98.30,98.19,98.64,98.39,98.41],
+109:[99.10,98.29,98.26,98.58,98.43,98.57,98.65,98.62,98.43,99.14,99.15,99.07],
+110:[99.13,99.90,99.28,99.93,99.95,99.84,99.87,99.91,100.11,100.54,100.64,100.90],
+111:[101.53,101.54,101.73,102.46,102.56,102.61,102.60,102.65,102.91,103.53,103.52,103.64],
+112:[104.56,104.11,104.32,105.25,105.20,105.29,105.41,105.29,105.46,106.10,105.98,106.15],
+113:[106.29,107.12,106.55,107.15,107.13,107.22,107.36,107.17,107.34,107.84,107.81,107.90],
+114:[108.69,108.21,108.34,108.94,108.84,108.79,109.16,109.05,108.90,109.80,109.64,109.87],
+115:[110.06,111.01,110.44,111.00,111.14,111.40,111.74,111.57,111.65,112.25,null,null]
 };
 
-Object.assign(taxCpi,{
-51:[834.4,825.3,828.3,824.7,814.0,818.7],
-52:[797.9,797.3,795.6,790.6,797.3,804.7],
-53:[799.6,798.4,801.3,806.4,803.6,809.9],
-54:[806.4,808.7,811.6,808.7,804.7,800.7],
-55:[793.4,804.7,805.9,800.1,798.4,780.2],
-56:[772.2,757.7,771.2,772.8,769.6,763.9],
-57:[741.8,747.2,745.2,714.6,711.0,698.2],
-58:[696.9,688.0,690.5,687.2,694.8,688.8],
-59:[672.0,661.0,656.8,653.7,656.8,662.2],
-60:[629.0,631.4,634.6,636.1,635.3,635.3],
-61:[632.8,619.6,621.0,620.3,617.3,610.9],
-62:[623.8,614.9,616.9,608.0,600.2,593.9],
-63:[446.2,387.4,382.2,384.8,388.0,389.2],
-64:[369.1,368.6,371.7,369.3,369.1,360.9],
-65:[358.6,357.4,354.6,353.7,355.5,356.9],
-66:[347.5,342.0,343.3,340.7,339.2,328.9],
-67:[324.2,321.8,321.5,315.6,315.8,316.1],
-68:[305.4,304.0,299.9,294.0,291.5,288.5],
-69:[261.6,256.5,255.1,253.9,249.2,242.7]
-});
-const taxCpiSecond={
-51:[831.4,822.9,803.6,789.0,799.6,805.9],
-52:[814.6,812.8,788.4,789.0,798.4,800.7],
-53:[816.3,807.0,795.6,784.0,785.1,795.6],
-54:[799.6,795.1,791.2,797.3,795.6,791.2],
-55:[779.2,782.9,767.0,761.8,772.2,778.1],
-56:[754.2,755.7,747.7,751.7,752.7,745.2],
-57:[686.7,669.6,679.7,675.2,688.4,702.6],
-58:[674.8,661.8,662.2,607.0,634.6,664.1],
-59:[651.5,632.8,616.9,626.5,634.3,640.4],
-60:[635.0,624.1,624.4,620.3,622.0,623.4],
-61:[605.7,585.0,586.5,610.3,618.3,607.6],
-62:[577.5,565.1,542.3,502.7,492.8,490.0],
-63:[384.1,379.9,368.1,368.7,363.5,365.6],
-64:[360.9,359.7,360.1,355.5,358.4,364.9],
-65:[355.4,352.8,353.1,355.0,355.9,352.2],
-66:[328.6,314.7,319.1,322.6,328.2,329.8],
-67:[317.0,311.3,306.5,304.1,305.1,306.4],
-68:[286.0,278.8,270.0,270.7,274.6,272.3],
-69:[241.0,235.6,226.8,222.9,222.6,222.9],
-70:[205.9,203.9,201.5,202.7,204.0,204.3],
-71:[201.1,195.2,197.0,198.6,200.2,199.5],
-72:[197.9,198.0,197.3,197.4,199.1,201.9],
-73:[197.1,196.4,195.7,196.5,197.6,198.6],
-74:[198.5,199.4,196.1,196.3,199.1,201.2],
-75:[198.0,197.0,192.1,192.5,195.2,196.1],
-76:[195.4,193.9,193.2,194.9,194.4,192.4],
-77:[193.8,191.1,190.5,189.1,190.1,190.3],
-78:[186.5,184.9,180.2,178.5,183.2,184.5],
-79:[177.9,175.0,169.2,172.9,176.3,176.4],
-80:[171.0,170.6,170.4,168.7,168.2,169.8],
-81:[164.9,165.7,160.5,160.6,163.2,164.2],
-82:[159.7,160.3,159.3,158.6,158.3,157.0],
-83:[153.3,149.8,149.3,151.0,152.3,152.9],
-84:[147.6,147.3,146.4,146.8,146.2,146.2],
-85:[145.5,140.2,141.0,141.5,141.6,142.6],
-86:[140.8,141.0,140.1,142.0,142.4,142.2],
-87:[139.7,140.4,139.5,138.4,137.0,139.3],
-88:[140.8,138.8,138.7,137.9,138.3,139.1],
-89:[138.8,138.4,136.5,136.5,135.2,136.8],
-90:[138.7,137.8,137.2,135.1,136.8,139.2],
-91:[138.1,138.2,138.3,137.5,137.5,138.1],
-92:[139.5,139.0,138.5,137.6,138.2,138.2],
-93:[135.0,135.5,134.8,134.4,136.1,136.0],
-94:[131.8,130.9,130.7,130.8,132.8,133.1],
-95:[130.8,131.6,132.3,132.3,132.4,132.2],
-96:[131.2,129.5,128.3,125.6,126.4,127.9],
-97:[124.0,123.7,124.4,122.7,124.0,126.3],
-98:[127.0,124.7,125.6,125.1,126.0,126.6],
-99:[125.3,125.3,125.2,124.4,124.1,125.1],
-100:[123.7,123.7,123.5,122.8,122.9,122.6],
-101:[120.7,119.6,120.0,120.0,120.9,120.6],
-102:[120.6,120.5,118.9,119.3,120.1,120.2],
-103:[118.6,118.0,118.1,118.0,119.1,119.5],
-104:[119.3,118.6,117.8,117.7,118.5,119.4],
-105:[117.9,117.9,117.4,115.7,116.2,117.4],
-106:[117.0,116.8,116.8,116.1,115.8,116.0],
-107:[114.9,115.0,114.8,114.7,115.5,116.0],
-108:[114.5,114.5,114.4,114.3,114.8,114.7],
-109:[115.1,114.9,115.0,114.6,114.7,114.7],
-110:[112.9,112.3,112.1,111.8,111.5,111.7],
-111:[109.3,109.4,109.1,108.8,109.0,108.8],
-112:[107.3,106.7,106.0,105.6,105.9,105.9],
-113:[104.6,104.2,104.1,103.8,103.7,103.7],
-114:[103.0,102.6,102.8,102.3,102.5,102.4],
-115:[100.5,100.5,100.1,100.0,null,null]
-};
 function updateCpi(){
  const y=+$('prevYear').value,m=+$('prevMonth').value;
- const v=m<=6?taxCpi[y]?.[m-1]:taxCpiSecond[y]?.[m-7];
- $('cpi').value=v===undefined?'':v.toFixed(1);
- $('cpi').placeholder=v===undefined?'此月份尚未載入官方指數':'已自動帶入';
+ const v=cpiByYear[y]?.[m-1];
+ $('cpi').value=v==null?'':v.toFixed(2);
+ $('cpi').placeholder=v==null?'此月份表格尚無資料':'已依年月自動帶入';
 }
 $('prevYear').addEventListener('change',updateCpi);
 $('prevMonth').addEventListener('change',updateCpi);
@@ -282,9 +172,9 @@ updateCpi();
 
 document.querySelectorAll('input[name="taxMode"]').forEach(el=>el.addEventListener('change',()=>{
  const self=document.querySelector('input[name="taxMode"]:checked').value==='self';
- $('selfOptions').style.display=self?'block':'none';$('holdingOptions').style.display=self?'none':'block';
+ $('selfOptions').style.display=self?'block':'none';
 }));
-function generalTax(gain,base,holdingPct){
+function generalTax(gain,base){
  if(gain<=0)return {tax:0,rate:0,label:'無漲價額'};
  const ratio=base>0?gain/base:Infinity;
  let rate,deduct;
@@ -292,27 +182,23 @@ function generalTax(gain,base,holdingPct){
  else if(ratio<2){rate=.30;deduct=.10}
  else{rate=.40;deduct=.30}
  let raw=Math.max(0,gain*rate-base*deduct);
- return {tax:raw*(1-holdingPct),rate,label:Math.round(rate*100)+'%'};
+ return {tax:raw,rate,label:Math.round(rate*100)+'%'};
 }
 $('calculate').addEventListener('click',()=>{
  const current=+$('currentValue').value,previous=+$('previousValue').value,cpi=+$('cpi').value,area=+$('area').value;
- const n=+$('shareN').value,d=+$('shareD').value,improve=+$('improve').value;
- const vals=[current,previous,cpi,area,n,d,improve];
+ const n=+$('shareN').value,d=+$('shareD').value;
+ const vals=[current,previous,cpi,area,n,d];
  if(vals.some(v=>!Number.isFinite(v)||v<0)||d<=0||n<=0||n>d||current<=0||previous<=0||cpi<=0||area<=0){
    alert('請確認必填欄位均已輸入正確數值，且持分分子不得大於分母。');return;
  }
- const py=+$('prevYear').value,pm=+$('prevMonth').value,cy=+$('currentYear').value,cm=+$('currentMonth').value;
- if(cy<py||(cy===py&&cm<pm)){alert('本次移轉年期不可早於前次移轉年期。');return}
- const yearsHeld=(cy-py)+(cm-pm)/12;
+ const py=+$('prevYear').value,pm=+$('prevMonth').value;
  const share=n/d,landArea=area*share;
  const cpiUsed=Math.max(cpi,100);
  const transferValue=current*area*share;
  const adjustedValue=previous*cpiUsed/100*area*share;
- const improvementTotal=improve*share;
- const increment=Math.max(0,transferValue-adjustedValue-improvementTotal);
+ const increment=Math.max(0,transferValue-adjustedValue);
  const ratio=adjustedValue>0?increment/adjustedValue:0;
- const holdingPct=yearsHeld>40?.40:yearsHeld>30?.30:yearsHeld>20?.20:0;
- const holdingLabel=yearsHeld>40?'超過40年':yearsHeld>30?'超過30年':yearsHeld>20?'超過20年':'20年以下';
+ 
  function taxByRate(gain,base){
    if(gain<=0)return {tax:0,rate:0,deduction:0};
    const r=base>0?gain/base:Infinity;
@@ -321,18 +207,17 @@ $('calculate').addEventListener('click',()=>{
    return {tax:Math.max(0,gain*.40-base*.30),rate:.40,deduction:.30};
  }
  const general=taxByRate(increment,adjustedValue);
- const generalAfterHolding=general.tax*(1-holdingPct);
+ const generalAfterHolding=general.tax;
  const urban=document.querySelector('input[name="landType"]:checked').value==='urban';
  const capType=document.querySelector('input[name="selfCap"]:checked').value;
  const cap=capType==='once'?(urban?300:700):(urban?150:350);
  const selfArea=Math.min(landArea,cap);
  const overArea=Math.max(0,landArea-selfArea);
- const improvementPerM2=landArea>0?improvementTotal/landArea:0;
- const selfGain=Math.max(0,(current-previous*cpiUsed/100-improvementPerM2)*selfArea);
- const overGain=Math.max(0,(current-previous*cpiUsed/100-improvementPerM2)*overArea);
+ const selfGain=Math.max(0,(current-previous*cpiUsed/100)*selfArea);
+ const overGain=Math.max(0,(current-previous*cpiUsed/100)*overArea);
  const selfBase=previous*cpiUsed/100*selfArea;
  const overBase=previous*cpiUsed/100*overArea;
- const selfTax=selfGain*.10+taxByRate(overGain,overBase).tax*(1-holdingPct);
+ const selfTax=selfGain*.10+taxByRate(overGain,overBase).tax;
  const selectedMode=document.querySelector('input[name="taxMode"]:checked').value;
  const fmt2=v=>new Intl.NumberFormat('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
  const money=v=>'NT$'+fmt(Math.max(0,v))+'元';
@@ -356,10 +241,8 @@ $('calculate').addEventListener('click',()=>{
  const selfCalc=overArea>0
    ? `${money(selfGain)} × 10.0% ＋ 超過面積部分一般用地稅額`
    : `${money(increment)} × 10.0%`;
- const holdingText=holdingPct?`持有期間 ${holdingLabel}，一般用地稅額再減徵 ${holdingPct*100}%。`:`持有期間：${holdingLabel}。`;
  $('detailResult').innerHTML=`
    <p class="summary">您的土地前次移轉年月：<span class="red">民國 ${py} 年 ${pm} 月</span></p>
-   <p class="summary">土地持有年限：<span class="red">${holdingLabel}</span>（約 ${yearsHeld.toFixed(2)} 年）</p>
    <div class="result-pair">
      <div>（一）您本次移轉土地按自用住宅用地稅率預估稅額為 → <span class="red">${money(selfTaxDisplay)}</span></div>
      <div>（二）您本次移轉土地按一般用地土地稅率預估稅額為 → <span class="red">${money(generalTaxDisplay)}</span></div>
@@ -379,13 +262,12 @@ $('calculate').addEventListener('click',()=>{
      <div class="equation">${fmt(previous)} 元 ×（${fmt2(cpiUsed)} ÷ 100）× ${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${money(adjustedValue)}</span></div>
    </div>
    <div class="step"><div class="step-title">4. 土地漲價總數額(a)</div>
-     <div class="equation">申報土地移轉現值 − 物價指數調整後原規定地價或前次移轉現值(b) − 土地改良費用</div>
-     <div class="equation">${money(transferValue)} − ${money(adjustedValue)} − ${money(improvementTotal)} = <span class="answer">${money(increment)}</span></div>
+     <div class="equation">申報土地移轉現值 − 物價指數調整後原規定地價或前次移轉現值(b)</div>
+     <div class="equation">${money(transferValue)} − ${money(adjustedValue)} = <span class="answer">${money(increment)}</span></div>
    </div>
    <div class="step"><div class="step-title">5. 漲價倍數</div>
      <div class="equation">土地漲價總數額(a) ÷ 物價指數調整後原規定地價或前次移轉現值(b)</div>
      <div class="equation">${money(increment)} ÷ ${money(adjustedValue)} = <span class="answer">${ratio.toFixed(3)} 倍</span></div>
-     <div class="equation unit-note">${holdingText}</div>
    </div>
    <div class="step"><div class="step-title">6. 土地增值稅預估稅額</div>
      <div class="equation">（一）按自用住宅用地稅率預估稅額</div>
@@ -393,16 +275,16 @@ $('calculate').addEventListener('click',()=>{
      <div class="equation">${selfCalc} = <span class="answer">${money(selfTaxDisplay)}</span></div>
      <div class="equation" style="margin-top:8px">（二）按一般用地土地稅率預估稅額</div>
      <div class="equation">${generalFormula}</div>
-     <div class="equation">${generalCalc} = <span class="answer">${money(generalBaseTax)}</span>${holdingPct?`；減徵 ${holdingPct*100}% 後為 <span class="answer">${money(generalTaxDisplay)}</span>`:''}</div>
+     <div class="equation">${generalCalc} = <span class="answer">${money(generalBaseTax)}</span></div>
    </div>`;
  $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('reset').addEventListener('click',()=>{
  ['currentValue','previousValue','cpi','area'].forEach(id=>$(id).value='');
- $('shareN').value=1;$('shareD').value=1;$('improve').value=0;$('prevYear').value=100;$('prevMonth').value=1;$('prevYear').dispatchEvent(new Event('change'));$('currentYear').value=115;$('currentMonth').value=12;
+ $('shareN').value=1;$('shareD').value=1;$('prevYear').value=100;$('prevMonth').value=1;$('prevYear').dispatchEvent(new Event('change'));
  document.querySelector('input[name="landType"][value="urban"]').checked=true;
  document.querySelector('input[name="taxMode"][value="general"]').checked=true;
- $('selfOptions').style.display='none';$('holdingOptions').style.display='block';$('holding').value='0';$('result').classList.remove('show');
+ $('selfOptions').style.display='none';$('result').classList.remove('show');
 });
 </script>
 </body></html>
