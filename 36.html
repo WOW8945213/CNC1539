@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>土地增值稅試算</title>
+<style>
+:root{--ink:#253746;--muted:#647482;--line:#eadfd5;--accent:#287b98;--accent2:#1f6680;--cream:#faf7f3;--field:#fff;--soft:#edf5f7}
+*{box-sizing:border-box}body{margin:0;background:#f5f3f0;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+.wrap{max-width:960px;margin:32px auto;padding:0 18px 42px}.head{margin-bottom:20px}.eyebrow{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.08em}.head h1{font-size:27px;margin:4px 0 5px;font-weight:750}.head p{color:var(--muted);margin:0;font-size:14px}
+.panel{background:#fff;border:1px solid #eee7e0;border-radius:16px;padding:26px 30px;box-shadow:0 8px 26px #3344550a;margin-bottom:18px}
+.panel h2{font-size:18px;margin:0 0 20px;display:flex;align-items:center;gap:10px}.num{display:inline-grid;place-items:center;background:#eaf3f5;color:var(--accent);width:29px;height:29px;border-radius:9px;font-size:14px}
+.formgrid{display:grid;grid-template-columns:210px minmax(180px,1fr) auto;gap:18px 14px;align-items:center}.field-label{font-weight:600;font-size:15px}.hint{display:block;color:var(--muted);font-size:12px;font-weight:400;line-height:1.45;margin-top:3px}.control{display:flex;align-items:center;gap:9px;min-width:0}.control input,.control select{height:43px;border:1px solid #e8d7c9;border-radius:9px;padding:0 13px;background:var(--field);font-size:15px;color:#263746;width:100%;min-width:0;outline:none}.control input:focus,.control select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #287b9818}.unit{white-space:nowrap;font-size:14px;color:#53616d}.wide{grid-column:2/4}.inline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.radio{display:flex;align-items:center;gap:7px;font-size:14px}.radio input{accent-color:var(--accent);width:17px;height:17px}
+.note{background:#f1f6f7;border-radius:10px;padding:12px 15px;color:#47616d;font-size:13px;margin-top:20px}.subhead{font-size:14px;font-weight:700;color:#48616e;margin:22px 0 12px}.actions{display:flex;gap:12px;margin-top:25px}.btn{border:0;border-radius:9px;padding:12px 25px;font-size:16px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:white;min-width:180px}.primary:hover{background:var(--accent2)}.secondary{background:#858585;color:#fff}.result{display:none}.result.show{display:block}.result-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tax{font-size:34px;font-weight:800;color:var(--accent);letter-spacing:.02em}.tax small{font-size:15px;color:var(--muted);font-weight:500}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#edf5f7;color:#286d84;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700}.breakdown{width:100%;border-collapse:collapse;margin-top:17px;font-size:14px}.breakdown td{padding:10px 5px;border-bottom:1px solid #eee;text-align:right}.breakdown td:first-child{text-align:left;color:#596875}.breakdown tr:last-child td{border-bottom:0;font-weight:750}.formula{font-size:12px;color:#71808b;margin-top:12px}.warn{color:#a15d2d;background:#fff5ec;padding:10px 13px;border-radius:8px;font-size:13px;margin-top:14px}.footer{font-size:12px;color:#78838c;text-align:center;padding:8px 12px 0}
+
+.detail-result{font-size:15px;line-height:1.9;color:#263746}
+.detail-result .summary{font-size:16px;margin:0 0 8px}
+.detail-result .red{color:#e04444;font-weight:700}
+.detail-result .section-label{font-weight:700;margin:15px 0 5px}
+.detail-result .step{margin:10px 0 13px}
+.detail-result .step-title{font-weight:700}
+.detail-result .equation{padding-left:18px;overflow-wrap:anywhere}
+.detail-result .answer{color:#e04444;font-weight:700}
+.detail-result .result-pair{padding:12px 14px;background:#f6f9fa;border-radius:10px;margin:13px 0}
+.detail-result .result-pair div{margin:4px 0}
+.detail-result .unit-note{color:#657581;font-size:13px}
+@media(max-width:650px){.wrap{margin:18px auto;padding:0 12px 28px}.panel{padding:20px 17px}.head h1{font-size:23px}.formgrid{grid-template-columns:1fr;gap:7px}.field-label{margin-top:9px}.wide{grid-column:1}.control{width:100%}.actions{flex-direction:column}.btn{width:100%}.tax{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">LAND VALUE INCREMENT TAX</div>
+    <h1>土地增值稅試算</h1>
+    <p>輸入土地公告現值及前次移轉資料，快速估算應納土地增值稅。</p>
+  </header>
+
+  <section class="panel">
+    <h2><span class="num">1</span>土地基本資料</h2>
+    <div class="formgrid">
+      <label class="field-label" for="prevYear">前次移轉年期</label>
+      <div class="control">
+        <select id="prevYear" aria-label="前次移轉民國年"></select>
+        <select id="prevMonth" aria-label="前次移轉月份"></select>
+      </div><span></span>
+
+      <label class="field-label" for="currentYear">本次移轉年期</label>
+      <div class="control">
+        <select id="currentYear" aria-label="本次移轉民國年"></select>
+        <select id="currentMonth" aria-label="本次移轉月份"></select>
+      </div><span></span>
+
+      <label class="field-label" for="currentValue">土地公告現值</label>
+      <div class="control"><input id="currentValue" type="number" min="0" step="any" placeholder="請輸入每平方公尺現值"></div><span class="unit">元／每平方公尺</span>
+
+      <label class="field-label" for="previousValue">原規定地價或前次移轉現值</label>
+      <div class="control"><input id="previousValue" type="number" min="0" step="any" placeholder="請輸入前次移轉現值"></div><span class="unit">元／每平方公尺</span>
+
+      <label class="field-label" for="cpi">消費者物價總指數<span class="hint">選擇前次移轉年月後自動帶入稅務專用指數</span></label>
+      <div class="control"><input id="cpi" type="number" min="0" step="any" placeholder="選擇前次移轉年月後自動帶入" readonly></div><span class="unit">%（指數）</span>
+
+      <label class="field-label" for="area">土地宗地面積</label>
+      <div class="control"><input id="area" type="number" min="0" step="any" placeholder="請輸入土地面積"></div><span class="unit">平方公尺</span>
+
+      <label class="field-label" for="landType">土地類型</label>
+      <div class="control inline wide">
+        <label class="radio"><input type="radio" name="landType" value="urban" checked> 都市土地</label>
+        <label class="radio"><input type="radio" name="landType" value="rural"> 非都市土地</label>
+      </div>
+
+      <label class="field-label" for="shareN">移轉或設典範圍<span class="hint">若為全部移轉，分子及分母均填 1</span></label>
+      <div class="control">
+        <span class="unit">分子：</span><input id="shareN" type="number" min="0" step="any" value="1">
+        <span class="unit">／分母</span><input id="shareD" type="number" min="0.000001" step="any" value="1">
+      </div><span></span>
+
+      <label class="field-label" for="improve">土地改良費用（選填）<span class="hint">請輸入本次移轉可列扣除的費用總額</span></label>
+      <div class="control"><input id="improve" type="number" min="0" step="any" value="0"></div><span class="unit">元</span>
+    </div>
+    <div class="note">消費者物價指數會依前次移轉年月自動帶入。資料來源：行政院主計總處「各年月為基期之消費者物價指數－稅務專用」（目前內建至民國115年10月公布資料）。本試算使用前次移轉年月對應指數。</div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="num">2</span>稅率及減徵方式</h2>
+    <div class="formgrid">
+      <div class="field-label">課稅方式</div>
+      <div class="control inline wide">
+        <label class="radio"><input type="radio" name="taxMode" value="general" checked> 一般用地稅率</label>
+        <label class="radio"><input type="radio" name="taxMode" value="self"> 自用住宅用地稅率（10%）</label>
+      </div>
+    </div>
+    <div id="selfOptions" style="display:none">
+      <div class="subhead">自用住宅面積上限</div>
+      <div class="inline">
+        <label class="radio"><input type="radio" name="selfCap" value="once" checked> 一生一次</label>
+        <label class="radio"><input type="radio" name="selfCap" value="household"> 一生一屋</label>
+      </div>
+      <div class="hint" style="margin-top:8px">一生一次：都市 300 平方公尺、非都市 700 平方公尺；一生一屋：都市 150 平方公尺、非都市 350 平方公尺。超過上限部分按一般用地稅率估算。</div>
+    </div>
+    <div id="holdingOptions">
+      <div class="subhead">長期持有減徵（一般用地）</div>
+      <div class="control" style="max-width:380px">
+        <select id="holding">
+          <option value="0">未達 20 年：不減徵</option>
+          <option value="20">持有超過 20 年：減徵 20%</option>
+          <option value="30">持有超過 30 年：減徵 30%</option>
+          <option value="40">持有超過 40 年：減徵 40%</option>
+        </select>
+      </div>
+      <div class="hint" id="holdingHint">依前次移轉與本次移轉年期估算持有期間；請確認實際適用年限。</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="calculate">土地增值稅估算</button>
+      <button class="btn secondary" id="reset" type="button">清除資料</button>
+    </div>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite">
+    <h2><span class="num">3</span>試算結果</h2>
+    <div id="detailResult" class="detail-result"></div>
+    <div class="warn">本工具依您提供的公式與欄位製作，屬概算工具。實際稅額仍以地方稅稽徵機關核定為準；免稅、減徵、土地改良費及其他法定扣除條件可能影響結果。</div>
+  </section>
+  <div class="footer">土地增值稅試算工具｜請核對前次移轉現值及消費者物價總指數後使用</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(Math.round(n));
+const years=Array.from({length:65},(_,i)=>51+i); // 民國51年至115年
+function fillYear(id,selected){const s=$(id);years.forEach(y=>{let o=document.createElement('option');o.value=y;o.textContent=y+'年';if(y===selected)o.selected=true;s.appendChild(o)})}
+function fillMonth(id,selected){const s=$(id);for(let m=1;m<=12;m++){let o=document.createElement('option');o.value=m;o.textContent=m+'月';if(m===selected)o.selected=true;s.appendChild(o)}}
+
+fillYear('prevYear',100);fillYear('currentYear',115);fillMonth('prevMonth',1);fillMonth('currentMonth',12);
+// 主計總處115年10月「各年月為基期之消費者物價指數－稅務專用」
+// 資料依115年10月稅務專用表格，按月份拆成1-6月及7-12月欄位。115年尚未公布的月份留空。
+const taxCpi={
+70:[213.2,209.7,208.7,207.9,208.7,206.7],
+71:[203.0,203.6,203.1,202.6,201.4,201.0],
+72:[199.4,197.4,196.6,195.7,197.1,195.6],
+73:[201.7,199.7,199.2,198.8,196.4,196.6],
+74:[198.5,196.9,196.8,197.8,198.4,198.7],
+75:[199.3,198.8,198.8,198.3,198.0,197.6],
+76:[196.6,197.0,198.6,197.9,197.8,197.7],
+77:[195.5,196.3,197.4,197.2,195.0,193.8],
+78:[190.3,188.6,188.1,186.5,185.1,185.6],
+79:[183.2,183.5,182.1,180.3,178.4,179.1],
+80:[174.5,173.5,174.3,173.2,172.6,172.2],
+81:[168.2,166.7,166.5,163.8,163.3,163.7],
+82:[162.2,161.7,161.2,159.4,159.9,156.9],
+83:[157.7,155.6,156.1,154.7,153.2,153.6],
+84:[149.8,150.5,150.3,148.1,148.4,146.8],
+85:[146.5,145.0,145.9,144.0,144.2,143.3],
+86:[143.6,142.1,144.3,143.3,143.1,140.8],
+87:[140.8,141.7,140.8,140.3,140.8,138.8],
+88:[140.2,138.8,141.5,140.5,140.1,140.0],
+89:[139.5,137.5,139.9,138.7,137.9,138.1],
+90:[136.3,138.9,139.3,138.2,138.2,138.3],
+91:[138.6,137.0,139.3,137.9,138.5,138.1],
+92:[137.2,139.1,139.5,138.0,138.1,138.9],
+93:[137.1,138.2,138.3,136.7,136.9,136.5],
+94:[136.5,135.6,135.2,134.5,133.8,133.4],
+95:[132.9,134.3,134.6,132.9,131.7,131.1],
+96:[132.4,132.0,133.5,132.0,131.7,130.9],
+97:[128.7,127.0,128.4,127.1,127.0,124.7],
+98:[126.8,128.8,128.6,127.6,127.1,127.2],
+99:[126.5,125.8,127.0,125.9,126.2,125.7],
+100:[125.1,124.2,125.3,124.3,124.1,123.3],
+101:[122.2,123.9,123.7,122.6,122.0,121.2],
+102:[120.9,120.3,122.1,121.3,121.1,120.5],
+103:[119.9,120.3,120.1,119.3,119.1,118.5],
+104:[121.0,120.6,120.9,120.3,120.0,119.2],
+105:[120.0,117.8,118.5,118.1,118.6,118.1],
+106:[117.4,117.8,118.3,118.0,117.8,117.0],
+107:[116.4,115.3,116.4,115.7,115.8,115.3],
+108:[116.2,115.0,115.8,114.9,114.7,114.4],
+109:[114.0,115.3,115.8,116.0,116.2,115.2],
+110:[114.3,113.7,114.4,113.6,113.4,113.2],
+111:[111.1,111.1,110.8,109.9,109.7,109.2],
+112:[107.8,108.5,108.2,107.4,107.5,107.4],
+113:[105.9,105.3,105.9,105.4,105.1,104.8],
+114:[103.2,103.6,103.5,103.3,103.5,103.4],
+115:[102.4,101.8,102.3,101.5,101.3,100.8]
+};
+
+Object.assign(taxCpi,{
+51:[834.4,825.3,828.3,824.7,814.0,818.7],
+52:[797.9,797.3,795.6,790.6,797.3,804.7],
+53:[799.6,798.4,801.3,806.4,803.6,809.9],
+54:[806.4,808.7,811.6,808.7,804.7,800.7],
+55:[793.4,804.7,805.9,800.1,798.4,780.2],
+56:[772.2,757.7,771.2,772.8,769.6,763.9],
+57:[741.8,747.2,745.2,714.6,711.0,698.2],
+58:[696.9,688.0,690.5,687.2,694.8,688.8],
+59:[672.0,661.0,656.8,653.7,656.8,662.2],
+60:[629.0,631.4,634.6,636.1,635.3,635.3],
+61:[632.8,619.6,621.0,620.3,617.3,610.9],
+62:[623.8,614.9,616.9,608.0,600.2,593.9],
+63:[446.2,387.4,382.2,384.8,388.0,389.2],
+64:[369.1,368.6,371.7,369.3,369.1,360.9],
+65:[358.6,357.4,354.6,353.7,355.5,356.9],
+66:[347.5,342.0,343.3,340.7,339.2,328.9],
+67:[324.2,321.8,321.5,315.6,315.8,316.1],
+68:[305.4,304.0,299.9,294.0,291.5,288.5],
+69:[261.6,256.5,255.1,253.9,249.2,242.7]
+});
+const taxCpiSecond={
+51:[831.4,822.9,803.6,789.0,799.6,805.9],
+52:[814.6,812.8,788.4,789.0,798.4,800.7],
+53:[816.3,807.0,795.6,784.0,785.1,795.6],
+54:[799.6,795.1,791.2,797.3,795.6,791.2],
+55:[779.2,782.9,767.0,761.8,772.2,778.1],
+56:[754.2,755.7,747.7,751.7,752.7,745.2],
+57:[686.7,669.6,679.7,675.2,688.4,702.6],
+58:[674.8,661.8,662.2,607.0,634.6,664.1],
+59:[651.5,632.8,616.9,626.5,634.3,640.4],
+60:[635.0,624.1,624.4,620.3,622.0,623.4],
+61:[605.7,585.0,586.5,610.3,618.3,607.6],
+62:[577.5,565.1,542.3,502.7,492.8,490.0],
+63:[384.1,379.9,368.1,368.7,363.5,365.6],
+64:[360.9,359.7,360.1,355.5,358.4,364.9],
+65:[355.4,352.8,353.1,355.0,355.9,352.2],
+66:[328.6,314.7,319.1,322.6,328.2,329.8],
+67:[317.0,311.3,306.5,304.1,305.1,306.4],
+68:[286.0,278.8,270.0,270.7,274.6,272.3],
+69:[241.0,235.6,226.8,222.9,222.6,222.9],
+70:[205.9,203.9,201.5,202.7,204.0,204.3],
+71:[201.1,195.2,197.0,198.6,200.2,199.5],
+72:[197.9,198.0,197.3,197.4,199.1,201.9],
+73:[197.1,196.4,195.7,196.5,197.6,198.6],
+74:[198.5,199.4,196.1,196.3,199.1,201.2],
+75:[198.0,197.0,192.1,192.5,195.2,196.1],
+76:[195.4,193.9,193.2,194.9,194.4,192.4],
+77:[193.8,191.1,190.5,189.1,190.1,190.3],
+78:[186.5,184.9,180.2,178.5,183.2,184.5],
+79:[177.9,175.0,169.2,172.9,176.3,176.4],
+80:[171.0,170.6,170.4,168.7,168.2,169.8],
+81:[164.9,165.7,160.5,160.6,163.2,164.2],
+82:[159.7,160.3,159.3,158.6,158.3,157.0],
+83:[153.3,149.8,149.3,151.0,152.3,152.9],
+84:[147.6,147.3,146.4,146.8,146.2,146.2],
+85:[145.5,140.2,141.0,141.5,141.6,142.6],
+86:[140.8,141.0,140.1,142.0,142.4,142.2],
+87:[139.7,140.4,139.5,138.4,137.0,139.3],
+88:[140.8,138.8,138.7,137.9,138.3,139.1],
+89:[138.8,138.4,136.5,136.5,135.2,136.8],
+90:[138.7,137.8,137.2,135.1,136.8,139.2],
+91:[138.1,138.2,138.3,137.5,137.5,138.1],
+92:[139.5,139.0,138.5,137.6,138.2,138.2],
+93:[135.0,135.5,134.8,134.4,136.1,136.0],
+94:[131.8,130.9,130.7,130.8,132.8,133.1],
+95:[130.8,131.6,132.3,132.3,132.4,132.2],
+96:[131.2,129.5,128.3,125.6,126.4,127.9],
+97:[124.0,123.7,124.4,122.7,124.0,126.3],
+98:[127.0,124.7,125.6,125.1,126.0,126.6],
+99:[125.3,125.3,125.2,124.4,124.1,125.1],
+100:[123.7,123.7,123.5,122.8,122.9,122.6],
+101:[120.7,119.6,120.0,120.0,120.9,120.6],
+102:[120.6,120.5,118.9,119.3,120.1,120.2],
+103:[118.6,118.0,118.1,118.0,119.1,119.5],
+104:[119.3,118.6,117.8,117.7,118.5,119.4],
+105:[117.9,117.9,117.4,115.7,116.2,117.4],
+106:[117.0,116.8,116.8,116.1,115.8,116.0],
+107:[114.9,115.0,114.8,114.7,115.5,116.0],
+108:[114.5,114.5,114.4,114.3,114.8,114.7],
+109:[115.1,114.9,115.0,114.6,114.7,114.7],
+110:[112.9,112.3,112.1,111.8,111.5,111.7],
+111:[109.3,109.4,109.1,108.8,109.0,108.8],
+112:[107.3,106.7,106.0,105.6,105.9,105.9],
+113:[104.6,104.2,104.1,103.8,103.7,103.7],
+114:[103.0,102.6,102.8,102.3,102.5,102.4],
+115:[100.5,100.5,100.1,100.0,null,null]
+};
+function updateCpi(){
+ const y=+$('prevYear').value,m=+$('prevMonth').value;
+ const v=m<=6?taxCpi[y]?.[m-1]:taxCpiSecond[y]?.[m-7];
+ $('cpi').value=v===undefined?'':v.toFixed(1);
+ $('cpi').placeholder=v===undefined?'此月份尚未載入官方指數':'已自動帶入';
+}
+$('prevYear').addEventListener('change',updateCpi);
+$('prevMonth').addEventListener('change',updateCpi);
+updateCpi();
+
+document.querySelectorAll('input[name="taxMode"]').forEach(el=>el.addEventListener('change',()=>{
+ const self=document.querySelector('input[name="taxMode"]:checked').value==='self';
+ $('selfOptions').style.display=self?'block':'none';$('holdingOptions').style.display=self?'none':'block';
+}));
+function generalTax(gain,base,holdingPct){
+ if(gain<=0)return {tax:0,rate:0,label:'無漲價額'};
+ const ratio=base>0?gain/base:Infinity;
+ let rate,deduct;
+ if(ratio<1){rate=.20;deduct=0}
+ else if(ratio<2){rate=.30;deduct=.10}
+ else{rate=.40;deduct=.30}
+ let raw=Math.max(0,gain*rate-base*deduct);
+ return {tax:raw*(1-holdingPct),rate,label:Math.round(rate*100)+'%'};
+}
+$('calculate').addEventListener('click',()=>{
+ const current=+$('currentValue').value,previous=+$('previousValue').value,cpi=+$('cpi').value,area=+$('area').value;
+ const n=+$('shareN').value,d=+$('shareD').value,improve=+$('improve').value;
+ const vals=[current,previous,cpi,area,n,d,improve];
+ if(vals.some(v=>!Number.isFinite(v)||v<0)||d<=0||n<=0||n>d||current<=0||previous<=0||cpi<=0||area<=0){
+   alert('請確認必填欄位均已輸入正確數值，且持分分子不得大於分母。');return;
+ }
+ const py=+$('prevYear').value,pm=+$('prevMonth').value,cy=+$('currentYear').value,cm=+$('currentMonth').value;
+ if(cy<py||(cy===py&&cm<pm)){alert('本次移轉年期不可早於前次移轉年期。');return}
+ const yearsHeld=(cy-py)+(cm-pm)/12;
+ const share=n/d,landArea=area*share;
+ const cpiUsed=Math.max(cpi,100);
+ const transferValue=current*area*share;
+ const adjustedValue=previous*cpiUsed/100*area*share;
+ const improvementTotal=improve*share;
+ const increment=Math.max(0,transferValue-adjustedValue-improvementTotal);
+ const ratio=adjustedValue>0?increment/adjustedValue:0;
+ const holdingPct=yearsHeld>40?.40:yearsHeld>30?.30:yearsHeld>20?.20:0;
+ const holdingLabel=yearsHeld>40?'超過40年':yearsHeld>30?'超過30年':yearsHeld>20?'超過20年':'20年以下';
+ function taxByRate(gain,base){
+   if(gain<=0)return {tax:0,rate:0,deduction:0};
+   const r=base>0?gain/base:Infinity;
+   if(r<1)return {tax:gain*.20,rate:.20,deduction:0};
+   if(r<2)return {tax:Math.max(0,gain*.30-base*.10),rate:.30,deduction:.10};
+   return {tax:Math.max(0,gain*.40-base*.30),rate:.40,deduction:.30};
+ }
+ const general=taxByRate(increment,adjustedValue);
+ const generalAfterHolding=general.tax*(1-holdingPct);
+ const urban=document.querySelector('input[name="landType"]:checked').value==='urban';
+ const capType=document.querySelector('input[name="selfCap"]:checked').value;
+ const cap=capType==='once'?(urban?300:700):(urban?150:350);
+ const selfArea=Math.min(landArea,cap);
+ const overArea=Math.max(0,landArea-selfArea);
+ const improvementPerM2=landArea>0?improvementTotal/landArea:0;
+ const selfGain=Math.max(0,(current-previous*cpiUsed/100-improvementPerM2)*selfArea);
+ const overGain=Math.max(0,(current-previous*cpiUsed/100-improvementPerM2)*overArea);
+ const selfBase=previous*cpiUsed/100*selfArea;
+ const overBase=previous*cpiUsed/100*overArea;
+ const selfTax=selfGain*.10+taxByRate(overGain,overBase).tax*(1-holdingPct);
+ const selectedMode=document.querySelector('input[name="taxMode"]:checked').value;
+ const fmt2=v=>new Intl.NumberFormat('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+ const money=v=>'NT$'+fmt(Math.max(0,v))+'元';
+ const shareText=`${fmt(n)}/${fmt(d)}`;
+ const dateText=`民國${py}年${pm}月`;
+ const selfTaxDisplay=selfTax, generalTaxDisplay=generalAfterHolding;
+ const selfFormula=overArea>0
+   ? `自用面積 ${fmt2(selfArea)} 平方公尺按 10% 計算，超過上限 ${fmt2(overArea)} 平方公尺部分按一般用地稅率估算。`
+   : `土地漲價總數額(a) × 稅率(10%)`;
+ const generalFormula=ratio<1
+   ? `土地漲價總數額(a) × 稅率(20%)`
+   : ratio<2
+   ? `土地漲價總數額(a) × 稅率(30%) − 物價調整後原地價(b) × 10.0%`
+   : `土地漲價總數額(a) × 稅率(40.0%) − 物價調整後原地價(b) × 30.0%`;
+ const generalBaseTax=general.tax;
+ const generalCalc=ratio<1
+   ? `${money(increment)} × 20.0%`
+   : ratio<2
+   ? `${money(increment)} × 30.0% − ${money(adjustedValue)} × 10.0%`
+   : `${money(increment)} × 40.0% − ${money(adjustedValue)} × 30.0%`;
+ const selfCalc=overArea>0
+   ? `${money(selfGain)} × 10.0% ＋ 超過面積部分一般用地稅額`
+   : `${money(increment)} × 10.0%`;
+ const holdingText=holdingPct?`持有期間 ${holdingLabel}，一般用地稅額再減徵 ${holdingPct*100}%。`:`持有期間：${holdingLabel}。`;
+ $('detailResult').innerHTML=`
+   <p class="summary">您的土地前次移轉年月：<span class="red">民國 ${py} 年 ${pm} 月</span></p>
+   <p class="summary">土地持有年限：<span class="red">${holdingLabel}</span>（約 ${yearsHeld.toFixed(2)} 年）</p>
+   <div class="result-pair">
+     <div>（一）您本次移轉土地按自用住宅用地稅率預估稅額為 → <span class="red">${money(selfTaxDisplay)}</span></div>
+     <div>（二）您本次移轉土地按一般用地土地稅率預估稅額為 → <span class="red">${money(generalTaxDisplay)}</span></div>
+     <div class="unit-note">目前選擇的試算方式：${selectedMode==='self'?'自用住宅用地':'一般用地'}</div>
+   </div>
+   <div class="section-label">計算式如下：</div>
+   <div class="step"><div class="step-title">1. 該宗土地移轉面積</div>
+     <div class="equation">土地宗地面積 × 移轉或設典範圍</div>
+     <div class="equation">${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${fmt2(landArea)} 平方公尺</span></div>
+   </div>
+   <div class="step"><div class="step-title">2. 申報土地移轉現值</div>
+     <div class="equation">每平方公尺申報移轉現值或公告土地現值 × 土地宗地面積 × 移轉或設典範圍</div>
+     <div class="equation">${fmt(current)} 元 × ${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${money(transferValue)}</span></div>
+   </div>
+   <div class="step"><div class="step-title">3. 物價指數調整後原規定地價或前次移轉現值(b)</div>
+     <div class="equation">每平方公尺原地價 ×（台灣地區消費者物價總指數 ÷ 100）× 土地宗地面積 × 移轉或設典範圍</div>
+     <div class="equation">${fmt(previous)} 元 ×（${fmt2(cpiUsed)} ÷ 100）× ${fmt(area)} 平方公尺 × ${shareText} = <span class="answer">${money(adjustedValue)}</span></div>
+   </div>
+   <div class="step"><div class="step-title">4. 土地漲價總數額(a)</div>
+     <div class="equation">申報土地移轉現值 − 物價指數調整後原規定地價或前次移轉現值(b) − 土地改良費用</div>
+     <div class="equation">${money(transferValue)} − ${money(adjustedValue)} − ${money(improvementTotal)} = <span class="answer">${money(increment)}</span></div>
+   </div>
+   <div class="step"><div class="step-title">5. 漲價倍數</div>
+     <div class="equation">土地漲價總數額(a) ÷ 物價指數調整後原規定地價或前次移轉現值(b)</div>
+     <div class="equation">${money(increment)} ÷ ${money(adjustedValue)} = <span class="answer">${ratio.toFixed(3)} 倍</span></div>
+     <div class="equation unit-note">${holdingText}</div>
+   </div>
+   <div class="step"><div class="step-title">6. 土地增值稅預估稅額</div>
+     <div class="equation">（一）按自用住宅用地稅率預估稅額</div>
+     <div class="equation">${selfFormula}</div>
+     <div class="equation">${selfCalc} = <span class="answer">${money(selfTaxDisplay)}</span></div>
+     <div class="equation" style="margin-top:8px">（二）按一般用地土地稅率預估稅額</div>
+     <div class="equation">${generalFormula}</div>
+     <div class="equation">${generalCalc} = <span class="answer">${money(generalBaseTax)}</span>${holdingPct?`；減徵 ${holdingPct*100}% 後為 <span class="answer">${money(generalTaxDisplay)}</span>`:''}</div>
+   </div>`;
+ $('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('reset').addEventListener('click',()=>{
+ ['currentValue','previousValue','cpi','area'].forEach(id=>$(id).value='');
+ $('shareN').value=1;$('shareD').value=1;$('improve').value=0;$('prevYear').value=100;$('prevMonth').value=1;$('prevYear').dispatchEvent(new Event('change'));$('currentYear').value=115;$('currentMonth').value=12;
+ document.querySelector('input[name="landType"][value="urban"]').checked=true;
+ document.querySelector('input[name="taxMode"][value="general"]').checked=true;
+ $('selfOptions').style.display='none';$('holdingOptions').style.display='block';$('holding').value='0';$('result').classList.remove('show');
+});
+</script>
+</body></html>
