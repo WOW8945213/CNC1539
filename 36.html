@@ -408,12 +408,12 @@ function setIfEmpty(id,value){if(value!==''&&value!=null)$(id).value=value;}
 const sqmToPing=v=>Number.isFinite(Number(v))&&v!==''?Number(v)*0.3025:null;
 const showPing=(id,v)=>$(id).textContent=v==null?'— 坪':`${v.toFixed(2)} 坪`;
 function parseShareRatio(value){
-  const t=String(value||'').replace(/\\s/g,'');
+  const t=String(value||'').replace(/\s/g,'');
   if(!t) return null;
   if(/全部|全數|所有/.test(t)) return 1;
-  let m=t.match(/(\\d+(?:\\.\\d+)?)\\s*分之\\s*(\\d+(?:\\.\\d+)?)/);
+  let m=t.match(/(\d+(?:\.\d+)?)\s*分之\s*(\d+(?:\.\d+)?)/);
   if(m){const denominator=Number(m[1]), numerator=Number(m[2]);return denominator>0?numerator/denominator:null;}
-  m=t.match(/(\\d+(?:\\.\\d+)?)\\s*\\/\\s*(\\d+(?:\\.\\d+)?)/);
+  m=t.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
   if(m){const numerator=Number(m[1]), denominator=Number(m[2]);return denominator>0?numerator/denominator:null;}
   return null;
 }
