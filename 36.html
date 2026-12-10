@@ -623,7 +623,7 @@ function renderDebts(){
     '<div class="debt-row" data-i="'+i+'">'
     + '<select class="d-name">'+DEBT_KINDS.map(k=>'<option'+(String(it.name)===k?' selected':'')+'>'+k+'</option>').join("")+'</select>'
     + '<div class="ipwrap"><input type="number" step="1" class="d-amt" placeholder="0" value="'+esc(it.amt)+'"><span class="unit">萬</span></div>'
-    + '<div class="ipwrap"><select class="d-div">'+["1.2","1.5","1.6","1.7","2"].map(d=>'<option value="'+d+'"'+(String(it.div)===d?' selected':'')+'>÷ '+d+'</option>').join("")+'</select></div>'
+    + '<div class="ipwrap"><select class="d-div">'+["0","1.2","1.5","1.6","1.7","2"].map(d=>'<option value="'+d+'"'+(String(it.div)===d?' selected':'')+'>÷ '+d+'</option>').join("")+'</select></div>'
     + '<div class="d-eff" data-eff="'+i+'">—</div>'
     + '<button type="button" class="p-del d-del" data-del="'+i+'" title="刪除這一筆">×</button>'
     + '</div>').join("");
